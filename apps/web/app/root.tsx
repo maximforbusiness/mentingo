@@ -19,9 +19,9 @@ import type { LinksFunction } from "@remix-run/node";
 
 export const links: LinksFunction = () => {
   return [
-    { rel: "icon", href: "/app-signet.svg", type: "image/svg+xml" },
-    { rel: "shortcut icon", href: "/app-signet.svg", type: "image/svg+xml" },
-    { rel: "apple-touch-icon", href: "/app-signet.svg" },
+    { rel: "icon", href: "/app-signet-placeholder.svg", type: "image/svg+xml" },
+    { rel: "shortcut icon", href: "/app-signet-placeholder.svg", type: "image/svg+xml" },
+    { rel: "apple-touch-icon", href: "/app-signet-placeholder.svg" },
     { rel: "manifest", href: "/api/settings/manifest.webmanifest" },
     { rel: "stylesheet", href: css },
   ];

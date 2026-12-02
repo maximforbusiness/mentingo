@@ -165,7 +165,7 @@ export class BrandingSettingsService {
           sizes: `${size}x${size}`,
           type: "image/webp",
         }))
-      : [{ src: "/app-signet.svg", sizes: "any", type: "image/svg+xml" }];
+      : [{ src: "/app-signet-placeholder.svg", sizes: "any", type: "image/svg+xml" }];
 
     return {
       name: `${companyName} LMS`,
@@ -185,7 +185,7 @@ export class BrandingSettingsService {
     const globalSettingsRecord = await this.globalSettingsRepository.findGlobalSettings();
     const logoUrl =
       globalSettingsRecord?.settings.platformLogoS3Key ??
-      `${CORS_ORIGIN}/app/assets/svgs/app-logo.svg`;
+      `${CORS_ORIGIN}/app/assets/svgs/app-logo-placeholder.svg`;
 
     try {
       const buffer = await this.fileService.getFileBuffer(logoUrl);

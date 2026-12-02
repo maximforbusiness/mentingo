@@ -428,7 +428,11 @@ export class LearningPathCertificateService {
       logoUrl: settings.platformLogoS3Key ?? null,
       faviconUrl:
         settings.platformSimpleLogoS3Key ||
-        this.buildTenantUrl(certificate.tenantHost, "/app/assets/svgs/app-signet.svg", {}),
+        this.buildTenantUrl(
+          certificate.tenantHost,
+          "/app/assets/svgs/app-signet-placeholder.svg",
+          {},
+        ),
       primaryColor: settings.primaryColor,
       contrastColor: settings.contrastColor,
       embeddedImage: embeddedImageSrc,

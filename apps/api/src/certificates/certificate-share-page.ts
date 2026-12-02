@@ -1,4 +1,4 @@
-import { MENTINGO_LOGO_SVG, normalizeCertificateColor } from "@repo/shared";
+import { PLATFORM_LOGO_PLACEHOLDER_SVG, normalizeCertificateColor } from "@repo/shared";
 import { escape } from "lodash";
 
 import type { CertificateSharePageContent } from "./certificates.share.types";
@@ -16,7 +16,7 @@ export function buildCertificateSharePageHtml(content: CertificateSharePageConte
   // Decorative: the link is labelled, so the tenant name or host never shows as alt text.
   const logoMarkup = content.logoUrl
     ? `<img class="logo" src="${escape(content.logoUrl)}" alt="" />`
-    : `<span class="logo">${MENTINGO_LOGO_SVG}</span>`;
+    : `<span class="logo">${PLATFORM_LOGO_PLACEHOLDER_SVG}</span>`;
 
   return `<!DOCTYPE html>
 <html lang="${escape(content.language)}">

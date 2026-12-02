@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 import { usePlatformSimpleLogo } from "../api/queries/usePlatformSimpleLogo";
-import appSignetSvg from "../assets/svgs/app-signet.svg";
+import appSignetPlaceholderSvg from "../assets/svgs/app-signet-placeholder.svg";
 
 export function PlatformFavicon() {
   const { data: platformSimpleLogoUrl, isLoading } = usePlatformSimpleLogo();
@@ -9,7 +9,7 @@ export function PlatformFavicon() {
   useEffect(() => {
     if (isLoading) return;
 
-    const finalUrl = platformSimpleLogoUrl || appSignetSvg;
+    const finalUrl = platformSimpleLogoUrl || appSignetPlaceholderSvg;
 
     const existingFavicons = document.querySelectorAll('link[rel*="icon"]');
     existingFavicons.forEach((link) => link.remove());

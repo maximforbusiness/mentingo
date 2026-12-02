@@ -37,6 +37,10 @@ export default defineConfig(({ mode }) => {
             dest: "",
           },
           {
+            src: "app/assets/svgs/app-signet-placeholder.svg",
+            dest: "",
+          },
+          {
             src: "app/locales/en/translation.json",
             dest: "locales/en",
           },
@@ -47,6 +51,14 @@ export default defineConfig(({ mode }) => {
           ...(process.env.NODE_ENV === "production"
             ? [
                 { src: "app/assets/svgs/app-logo.svg", dest: "app/assets/svgs" },
+                {
+                  src: "app/assets/svgs/app-logo-placeholder.svg",
+                  dest: "app/assets/svgs",
+                },
+                {
+                  src: "app/assets/svgs/app-signet-placeholder.svg",
+                  dest: "app/assets/svgs",
+                },
                 { src: "app/assets/svgs/app-email-logo.svg", dest: "app/assets/svgs" },
                 {
                   src: "app/assets/svgs/app-email-border-circle.svg",
