@@ -159,7 +159,7 @@ start_services() {
     "$DATA_DIR/rustfs"
   start_background caddy 41080 caddy \
     "$TOOLS_DIR/bin/caddy" run --config "$DATA_DIR/Caddyfile" --adapter caddyfile
-  start_background api 41300 "pnpm --filter=api dev" \
+  start_background api 41300 "--filter=api" \
     pnpm --dir "$REPO_ROOT" --filter=api dev
   start_background web 41733 "vite dev" \
     pnpm --dir "$REPO_ROOT" --filter=web exec vite dev \
@@ -171,7 +171,7 @@ start_services() {
 
 stop_services() {
   stop_process web "vite dev"
-  stop_process api "pnpm --filter=api dev"
+  stop_process api "--filter=api"
   stop_process caddy caddy
   stop_process mailhog mailhog
   stop_process rustfs rustfs

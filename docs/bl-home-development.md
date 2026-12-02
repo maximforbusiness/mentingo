@@ -92,7 +92,10 @@ pnpm db:migrate
 - Бинарники и библиотеки: `~/.local/opt/mentingo/`.
 - Данные PostgreSQL, Redis и RustFS: `~/.local/share/mentingo/`.
 - PID-файлы: `~/.local/share/mentingo/run/`.
-- Caddyfile: `~/.local/share/mentingo/Caddyfile`.
+- Caddyfile: `~/.local/share/mentingo/Caddyfile`. Для хоста BB Connect он принудительно
+  выставляет `X-Forwarded-Proto: https`: TLS завершается на стороне BB Connect, а API определяет
+  tenant по схеме и `Host`, поэтому без этого заголовка запросы без `Origin`/`Referer` получали бы
+  `tenant.error.notFound`.
 - Секретные локальные настройки: `apps/api/.env` и `apps/web/.env`; они игнорируются Git и не
   должны попадать в коммиты.
 
