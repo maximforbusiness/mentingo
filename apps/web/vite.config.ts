@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import path from "path";
 
 import { vitePlugin as remix } from "@remix-run/dev";
@@ -10,6 +12,16 @@ import svgr from "vite-plugin-svgr";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 import { routes } from "./routes";
+
+/** Every locale directory is copied as a static asset, so a new language needs no config edit. */
+const localesDirectory = fileURLToPath(new URL("./app/locales", import.meta.url));
+
+const localeStaticCopies = readdirSync(localesDirectory, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => ({
+    src: `app/locales/${entry.name}/translation.json`,
+    dest: `locales/${entry.name}`,
+  }));
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -36,14 +48,7 @@ export default defineConfig(({ mode }) => {
             src: "app/assets/svgs/app-signet-placeholder.svg",
             dest: "",
           },
-          {
-            src: "app/locales/en/translation.json",
-            dest: "locales/en",
-          },
-          {
-            src: "app/locales/pl/translation.json",
-            dest: "locales/pl",
-          },
+          ...localeStaticCopies,
           ...(process.env.NODE_ENV === "production"
             ? [
                 { src: "app/assets/svgs/app-logo.svg", dest: "app/assets/svgs" },

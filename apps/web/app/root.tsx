@@ -14,6 +14,7 @@ import CustomErrorBoundary from "./modules/common/ErrorBoundary/ErrorBoundary";
 import Loader from "./modules/common/Loader/Loader";
 import { Providers } from "./modules/Global/Providers";
 import { ThemeWrapper } from "./modules/Global/ThemeWrapper";
+import { DEFAULT_LANGUAGE } from "./utils/default-language";
 
 import type { LinksFunction } from "@remix-run/node";
 
@@ -30,7 +31,7 @@ export const links: LinksFunction = () => {
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: the pre-paint script adds accessibility attributes before React hydrates.
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang={DEFAULT_LANGUAGE} className="scroll-smooth" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         {/* Applies saved accessibility settings before first paint, so a reload does not flash defaults. */}

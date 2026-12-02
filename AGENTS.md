@@ -76,6 +76,7 @@ Start with this file, then read the root `AGENTS.local.md` if it exists, followe
 - API responses: backend controllers wrap data with `BaseResponse` or `PaginatedResponse` from `apps/api/src/common/index.ts`; frontend generated types expect that shape.
 - Frontend API calls: use `ApiClient.api...` from `apps/web/app/api/api-client.ts`; do not add ad hoc Axios/fetch calls for app endpoints.
 - Tests: prefer existing factories/fixtures/flows over custom setup code, especially in `apps/web/e2e`.
+- User-facing text: every string goes through `t()` from `apps/web/app/locales/<locale>/translation.json`; never render literal sentences, `aria-label` or `placeholder` text. API errors shown to users are translation keys (`throw new BadRequestException("feature.errors.case")`), so add the key to the base `en` locale in the same change. Run `pnpm i18n:check` when you touch text, locales, or API error keys. Details: `docs/i18n.md`.
 
 ## API Architecture
 
