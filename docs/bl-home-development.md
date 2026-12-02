@@ -92,15 +92,57 @@ pnpm db:migrate
 - Бинарники и библиотеки: `~/.local/opt/mentingo/`.
 - Данные PostgreSQL, Redis и RustFS: `~/.local/share/mentingo/`.
 - PID-файлы: `~/.local/share/mentingo/run/`.
-- Caddyfile: `~/.local/share/mentingo/Caddyfile`. Для хоста BB Connect он принудительно
-  выставляет `X-Forwarded-Proto: https`: TLS завершается на стороне BB Connect, а API определяет
-  tenant по схеме и `Host`, поэтому без этого заголовка запросы без `Origin`/`Referer` получали бы
+- Caddyfile: `~/.local/share/mentingo/Caddyfile`, рендерится из
+  `scripts/bl-home/Caddyfile.template`. Для хоста BB Connect он принудительно выставляет
+  `X-Forwarded-Proto: https`: TLS завершается на стороне BB Connect, а API определяет tenant по
+  схеме и `Host`, поэтому без этого заголовка запросы без `Origin`/`Referer` получали бы
   `tenant.error.notFound`.
 - Секретные локальные настройки: `apps/api/.env` и `apps/web/.env`; они игнорируются Git и не
   должны попадать в коммиты.
 
 PostgreSQL 16.15 использует pgvector 0.8.1: версия из штатного репозитория Ubuntu слишком старая,
 а миграции Mentingo требуют pgvector >= 0.8.0. S3 bucket `my-local-bucket` уже создан.
+
+## Воспроизведение локального окружения
+
+Эти три изменения состояния сделаны вручную поверх upstream и не выводятся из кода. Повторите их,
+если окружение пересоздаётся или публичный URL меняется.
+
+1. Caddyfile из шаблона репозитория:
+
+   ```bash
+   sed 's/__PUBLIC_HOST__/max-bl-home--41080.getbb.app/' \
+     scripts/bl-home/Caddyfile.template > ~/.local/share/mentingo/Caddyfile
+   scripts/bl-home-dev.sh restart
+   ```
+
+2. Хост демонстрационного tenant должен совпадать с публичным origin, включая схему:
+
+   ```bash
+   psql "postgres://postgres:guidebook@127.0.0.1:41432/guidebook" \
+     -c "UPDATE tenants SET host = 'https://<новый-origin>' WHERE host = 'https://<старый-origin>';"
+   ```
+
+   При смене публичного URL обновите одним значением сразу три места: `tenants.host` для этого
+   tenant, `CORS_ORIGIN`/первый элемент `DEV_TENANT_ORIGINS` в `apps/api/.env` и matcher
+   `__PUBLIC_HOST__` в Caddyfile. Суффиксы демонстрационных email тоже задаются этим origin, поэтому
+   после смены хоста нужен seed на чистой базе (он очищает таблицы).
+
+3. Upstream seed создаёт роль `lms_app_user` с паролем из кода и не берёт его из `LMS_DATABASE_URL`.
+   Если в `.env` пароль другой, синхронизируйте роль:
+
+   ```bash
+   LMS_PASSWORD=$(grep '^LMS_DATABASE_URL=' apps/api/.env \
+     | cut -d= -f2- | sed -E 's#^"postgresql://lms_app_user:([^@]+)@.*#\1#')
+   printf "ALTER ROLE lms_app_user PASSWORD :'runtime_password';\n" \
+     | psql "postgres://postgres:guidebook@127.0.0.1:41432/guidebook" \
+         -v runtime_password="$LMS_PASSWORD"
+   ```
+
+   Иначе API падает с `password authentication failed for user "lms_app_user"`.
+
+PostgreSQL запускается без `pg_hba.conf`-правок: `initdb` выполнен с `scram-sha-256` для TCP и
+`trust` для локального сокета.
 
 При старте API в режиме development заново экспортирует
 `apps/api/src/swagger/api-schema.json`. В v4.38.0 закоммиченная копия отстаёт от исходников,
