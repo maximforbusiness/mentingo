@@ -212,7 +212,7 @@ export function EmailTemplateCanvasBlock({
         {logoUrl ? (
           <img src={logoUrl} alt={companyName} className="h-8 max-w-full object-contain" />
         ) : (
-          <Icon name="AppLogo" className="h-8 w-40" />
+          <Icon name="AppLogoPlaceholder" className="h-8 w-40" />
         )}
       </div>
     );

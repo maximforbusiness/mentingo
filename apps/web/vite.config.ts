@@ -33,10 +33,6 @@ export default defineConfig(({ mode }) => {
       viteStaticCopy({
         targets: [
           {
-            src: "app/assets/svgs/app-signet.svg",
-            dest: "",
-          },
-          {
             src: "app/assets/svgs/app-signet-placeholder.svg",
             dest: "",
           },
@@ -81,7 +77,7 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: "autoUpdate",
         injectRegister: "auto",
-        includeAssets: ["app-signet.svg"],
+        includeAssets: ["app-signet-placeholder.svg"],
         manifest: false,
         devOptions: {
           enabled: true,
