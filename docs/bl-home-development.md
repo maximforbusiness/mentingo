@@ -102,6 +102,11 @@ pnpm db:migrate
 PostgreSQL 16.15 использует pgvector 0.8.1: версия из штатного репозитория Ubuntu слишком старая,
 а миграции Mentingo требуют pgvector >= 0.8.0. S3 bucket `my-local-bucket` уже создан.
 
+При старте API в режиме development заново экспортирует
+`apps/api/src/swagger/api-schema.json`. В v4.38.0 закоммиченная копия отстаёт от исходников,
+поэтому файл будет выглядеть изменённым: это не наша правка, его не нужно коммитить в `custom`.
+Перед merge из upstream восстанавливайте его через `git restore`.
+
 ## Что работает из коробки
 
 Mentingo — MIT-licensed многотенантная LMS для корпоративного обучения. Основа: NestJS API,
