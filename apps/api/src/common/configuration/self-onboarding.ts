@@ -3,15 +3,28 @@ import { registerAs } from "@nestjs/config";
 /** Read-only catalog settings registered through Nest's ConfigModule. */
 export default registerAs("helpdesk", () => {
   const env = process.env;
-  const enabled = env.HELPDESK_ENABLED?.trim().toLowerCase() ?? "true";
-  if (enabled !== "true" && enabled !== "false") {
+  const enabledFlag = env.HELPDESK_ENABLED?.trim().toLowerCase();
+  if (enabledFlag !== undefined && enabledFlag !== "true" && enabledFlag !== "false") {
     throw new Error("HELPDESK_ENABLED must be true or false");
   }
 
-  const baseURL = env.HELPDESK_API_URL?.trim() || "https://help.mentingo.com";
+  // The catalog is self-hosted, so an unset origin disables retrieval: there is no bundled vendor
+  // default. Enabling the feature explicitly still requires an origin to call.
+  const configuredOrigin = env.HELPDESK_API_URL?.trim() ?? "";
+  const enabled = enabledFlag ? enabledFlag === "true" : configuredOrigin.length > 0;
+
+  if (enabled && !configuredOrigin) {
+    throw new Error("HELPDESK_API_URL is required when HELPDESK_ENABLED is true");
+  }
+
+  const appVersion = env.HELPDESK_APP_VERSION?.trim();
+  const versionSetting = appVersion ? { appVersion } : {};
+
+  if (!configuredOrigin) return { enabled: false, baseURL: null, ...versionSetting };
+
   let url: URL;
   try {
-    url = new URL(baseURL);
+    url = new URL(configuredOrigin);
   } catch {
     throw new Error("HELPDESK_API_URL must be an HTTPS origin or local HTTP origin");
   }
@@ -28,10 +41,9 @@ export default registerAs("helpdesk", () => {
     throw new Error("HELPDESK_API_URL must be an HTTPS origin or local HTTP origin");
   }
 
-  const appVersion = env.HELPDESK_APP_VERSION?.trim();
   return {
-    enabled: enabled === "true",
+    enabled,
     baseURL: url.origin,
-    ...(appVersion ? { appVersion } : {}),
+    ...versionSetting,
   };
 });

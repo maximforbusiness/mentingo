@@ -53,7 +53,7 @@ function adapterFixture(responses: unknown[]) {
     return { data: responses.shift(), status: 200, statusText: "OK", headers: {}, config };
   };
   const client = createGuideClient({
-    baseURL: "https://help.mentingo.com",
+    baseURL: "http://127.0.0.1:5300",
     timeoutMs: 5_000,
     adapter,
   });
@@ -296,7 +296,7 @@ describe("Helpdesk generated SDK adapter", () => {
           );
         });
       const sdk = createGuideClient({
-        baseURL: "https://help.mentingo.com",
+        baseURL: "http://127.0.0.1:5300",
         timeoutMs: 5_000,
         adapter,
       });

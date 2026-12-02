@@ -149,6 +149,52 @@ PostgreSQL запускается без `pg_hba.conf`-правок: `initdb` в
 поэтому файл будет выглядеть изменённым: это не наша правка, его не нужно коммитить в `custom`.
 Перед merge из upstream восстанавливайте его через `git restore`.
 
+## Публичный доступ и вход
+
+Приложение имеет собственную аутентификацию (email/пароль, MFA, SSO) и с bb не связано.
+Публичный URL `https://max-bl-home--41080.getbb.app` публикует порт через `bb connect expose`:
+это туннель getbb.app, и он требует **вход в аккаунт bb** — иначе отдаёт `401` ещё до Caddy.
+То есть проверка bb стоит на входе в туннель, а не в приложении.
+
+Варианты, если нужен доступ без bb:
+
+- `bb connect expose` — удобно для быстрой проверки, но действует только на владельца аккаунта bb.
+- Tailscale: `100.88.148.51` уже на машине, слушатель Caddy можно опубликовать в tailnet и заходить
+  по обычному логину Mentingo (только в пределах tailnet, без TLS — по желанию добавить
+  `tls internal`).
+- Обычный домен + Caddy/nginx с TLS: приложение за собственным логином, bb не участвует.
+
+`HELPDESK_ENABLED`, `HELPDESK_API_URL` и `HELPDESK_APP_VERSION` относятся к справке, не к доступу.
+
+## Справка (Helpdesk)
+
+В upstream `HELPDESK_API_URL` по умолчанию указывает на `https://help.mentingo.com`, то есть на
+сервис разработчика. В нашем форке этого значения по умолчанию нет: пока `HELPDESK_API_URL` пуст,
+справка выключена, и `/api/helpdesk/*` отвечает `503 helpdesk.errors.disabled`. Явное
+`HELPDESK_ENABLED=true` без указанного origin считается ошибкой конфигурации.
+
+Чтобы включить справку, поднимите свой сервис и укажите его origin в `apps/api/.env`:
+
+```bash
+HELPDESK_ENABLED="true"
+HELPDESK_API_URL="https://helpdesk.<наш-домен>"
+```
+
+Публичный контракт, который использует `@mentingo/guide-sdk` (только чтение):
+
+| Метод  | Путь                                                                    |
+| ------ | ----------------------------------------------------------------------- |
+| `GET`  | `/api/v1/domains?language=<lang>`                                       |
+| `POST` | `/api/v1/search`                                                        |
+| `GET`  | `/api/v1/tutorials/<key>?language=<lang>&appVersion=<v>&features=<csv>` |
+| `GET`  | `/health/live`, `/health/ready`                                         |
+
+Схемы запросов и ответов уже описаны в Core
+(`apps/api/src/self-onboarding/schemas/self-onboarding.schema.ts`), а Core проверяет ответы по ним.
+Публикация (`/api/v1/admin/*`) для чтения не нужна: видео и главы готовятся отдельно, Core только
+читает опубликованные ревизии. Поэтому достаточно собственного сервиса на эти четыре маршрута и
+любого CDN для медиа.
+
 ## Что работает из коробки
 
 Mentingo — MIT-licensed многотенантная LMS для корпоративного обучения. Основа: NestJS API,

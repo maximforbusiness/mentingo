@@ -6,7 +6,7 @@ import type { HelpdeskSdkClient, HelpdeskConfig } from "./self-onboarding.types"
 
 /** Constructing the client performs no request and never reads an API key. */
 export function createHelpdeskSdkClient(config: HelpdeskConfig): HelpdeskSdkClient | null {
-  if (!config.enabled) return null;
+  if (!config.enabled || !config.baseURL) return null;
 
   const { search, tutorials } = createGuideClient({
     baseURL: config.baseURL,

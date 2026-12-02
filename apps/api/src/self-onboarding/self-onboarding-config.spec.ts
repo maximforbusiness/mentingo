@@ -38,8 +38,8 @@ describe("Helpdesk read-only configuration", () => {
     }
   });
 
-  it("defaults to the public HTTPS service with explicit opt-out", () => {
-    expect(readHelpdeskConfig({})).toEqual({ enabled: true, baseURL: "https://help.mentingo.com" });
+  it("stays disabled until a self-hosted catalog origin is configured", () => {
+    expect(readHelpdeskConfig({})).toEqual({ enabled: false, baseURL: null });
     expect(readHelpdeskConfig({ HELPDESK_ENABLED: "false" }).enabled).toBe(false);
     expect(
       readHelpdeskConfig({
@@ -53,11 +53,20 @@ describe("Helpdesk read-only configuration", () => {
     });
   });
 
+  it("requires an origin when the feature is enabled explicitly", () => {
+    expect(() => readHelpdeskConfig({ HELPDESK_ENABLED: "true" })).toThrow(
+      "HELPDESK_API_URL is required when HELPDESK_ENABLED is true",
+    );
+    expect(() => readHelpdeskConfig({ HELPDESK_ENABLED: "true", HELPDESK_API_URL: "" })).toThrow(
+      "HELPDESK_API_URL is required when HELPDESK_ENABLED is true",
+    );
+  });
+
   it.each([
-    "https://user:secret@help.mentingo.com",
-    "https://help.mentingo.com/private",
-    "https://help.mentingo.com?key=secret",
-    "https://help.mentingo.com#secret",
+    "https://user:secret@helpdesk.example.test",
+    "https://helpdesk.example.test/private",
+    "https://helpdesk.example.test?key=secret",
+    "https://helpdesk.example.test#secret",
     "http://example.com",
     "not-an-origin",
   ])("rejects unsafe origins without echoing their values", (value) => {
@@ -88,13 +97,14 @@ describe("Helpdesk read-only configuration", () => {
     expect(
       createHelpdeskSdkClient(
         readHelpdeskConfig({
+          HELPDESK_API_URL: "http://127.0.0.1:5300",
           GUIDE_PUBLISH_API_KEY: "private-key",
           HELPDESK_API_KEY: "another-private-key",
         }),
       ),
     ).toEqual({ search, tutorials });
     expect(createGuideClient).toHaveBeenCalledWith({
-      baseURL: "https://help.mentingo.com",
+      baseURL: "http://127.0.0.1:5300",
       timeoutMs: 5_000,
     });
     expect(search.query).not.toHaveBeenCalled();

@@ -74,15 +74,33 @@ terminate_tree() {
   kill -TERM "$parent_pid" 2>/dev/null || true
 }
 
+wait_for_port_release() {
+  local port="$1"
+
+  for attempt in $(seq 1 40); do
+    if ! lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
+      return 0
+    fi
+    sleep 0.25
+  done
+  return 1
+}
+
 stop_process() {
   local service_name="$1"
   local expected_command="$2"
+  local port="$3"
   local service_pid
 
   if ! is_running "$service_name" "$expected_command"; then
     rm -f "$RUN_DIR/$service_name.pid"
     echo "$service_name is not running"
-    return
+    if ! wait_for_port_release "$port"; then
+      echo "Port $port is still held by another process:" >&2
+      lsof -nP -iTCP:"$port" -sTCP:LISTEN >&2 || true
+      return 1
+    fi
+    return 0
   fi
 
   service_pid="$(cat "$RUN_DIR/$service_name.pid")"
@@ -94,6 +112,13 @@ stop_process() {
     sleep 0.25
   done
   rm -f "$RUN_DIR/$service_name.pid"
+
+  # A supervisor left from an earlier session can keep the listener alive after its wrapper dies.
+  if ! wait_for_port_release "$port"; then
+    echo "Stopped $service_name, but port $port is still held by:" >&2
+    lsof -nP -iTCP:"$port" -sTCP:LISTEN >&2 || true
+    return 1
+  fi
   echo "Stopped $service_name"
 }
 
@@ -170,15 +195,21 @@ start_services() {
 }
 
 stop_services() {
-  stop_process web "vite dev"
-  stop_process api "--filter=api"
-  stop_process caddy caddy
-  stop_process mailhog mailhog
-  stop_process rustfs rustfs
-  stop_process redis redis-server
+  local failures=0
+  stop_process web "vite dev" 41733 || failures=$((failures + 1))
+  stop_process api "--filter=api" 41300 || failures=$((failures + 1))
+  stop_process caddy caddy 41080 || failures=$((failures + 1))
+  stop_process mailhog mailhog 41025 || failures=$((failures + 1))
+  stop_process rustfs rustfs 41900 || failures=$((failures + 1))
+  stop_process redis redis-server 41679 || failures=$((failures + 1))
   if [[ -s "$DATA_DIR/postgres/PG_VERSION" ]]; then
     "$POSTGRES_DIR/pg_ctl" -D "$DATA_DIR/postgres" -m fast stop || true
     rm -f "$RUN_DIR/postgres.pid"
+  fi
+
+  if [[ "$failures" -gt 0 ]]; then
+    echo "Some ports are still in use; review the listeners above before starting again." >&2
+    return 1
   fi
 }
 

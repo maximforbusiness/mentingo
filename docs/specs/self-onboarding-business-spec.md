@@ -45,7 +45,7 @@ Core selects the installed release and enabled feature keys on the server. The H
 - Only explicit search text, supported language, safe page/domain metadata, installed version and enabled feature keys leave Core. Core forwards no session cookies, authorization headers, actor identities or tenant records. The assistant is instructed to formulate short product queries rather than include private course text or conversation history.
 - Core validates upstream payloads and Bunny CDN references before exposing them to the UI or tools. Assistant citations require an actual Helpdesk tool result, a product-guidance marker and a canonical same-tenant tutorial link.
 - Video.js plays returned Bunny HLS URLs directly. Video bytes do not pass through Core or the retrieval SDK. No publishing credential is installed in Core; video production and publishing belong to the trusted workflow and plugins service.
-- `HELPDESK_ENABLED`, `HELPDESK_API_URL` and optional `HELPDESK_APP_VERSION` configure retrieval. The default external service URL is `https://help.mentingo.com`; this implementation does not deploy it. The portable SDK artifact and its source commit/checksum are recorded under `vendor/`.
+- `HELPDESK_ENABLED`, `HELPDESK_API_URL` and optional `HELPDESK_APP_VERSION` configure retrieval. Core bundles no vendor catalog origin: retrieval stays disabled while `HELPDESK_API_URL` is empty, and enabling the feature explicitly requires an origin, so every deployment points at the catalog it hosts itself. The portable SDK artifact and its source commit/checksum are recorded under `vendor/`.
 
 ## Test Evidence
 
