@@ -111,7 +111,7 @@ describe("NativeArchiveValidationService", () => {
     value.course = { ...(value.course as object), learningOutcomes };
 
     expect(() => service.validateCourseSnapshot(value)).toThrow(
-      new BadRequestException("nativeArchive.error.invalidCourseSnapshot"),
+      new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"),
     );
   });
 
@@ -140,7 +140,7 @@ describe("NativeArchiveValidationService", () => {
           ],
         } as never,
       ]),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidAssetReference"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidAssetReference"));
   });
 
   it("accepts safe SCORM relative paths", () => {
@@ -167,20 +167,20 @@ describe("NativeArchiveValidationService", () => {
 
   it("rejects malformed chapter entries as an invalid snapshot", () => {
     expect(() => service.validateCourseSnapshot(snapshot([null]))).toThrow(
-      new BadRequestException("nativeArchive.error.invalidCourseSnapshot"),
+      new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"),
     );
   });
 
   it("rejects malformed lesson entries as an invalid snapshot", () => {
     expect(() => service.validateCourseSnapshot(snapshot(undefined, [null]))).toThrow(
-      new BadRequestException("nativeArchive.error.invalidCourseSnapshot"),
+      new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"),
     );
   });
 
   it("rejects malformed rows in any course snapshot collection", () => {
     expect(() =>
       service.validateCourseSnapshot({ ...snapshot(), assessments: [{ id: "invalid" }] }),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidCourseSnapshot"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"));
   });
 
   it("rejects malformed embedded live training before asset staging", () => {
@@ -189,7 +189,7 @@ describe("NativeArchiveValidationService", () => {
         ...snapshot(),
         liveTrainingLessons: [{ lessonId: LESSON_ID, language: "xx" }],
       }),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidCourseSnapshot"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"));
   });
 
   it("rejects unsupported languages in localized course fields", () => {
@@ -198,7 +198,7 @@ describe("NativeArchiveValidationService", () => {
         ...snapshot(),
         course: { ...(snapshot().course as object), baseLanguage: "xx" },
       }),
-    ).toThrow(new BadRequestException("nativeArchive.error.unsupportedLanguage"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.unsupportedLanguage"));
   });
 
   it("rejects lessons that reference a missing chapter", () => {
@@ -206,7 +206,7 @@ describe("NativeArchiveValidationService", () => {
       service.validateCourseSnapshot(
         snapshot(undefined, [{ id: LESSON_ID, chapterId: COURSE_ID }]),
       ),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidCourseSnapshot"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"));
   });
 
   it("accepts valid chapter and lesson identifiers and links", () => {
@@ -252,7 +252,7 @@ describe("NativeArchiveValidationService", () => {
           { language: SUPPORTED_LANGUAGES.EN, preferredAnswer: "Answer", acceptedAnswers: [] },
         ],
       }),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidCourseSnapshot"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"));
   });
 
   it("rejects open text settings without a valid question ID", () => {
@@ -261,7 +261,7 @@ describe("NativeArchiveValidationService", () => {
         ...snapshot(),
         assessmentQuestionOpenTextSettings: [{ minimumCharacters: 10 }],
       }),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidCourseSnapshot"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidCourseSnapshot"));
   });
 
   it("returns a validated learning path with its complete localized data", () => {
@@ -303,7 +303,7 @@ describe("NativeArchiveValidationService", () => {
       service.validateLearningPathSnapshot(path, NATIVE_ARCHIVE_KIND.LEARNING_PATH, PATH_ID, [
         COURSE_ID,
       ]),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidLearningPath"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidLearningPath"));
   });
 
   it("rejects unsupported locales through the learning path schema", () => {
@@ -324,7 +324,7 @@ describe("NativeArchiveValidationService", () => {
       service.validateLearningPathSnapshot(path, NATIVE_ARCHIVE_KIND.LEARNING_PATH, PATH_ID, [
         COURSE_ID,
       ]),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidLearningPath"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidLearningPath"));
   });
 
   it("rejects learning path links that do not match the bundled courses", () => {
@@ -345,6 +345,6 @@ describe("NativeArchiveValidationService", () => {
       service.validateLearningPathSnapshot(path, NATIVE_ARCHIVE_KIND.LEARNING_PATH, PATH_ID, [
         COURSE_ID,
       ]),
-    ).toThrow(new BadRequestException("nativeArchive.error.invalidLearningPath"));
+    ).toThrow(new BadRequestException("nativeArchive.errors.invalidLearningPath"));
   });
 });

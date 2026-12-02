@@ -30,7 +30,7 @@ export class NativeArchiveTusService {
     actor: CurrentUserType,
   ): Promise<NativeArchiveTusSession> {
     if (!this.s3Service.isConfigured()) {
-      throw new BadRequestException("nativeArchive.error.storageUnavailable");
+      throw new BadRequestException("nativeArchive.errors.storageUnavailable");
     }
 
     if (
@@ -38,7 +38,7 @@ export class NativeArchiveTusService {
       length < 1 ||
       length > NATIVE_ARCHIVE_LIMITS.MAX_ARCHIVE_BYTES
     ) {
-      throw new BadRequestException("nativeArchive.error.archiveTooLarge");
+      throw new BadRequestException("nativeArchive.errors.archiveTooLarge");
     }
 
     const id = randomUUID();
@@ -81,14 +81,14 @@ export class NativeArchiveTusService {
     id: string,
     actor: CurrentUserType,
   ): Promise<NativeArchiveUploadState> {
-    if (!isUuid(id)) throw new BadRequestException("nativeArchive.error.uploadNotFound");
+    if (!isUuid(id)) throw new BadRequestException("nativeArchive.errors.uploadNotFound");
 
     const state = await this.cache.get<NativeArchiveUploadState>(`native-archive:tus:${id}`);
 
-    if (!state) throw new BadRequestException("nativeArchive.error.uploadNotFound");
+    if (!state) throw new BadRequestException("nativeArchive.errors.uploadNotFound");
 
     if (state.userId !== actor.userId || state.tenantId !== actor.tenantId) {
-      throw new ForbiddenException("nativeArchive.error.accessDenied");
+      throw new ForbiddenException("nativeArchive.errors.accessDenied");
     }
 
     return state;
@@ -104,7 +104,7 @@ export class NativeArchiveTusService {
 
     if (offset !== state.offset) return { offset: state.offset, conflict: true };
 
-    if (state.completed) throw new BadRequestException("nativeArchive.error.uploadComplete");
+    if (state.completed) throw new BadRequestException("nativeArchive.errors.uploadComplete");
 
     this.assertValidChunk(state, bytes);
     if (state.offset === 0) await this.assertZipFileType(bytes);
@@ -119,12 +119,12 @@ export class NativeArchiveTusService {
 
   private assertValidChunk(state: NativeArchiveUploadState, bytes: Buffer): void {
     if (!bytes.length || state.offset + bytes.length > state.length) {
-      throw new BadRequestException("nativeArchive.error.invalidUploadChunk");
+      throw new BadRequestException("nativeArchive.errors.invalidUploadChunk");
     }
 
     const isFinalChunk = state.offset + bytes.length === state.length;
     if (bytes.length < NATIVE_ARCHIVE_LIMITS.MIN_PART_BYTES && !isFinalChunk) {
-      throw new BadRequestException("nativeArchive.error.invalidUploadChunk");
+      throw new BadRequestException("nativeArchive.errors.invalidUploadChunk");
     }
   }
 
@@ -134,7 +134,7 @@ export class NativeArchiveTusService {
     );
 
     if (detectedType?.mime !== "application/zip") {
-      throw new BadRequestException("nativeArchive.error.invalidUploadChunk");
+      throw new BadRequestException("nativeArchive.errors.invalidUploadChunk");
     }
   }
 
@@ -161,7 +161,7 @@ export class NativeArchiveTusService {
 
   private async finalizeMultipartUpload(state: NativeArchiveUploadState): Promise<void> {
     if (state.offset !== state.length) {
-      throw new BadRequestException("nativeArchive.error.uploadIncomplete");
+      throw new BadRequestException("nativeArchive.errors.uploadIncomplete");
     }
 
     if (!state.completed) {

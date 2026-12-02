@@ -7711,7 +7711,15 @@
       "appliedRefreshPending": "Zmiany zostały zastosowane. Odśwież kurs, jeśli nie są jeszcze widoczne.",
       "deepResearchPreferenceNotSaved": "Włączono pogłębiony research dla tej prośby, ale nie udało się zapisać ustawienia dla kolejnych wiadomości.",
       "webSearchPreferenceNotSaved": "Zezwolono na wyszukiwanie w tej prośbie, ale nie udało się zapisać tego ustawienia dla kolejnych wiadomości.",
-      "matchingQuestionUnsupported": "Luma nie może jeszcze edytować quizów z pytaniami typu dopasowanie. Edytuj ten quiz w edytorze quizów."
+      "matchingQuestionUnsupported": "Luma nie może jeszcze edytować quizów z pytaniami typu dopasowanie. Edytuj ten quiz w edytorze quizów.",
+      "assetPreviewUnsupported": "Nie można wyświetlić podglądu tego pliku",
+      "contextBindingConflict": "Kontekst tworzenia zmienił się. Odśwież stronę.",
+      "duplicateJudgeReference": "To samo kryterium AI Judge jest użyte dwukrotnie",
+      "duplicateTarget": "Ten element został już zmieniony",
+      "questionNotFound": "Nie znaleziono pytania",
+      "resourceOutsideCourse": "Zasób należy do innego kursu",
+      "socketDisconnected": "Połączenie zostało utracone. Połącz się ponownie.",
+      "translationStructureChanged": "Struktura się zmieniła. Otwórz tłumaczenie ponownie i spróbuj jeszcze raz."
     },
     "review": {
       "generatedImage": "Wygenerowana grafika",
@@ -7961,6 +7969,9 @@
       "lessonTitlePlaceholder": "Tytuł lekcji",
       "lessonType": "Typ lekcji",
       "removeLesson": "Usuń lekcję"
+    },
+    "linkPreview": {
+      "invalidUrl": "Wpisz prawidłowy link"
     }
   },
   "phishing": {

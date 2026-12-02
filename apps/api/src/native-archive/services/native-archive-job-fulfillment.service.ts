@@ -271,7 +271,7 @@ export class NativeArchiveJobFulfillmentService {
 
   private getTenantUploadKey(key: string | undefined, actor: CurrentUserType): string {
     if (!key || !key.startsWith(getNativeArchiveUploadPrefix(actor.tenantId))) {
-      throw new ForbiddenException("nativeArchive.error.invalidUpload");
+      throw new ForbiddenException("nativeArchive.errors.invalidUpload");
     }
 
     return key;
@@ -288,7 +288,7 @@ export class NativeArchiveJobFulfillmentService {
       importSource && this.sourceArchiveDownloadersBySourceKind.get(importSource.kind);
 
     if (!importSource || !downloadSourceArchive)
-      throw new ForbiddenException("nativeArchive.error.invalidJob");
+      throw new ForbiddenException("nativeArchive.errors.invalidJob");
 
     const download = await this.tenantDbRunnerService.runWithTenant(actor.tenantId, () =>
       downloadSourceArchive(importSource),
@@ -299,7 +299,7 @@ export class NativeArchiveJobFulfillmentService {
       download.contentLength > NATIVE_ARCHIVE_LIMITS.MAX_ARCHIVE_BYTES
     ) {
       download.stream.destroy();
-      throw new BadRequestException("nativeArchive.error.archiveTooLarge");
+      throw new BadRequestException("nativeArchive.errors.archiveTooLarge");
     }
 
     await pipeline(
@@ -322,7 +322,7 @@ export class NativeArchiveJobFulfillmentService {
       (action !== NATIVE_ARCHIVE_JOB_ACTION.EXPORT_COURSE &&
         action !== NATIVE_ARCHIVE_JOB_ACTION.EXPORT_LEARNING_PATH)
     ) {
-      throw new ForbiddenException("nativeArchive.error.invalidJob");
+      throw new ForbiddenException("nativeArchive.errors.invalidJob");
     }
 
     const kind =
@@ -381,7 +381,7 @@ export class NativeArchiveJobFulfillmentService {
     { rootId, actor, language, tenantOrigin }: NativeArchiveJob,
     progress: NativeArchiveProgressReporter,
   ): Promise<NativeArchiveJobResult> {
-    if (!rootId) throw new ForbiddenException("nativeArchive.error.invalidJob");
+    if (!rootId) throw new ForbiddenException("nativeArchive.errors.invalidJob");
 
     const exportKey = getNativeArchiveExportKey(actor.tenantId, randomUUID());
 

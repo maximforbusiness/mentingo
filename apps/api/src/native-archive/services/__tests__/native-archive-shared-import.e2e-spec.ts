@@ -224,7 +224,7 @@ describe("Native archive shared course import (e2e)", () => {
     await importArchive(zipPath, NATIVE_ARCHIVE_IMPORT_MODES.COPY);
 
     await expect(importArchive(zipPath, NATIVE_ARCHIVE_IMPORT_MODES.SYNC)).rejects.toThrow(
-      "nativeArchive.error.courseNotSyncable",
+      "nativeArchive.errors.courseNotSyncable",
     );
   });
 
@@ -240,7 +240,7 @@ describe("Native archive shared course import (e2e)", () => {
     );
 
     await expect(importArchive(zipPath, NATIVE_ARCHIVE_IMPORT_MODES.SYNC)).rejects.toThrow(
-      "nativeArchive.error.invalidArchive",
+      "nativeArchive.errors.invalidArchive",
     );
   });
 });

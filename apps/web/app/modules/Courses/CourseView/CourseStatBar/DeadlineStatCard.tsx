@@ -2,6 +2,7 @@ import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "~/lib/utils";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 
 // 24 hours expressed in milliseconds.
 const MILLISECONDS_PER_DAY = 86_400_000;
@@ -19,11 +20,13 @@ export default function DeadlineStatCard({
   isAdminExperience,
   onOpen,
 }: DeadlineStatCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const daysLeft = dueDate
     ? Math.max(0, Math.ceil((new Date(dueDate).getTime() - Date.now()) / MILLISECONDS_PER_DAY))
     : 0;
-  const formattedDueDate = dueDate ? new Date(dueDate).toLocaleDateString() : null;
+  const formattedDueDate = dueDate
+    ? formatLocalizedDate(i18n.language, dueDate, "d MMM yyyy")
+    : null;
 
   return (
     <button

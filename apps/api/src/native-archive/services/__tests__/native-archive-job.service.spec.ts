@@ -28,16 +28,16 @@ describe("NativeArchiveJobService", () => {
       jobId: "import-job",
     });
     await expect(service.enqueueArchiveImportFromStorageKey(otherKey, ACTOR)).rejects.toThrow(
-      "nativeArchive.error.invalidUpload",
+      "nativeArchive.errors.invalidUpload",
     );
     expect(queueService.enqueue).toHaveBeenCalledTimes(1);
   });
 
   it.each([
-    ["nativeArchive.error.invalidArchive", "nativeArchive.error.invalidArchive"],
-    ["nativeArchive.error.storageUnavailable", "nativeArchive.error.storageUnavailable"],
-    ["Error: database connection details", "nativeArchive.error.jobFailed"],
-    ["nativeArchive.error.notAnArchiveError", "nativeArchive.error.jobFailed"],
+    ["nativeArchive.errors.invalidArchive", "nativeArchive.errors.invalidArchive"],
+    ["nativeArchive.errors.storageUnavailable", "nativeArchive.errors.storageUnavailable"],
+    ["Error: database connection details", "nativeArchive.errors.jobFailed"],
+    ["nativeArchive.errors.notAnArchiveError", "nativeArchive.errors.jobFailed"],
     [null, null],
   ])("returns a safe failed reason for %s", async (failedReason, expected) => {
     const job = {
@@ -79,7 +79,7 @@ describe("NativeArchiveJobService", () => {
 
     job.returnvalue.key = "0180960e-af5b-4f4b-81ba-a1a9f3b85600/native-archive/exports/package.zip";
     await expect(service.getArchiveDownloadStream("export-job", ACTOR)).rejects.toThrow(
-      "nativeArchive.error.notReady",
+      "nativeArchive.errors.notReady",
     );
     expect(storage.getFileStream).toHaveBeenCalledTimes(1);
   });
@@ -174,7 +174,7 @@ describe("NativeArchiveJobService", () => {
     });
 
     await expect(service.getArchiveDownloadUrl("export-job", ACTOR)).rejects.toThrow(
-      "nativeArchive.error.notReady",
+      "nativeArchive.errors.notReady",
     );
     expect(storage.getSignedUrl).not.toHaveBeenCalled();
   });

@@ -36,7 +36,7 @@ import type { Readable } from "node:stream";
 
 /** Rejects an archive that does not satisfy the native ZIP format. */
 function rejectInvalidArchive(): never {
-  throw new BadRequestException("nativeArchive.error.invalidArchive");
+  throw new BadRequestException("nativeArchive.errors.invalidArchive");
 }
 
 type ByteBudget = { remainingBytes: number };
@@ -53,7 +53,7 @@ async function pipeAndHashAsset(
   const hashingStream = new Transform({
     transform(chunk: Buffer, _encoding, callback) {
       if (chunk.length > entryLimit - byteLength || chunk.length > budget.remainingBytes) {
-        callback(new BadRequestException("nativeArchive.error.assetTooLarge"));
+        callback(new BadRequestException("nativeArchive.errors.assetTooLarge"));
         return;
       }
 
@@ -202,7 +202,7 @@ export function createSizeLimitedArchiveStream(): Transform {
       archiveBytes += chunk.length;
 
       if (archiveBytes > NATIVE_ARCHIVE_LIMITS.MAX_ARCHIVE_BYTES) {
-        callback(new BadRequestException("nativeArchive.error.archiveTooLarge"));
+        callback(new BadRequestException("nativeArchive.errors.archiveTooLarge"));
         return;
       }
 
@@ -256,7 +256,7 @@ export async function openValidatedZipEntries(archivePath: string) {
   const archiveStats = await stat(archivePath);
 
   if (archiveStats.size > NATIVE_ARCHIVE_LIMITS.MAX_ARCHIVE_BYTES) {
-    throw new BadRequestException("nativeArchive.error.archiveTooLarge");
+    throw new BadRequestException("nativeArchive.errors.archiveTooLarge");
   }
 
   const zipDirectory = await unzipper.Open.file(archivePath);
@@ -362,7 +362,7 @@ function assertSupportedManifestVersion(manifestValue: unknown): void {
     manifestValue.format === NATIVE_ARCHIVE_FORMAT &&
     manifestValue.version !== NATIVE_ARCHIVE_VERSION
   ) {
-    throw new BadRequestException("nativeArchive.error.unsupportedVersion");
+    throw new BadRequestException("nativeArchive.errors.unsupportedVersion");
   }
 }
 
@@ -519,7 +519,7 @@ export function openVerifiedAsset(
     ? entriesByPath.get(assetPath)
     : undefined;
 
-  if (!assetEntry) throw new BadRequestException("nativeArchive.error.missingAsset");
+  if (!assetEntry) throw new BadRequestException("nativeArchive.errors.missingAsset");
 
   return assetEntry.stream();
 }

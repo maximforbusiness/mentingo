@@ -7651,7 +7651,15 @@
       "appliedRefreshPending": "Změny byly použity. Pokud je ještě nevidíte, obnovte kurz.",
       "deepResearchPreferenceNotSaved": "Hloubkový výzkum byl pro tento požadavek povolen, ale nastavení se nepodařilo uložit pro další zprávy.",
       "webSearchPreferenceNotSaved": "Vyhledávání na webu bylo pro tento požadavek povoleno, ale nastavení se nepodařilo uložit pro další zprávy.",
-      "matchingQuestionUnsupported": "Luma zatím neumí upravovat kvízy s otázkami na přiřazování. Upravte tento kvíz v editoru kvízů."
+      "matchingQuestionUnsupported": "Luma zatím neumí upravovat kvízy s otázkami na přiřazování. Upravte tento kvíz v editoru kvízů.",
+      "assetPreviewUnsupported": "Tento soubor nelze zobrazit v náhledu",
+      "contextBindingConflict": "Kontext tvorby se změnil. Načtěte stránku znovu.",
+      "duplicateJudgeReference": "Stejné kritérium AI Judge je použito dvakrát",
+      "duplicateTarget": "Tato položka již byla změněna",
+      "questionNotFound": "Otázka nenalezena",
+      "resourceOutsideCourse": "Zdroj patří k jinému kurzu",
+      "socketDisconnected": "Připojení bylo přerušeno. Připojte se znovu.",
+      "translationStructureChanged": "Struktura se změnila. Znovu otevřete překlad a zkuste to."
     },
     "review": {
       "generatedImage": "Vygenerovaný obrázek",
@@ -7901,6 +7909,9 @@
       "lessonTitlePlaceholder": "Název lekce",
       "lessonType": "Typ lekce",
       "removeLesson": "Odebrat lekci"
+    },
+    "linkPreview": {
+      "invalidUrl": "Zadejte platný odkaz"
     }
   },
   "phishing": {

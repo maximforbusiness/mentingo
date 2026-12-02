@@ -30,7 +30,7 @@ export function useCreatePassword() {
 
       toast({
         variant: "destructive",
-        description: message ? t(message) : t("common.error"),
+        description: message ? t(message) : t("common.error.somethingWentWrong"),
       });
     },
   });

@@ -295,7 +295,7 @@ describe("NativeArchiveImportService", () => {
     );
 
     await expect(service.importArchive("archive.zip", ACTOR)).rejects.toThrow(
-      "nativeArchive.error.invalidCourseSnapshot",
+      "nativeArchive.errors.invalidCourseSnapshot",
     );
     expect(assetsService.stageArchiveAssets).not.toHaveBeenCalled();
     expect(cleanup).toHaveBeenCalledTimes(1);
@@ -392,7 +392,7 @@ describe("NativeArchiveImportService category identity", () => {
     courseTransferGraphRepository.createCategoryFromSource.mockResolvedValue(undefined);
 
     await expect(service["resolveImportedCategoryId"](snapshot as never)).rejects.toThrow(
-      "nativeArchive.error.categoryCreationFailed",
+      "nativeArchive.errors.categoryCreationFailed",
     );
   });
 
@@ -403,7 +403,7 @@ describe("NativeArchiveImportService category identity", () => {
       service["resolveImportedCategoryId"]({
         category: { title: {}, baseLanguage: "pl" },
       } as never),
-    ).rejects.toThrow("nativeArchive.error.invalidCategory");
+    ).rejects.toThrow("nativeArchive.errors.invalidCategory");
     expect(courseTransferGraphRepository.findCategoryByBaseTitle).not.toHaveBeenCalled();
     expect(courseTransferGraphRepository.findCategoryByStoredBaseTitle).not.toHaveBeenCalled();
     expect(courseTransferGraphRepository.createCategoryFromSource).not.toHaveBeenCalled();

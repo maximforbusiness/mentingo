@@ -249,7 +249,7 @@ describe("ForumCourseDiscussionPage", () => {
     await waitFor(() =>
       expect(toast).toHaveBeenCalledWith({
         variant: "destructive",
-        description: "The message could not be sent.",
+        description: "The message you reply to is no longer available",
       }),
     );
     expect(messageInput).toHaveValue("Is anyone there?");

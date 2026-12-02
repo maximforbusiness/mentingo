@@ -96,7 +96,7 @@ export class NativeArchiveController {
     const state = await this.nativeArchiveTusService.getImportUploadSession(id, actor);
 
     if (Number(request.headers["upload-length"]) !== state.length) {
-      throw new BadRequestException("nativeArchive.error.invalidUploadLength");
+      throw new BadRequestException("nativeArchive.errors.invalidUploadLength");
     }
     this.setTusProtocolHeaders(response, { Location: `/api/native-archives/tus/${id}` });
 
@@ -135,7 +135,7 @@ export class NativeArchiveController {
     const offset = Number(request.headers["upload-offset"]);
 
     if (!Number.isSafeInteger(offset) || !Buffer.isBuffer(request.body)) {
-      throw new BadRequestException("nativeArchive.error.invalidUploadChunk");
+      throw new BadRequestException("nativeArchive.errors.invalidUploadChunk");
     }
 
     const result = await this.nativeArchiveTusService.uploadImportChunk(
@@ -169,7 +169,7 @@ export class NativeArchiveController {
 
   private assertSupportedTusVersion(request: Request) {
     if (request.headers["tus-resumable"] !== "1.0.0") {
-      throw new BadRequestException("nativeArchive.error.unsupportedTusVersion");
+      throw new BadRequestException("nativeArchive.errors.unsupportedTusVersion");
     }
   }
 
@@ -248,7 +248,7 @@ export class NativeArchiveController {
     @UploadedFile() file: Express.Multer.File,
     @CurrentUser() actor: CurrentUserType,
   ) {
-    if (!file) throw new BadRequestException("nativeArchive.error.fileRequired");
+    if (!file) throw new BadRequestException("nativeArchive.errors.fileRequired");
 
     return new BaseResponse(
       await this.nativeArchiveJobService.enqueueArchiveImportFromFile(file, actor),

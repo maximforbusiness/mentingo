@@ -44,7 +44,7 @@ function archiveFromFiles(
 ): ParsedNativeArchive {
   const getFilePath = (assetPath: string) => {
     const filePath = filePathByAssetPath.get(assetPath);
-    if (!filePath) throw new Error("nativeArchive.error.missingAsset");
+    if (!filePath) throw new Error("nativeArchive.errors.missingAsset");
     return filePath;
   };
 
@@ -286,7 +286,7 @@ describe("NativeArchiveAssetsService", () => {
         ACTOR,
         [courseSnapshot(asset.sourceReference)],
       ),
-    ).rejects.toThrow("nativeArchive.error.invalidAssetReference");
+    ).rejects.toThrow("nativeArchive.errors.invalidAssetReference");
     expect(fileService.uploadResource).not.toHaveBeenCalled();
     expect(storage.uploadFile).not.toHaveBeenCalled();
     await rm(directory, { recursive: true, force: true });
@@ -376,7 +376,7 @@ describe("NativeArchiveAssetsService", () => {
           } as SourceSnapshot,
         ],
       ),
-    ).rejects.toThrow("nativeArchive.error.missingAsset");
+    ).rejects.toThrow("nativeArchive.errors.missingAsset");
 
     expect(fileService.deleteFile).toHaveBeenCalledWith(IMAGE_FILE_KEY);
     expect(fileService.archiveResources).toHaveBeenCalledWith([

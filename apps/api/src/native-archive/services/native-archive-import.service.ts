@@ -159,13 +159,13 @@ export class NativeArchiveImportService {
     progress: NativeArchiveProgressReporter,
   ): Promise<NativeArchiveImportResult> {
     if (parsed.manifest.kind !== NATIVE_ARCHIVE_KIND.COURSE)
-      throw new BadRequestException("nativeArchive.error.invalidArchive");
+      throw new BadRequestException("nativeArchive.errors.invalidArchive");
 
     const snapshot = this.nativeArchiveValidationService.validateCourseSnapshot(
       parsed.courses[parsed.manifest.rootId],
     );
     if (snapshot.course.id !== parsed.manifest.rootId)
-      throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+      throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
 
     const originalId = snapshot.course.originalId ?? snapshot.course.id;
     const existingCourse = await this.nativeArchiveImportRepository.findCourseByArchiveIdentity(
@@ -174,7 +174,7 @@ export class NativeArchiveImportService {
       actor.tenantId,
     );
     if (existingCourse && existingCourse.originType !== COURSE_ORIGIN_TYPES.EXPORTED)
-      throw new BadRequestException("nativeArchive.error.courseNotSyncable");
+      throw new BadRequestException("nativeArchive.errors.courseNotSyncable");
 
     const targetCourseId = existingCourse?.id ?? this.getTargetId(originalId, actor.tenantId);
     if (existingCourse) await this.assertMissingLiveTrainingAvailable(snapshot, targetCourseId);
@@ -294,14 +294,14 @@ export class NativeArchiveImportService {
 
   private async assertImportPermissions(parsed: ParsedNativeArchive, actor: CurrentUserType) {
     if (!(await this.hasCurrentPermission(actor, PERMISSIONS.COURSE_CREATE))) {
-      throw new ForbiddenException("nativeArchive.error.createAccessRequired");
+      throw new ForbiddenException("nativeArchive.errors.createAccessRequired");
     }
 
     if (
       parsed.manifest.kind === NATIVE_ARCHIVE_KIND.LEARNING_PATH &&
       !(await this.hasCurrentPermission(actor, PERMISSIONS.LEARNING_PATH_CREATE))
     ) {
-      throw new ForbiddenException("nativeArchive.error.createAccessRequired");
+      throw new ForbiddenException("nativeArchive.errors.createAccessRequired");
     }
   }
 
@@ -330,7 +330,7 @@ export class NativeArchiveImportService {
         parsed.courses[id],
       );
       if (snapshot.course.id !== id) {
-        throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+        throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
       }
       return snapshot;
     });
@@ -343,7 +343,7 @@ export class NativeArchiveImportService {
     );
 
     const sourceRoot = learningPath ?? snapshots[0]?.course;
-    if (!sourceRoot) throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+    if (!sourceRoot) throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
 
     const originalRootId = sourceRoot.originalId ?? sourceRoot.id;
     const existingRoot = learningPath
@@ -392,7 +392,7 @@ export class NativeArchiveImportService {
     const targetRootId = learningPath
       ? this.getTargetId(originalRootId, tenantId)
       : courseIdMap.get(parsed.manifest.rootId);
-    if (!targetRootId) throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+    if (!targetRootId) throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
 
     return {
       missing,
@@ -435,7 +435,7 @@ export class NativeArchiveImportService {
 
   private async assertLiveTrainingEnabled(): Promise<void> {
     if (!(await this.settingsService.getGlobalSettings()).liveTrainingEnabled) {
-      throw new BadRequestException("nativeArchive.error.liveTrainingUnavailable");
+      throw new BadRequestException("nativeArchive.errors.liveTrainingUnavailable");
     }
   }
 
@@ -446,7 +446,7 @@ export class NativeArchiveImportService {
 
       const embeddings = await this.ragService.getEmbeddings(chunks.map((chunk) => chunk.content));
       if (embeddings.length !== chunks.length) {
-        throw new BadRequestException("nativeArchive.error.embeddingUnavailable");
+        throw new BadRequestException("nativeArchive.errors.embeddingUnavailable");
       }
       chunks.forEach((chunk, index) => {
         chunk.embedding = embeddings[index];
@@ -467,14 +467,14 @@ export class NativeArchiveImportService {
       for (const snapshot of staged.snapshots) {
         const targetCourseId = plan.courseIdMap.get(snapshot.course.id);
         if (!targetCourseId)
-          throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+          throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
         createdCourseIds.push(
           await this.createImportedCourse(snapshot, targetCourseId, actor, staged),
         );
       }
 
       if (parsed.manifest.kind === NATIVE_ARCHIVE_KIND.LEARNING_PATH) {
-        if (!learningPath) throw new BadRequestException("nativeArchive.error.invalidLearningPath");
+        if (!learningPath) throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
         await this.createImportedLearningPath(
           actor,
           staged,
@@ -536,7 +536,7 @@ export class NativeArchiveImportService {
   ): Promise<UUIDType> {
     const categoryTitle = snapshot.category.title[snapshot.category.baseLanguage];
     if (typeof categoryTitle !== "string" || !categoryTitle) {
-      throw new BadRequestException("nativeArchive.error.invalidCategory");
+      throw new BadRequestException("nativeArchive.errors.invalidCategory");
     }
 
     const existingCategory =
@@ -555,7 +555,7 @@ export class NativeArchiveImportService {
     const categoryId =
       createdCategory?.id ??
       (await this.courseTransferGraphRepository.findCategoryByStoredBaseTitle(categoryTitle))?.id;
-    if (!categoryId) throw new BadRequestException("nativeArchive.error.categoryCreationFailed");
+    if (!categoryId) throw new BadRequestException("nativeArchive.errors.categoryCreationFailed");
 
     return categoryId;
   }
@@ -592,7 +592,7 @@ export class NativeArchiveImportService {
     sourceId: UUIDType,
   ): UUIDType {
     const targetId = courseIdMap.get(sourceId);
-    if (!targetId) throw new BadRequestException("nativeArchive.error.invalidLearningPath");
+    if (!targetId) throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
     return targetId;
   }
 
@@ -634,14 +634,14 @@ export class NativeArchiveImportService {
   async dismissImportedLiveTrainingReview(id: UUIDType, actor: CurrentUserType): Promise<void> {
     const training = await this.nativeArchiveImportRepository.findLiveTrainingById(id);
 
-    if (!training) throw new BadRequestException("nativeArchive.error.liveTrainingNotFound");
+    if (!training) throw new BadRequestException("nativeArchive.errors.liveTrainingNotFound");
 
     const canManage =
       (await this.hasCurrentPermission(actor, PERMISSIONS.LIVE_TRAINING_UPDATE)) ||
       ((await this.hasCurrentPermission(actor, PERMISSIONS.LIVE_TRAINING_UPDATE_OWN)) &&
         training.authorId === actor.userId);
 
-    if (!canManage) throw new ForbiddenException("nativeArchive.error.accessDenied");
+    if (!canManage) throw new ForbiddenException("nativeArchive.errors.accessDenied");
 
     await this.nativeArchiveImportRepository.updateLiveTrainingMetadata(id, {
       ...(isRecord(training.metadata) ? training.metadata : {}),

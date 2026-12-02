@@ -183,12 +183,12 @@ export class NativeArchiveLiveTrainingService {
     }
 
     if (!Value.Check(nativeArchiveLiveTrainingLessonsSchema, records)) {
-      throw new BadRequestException("nativeArchive.error.invalidLiveTraining");
+      throw new BadRequestException("nativeArchive.errors.invalidLiveTraining");
     }
 
     const cleaned = Value.Clean(nativeArchiveLiveTrainingLessonsSchema, structuredClone(records));
     if (!Value.Check(nativeArchiveLiveTrainingLessonsSchema, cleaned)) {
-      throw new BadRequestException("nativeArchive.error.invalidLiveTraining");
+      throw new BadRequestException("nativeArchive.errors.invalidLiveTraining");
     }
     return cleaned;
   }
@@ -207,13 +207,13 @@ export class NativeArchiveLiveTrainingService {
       const sourceLesson = lessonsById.get(record.lessonId);
 
       if (!sourceLesson || sourceLesson.type !== LESSON_TYPES.LIVE_TRAINING) {
-        throw new BadRequestException("nativeArchive.error.invalidLiveTraining");
+        throw new BadRequestException("nativeArchive.errors.invalidLiveTraining");
       }
 
       const mappedChapterId = chapterMap.get(sourceLesson.chapterId);
 
       if (!mappedChapterId) {
-        throw new BadRequestException("nativeArchive.error.invalidLiveTraining");
+        throw new BadRequestException("nativeArchive.errors.invalidLiveTraining");
       }
 
       return { record, sourceLesson, mappedChapterId };
@@ -229,7 +229,7 @@ export class NativeArchiveLiveTrainingService {
     );
 
     if (hasUncoveredLesson) {
-      throw new BadRequestException("nativeArchive.error.liveTrainingIncomplete");
+      throw new BadRequestException("nativeArchive.errors.liveTrainingIncomplete");
     }
   }
 

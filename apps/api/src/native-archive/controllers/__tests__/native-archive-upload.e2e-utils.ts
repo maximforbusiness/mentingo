@@ -57,9 +57,9 @@ export function createNativeArchiveUploadE2EDoubles() {
   const nextJobId = () => `native-archive-${jobs.size + 1}`;
   const ensureActor = (jobId: string, actor: Actor) => {
     const job = jobs.get(jobId);
-    if (!job) throw new NotFoundException("nativeArchive.error.jobNotFound");
+    if (!job) throw new NotFoundException("nativeArchive.errors.jobNotFound");
     if (job.actor.tenantId !== actor.tenantId || job.actor.userId !== actor.userId) {
-      throw new ForbiddenException("nativeArchive.error.accessDenied");
+      throw new ForbiddenException("nativeArchive.errors.accessDenied");
     }
     return job;
   };
@@ -79,7 +79,7 @@ export function createNativeArchiveUploadE2EDoubles() {
     }),
     enqueueArchiveImportFromStorageKey: jest.fn(async (key: string, actor: Actor) => {
       if (!key.startsWith(`${actor.tenantId}/native-archive/uploads/`)) {
-        throw new ForbiddenException("nativeArchive.error.invalidUpload");
+        throw new ForbiddenException("nativeArchive.errors.invalidUpload");
       }
       const id = nextJobId();
       jobs.set(id, { actor, state: "waiting", result: null });
@@ -97,7 +97,7 @@ export function createNativeArchiveUploadE2EDoubles() {
     }),
     getArchiveDownloadStream: jest.fn(async (id: string, actor: Actor) => {
       const job = ensureActor(id, actor);
-      if (job.state !== "completed") throw new NotFoundException("nativeArchive.error.notReady");
+      if (job.state !== "completed") throw new NotFoundException("nativeArchive.errors.notReady");
       return {
         file: { stream: Readable.from(Buffer.from("archive")), contentLength: 7 },
         filename: "mentingo-package.zip",

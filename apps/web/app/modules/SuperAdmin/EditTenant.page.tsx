@@ -30,6 +30,7 @@ import {
   toMaxUsersOverflowPercentage,
   toUserCapacityFormValue,
 } from "~/modules/SuperAdmin/utils/userCapacity.utils";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { setPageTitle } from "~/utils/setPageTitle";
 
 import { TENANT_FORM_HANDLES, TENANT_PAGE_HANDLES } from "../../../e2e/data/tenants/handles";
@@ -46,7 +47,7 @@ const TENANT_STANDINGS = {
 
 export default function EditTenantPage() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id: tenantId } = useParams();
   const { data: tenant, isLoading } = useTenant(tenantId ?? "");
   const { mutateAsync: updateTenant, isPending } = useUpdateTenant();
@@ -114,7 +115,7 @@ export default function EditTenantPage() {
 
   const accessSummary = tenant.accessEndsAt
     ? t("superAdminTenantsView.edit.accessEndsOn", {
-        date: new Date(tenant.accessEndsAt).toLocaleString(),
+        date: formatLocalizedDate(i18n.language, tenant.accessEndsAt),
       })
     : t("superAdminTenantsView.edit.unlimitedAccess");
 

@@ -99,7 +99,7 @@ describe("native archive ZIP", () => {
     await writeArchive({ ...validCourseManifest(), version: 999 });
 
     await expect(readNativeArchive(zipPath)).rejects.toThrow(
-      "nativeArchive.error.unsupportedVersion",
+      "nativeArchive.errors.unsupportedVersion",
     );
   });
 
@@ -119,7 +119,7 @@ describe("native archive ZIP", () => {
     ];
 
     await expect(verifyAssetDigests(assets, entriesByPath)).rejects.toThrow(
-      "nativeArchive.error.assetTooLarge",
+      "nativeArchive.errors.assetTooLarge",
     );
     expect(stream).toHaveBeenCalledTimes(1);
     expect(await readdir(temporaryDirectory)).toEqual([]);
@@ -151,7 +151,7 @@ describe("native archive ZIP", () => {
       );
 
       await expect(verifyAssetDigests(assets, entriesByPath)).rejects.toThrow(
-        "nativeArchive.error.assetTooLarge",
+        "nativeArchive.errors.assetTooLarge",
       );
       expect(await readdir(temporaryDirectory)).toEqual([]);
     } finally {
@@ -201,7 +201,7 @@ describe("native archive ZIP", () => {
   ])("rejects %s", async (_description, overrides) => {
     await writeArchive({ ...validCourseManifest(), ...overrides });
 
-    await expect(readNativeArchive(zipPath)).rejects.toThrow("nativeArchive.error.invalidArchive");
+    await expect(readNativeArchive(zipPath)).rejects.toThrow("nativeArchive.errors.invalidArchive");
   });
 
   async function writeBuiltArchive(fileContents: Record<string, string>) {
@@ -250,7 +250,7 @@ describe("native archive ZIP", () => {
       const [handout] = parsed.manifest.assets;
 
       expect((await buffer(parsed.openAsset(handout!.path))).toString()).toBe("handout bytes");
-      expect(() => parsed.openAsset("manifest.json")).toThrow("nativeArchive.error.missingAsset");
+      expect(() => parsed.openAsset("manifest.json")).toThrow("nativeArchive.errors.missingAsset");
     } finally {
       await parsed.cleanup();
     }
@@ -276,7 +276,7 @@ describe("native archive ZIP", () => {
     ]);
 
     await expect(verifyAssetDigests(assets, entriesByPath)).rejects.toThrow(
-      "nativeArchive.error.invalidArchive",
+      "nativeArchive.errors.invalidArchive",
     );
   });
 

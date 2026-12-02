@@ -7646,7 +7646,15 @@
       "appliedRefreshPending": "Pakeitimai pritaikyti. Atnaujinkite kursą, jei jų dar nematote.",
       "deepResearchPreferenceNotSaved": "Šiai užklausai išsamus tyrimas įjungtas, bet nustatymo nepavyko išsaugoti būsimiems pranešimams.",
       "webSearchPreferenceNotSaved": "Šiai užklausai paieška internete leista, bet nustatymo nepavyko išsaugoti būsimiems pranešimams.",
-      "matchingQuestionUnsupported": "Luma dar negali redaguoti testų su derinimo klausimais. Redaguokite šį testą testų redaktoriuje."
+      "matchingQuestionUnsupported": "Luma dar negali redaguoti testų su derinimo klausimais. Redaguokite šį testą testų redaktoriuje.",
+      "assetPreviewUnsupported": "Šio failo peržiūra negalima",
+      "contextBindingConflict": "Kūrimo kontekstas pasikeitė. Perkraukite puslapį.",
+      "duplicateJudgeReference": "Tas pats AI Judge kriterijus naudojamas du kartus",
+      "duplicateTarget": "Šis elementas jau buvo pakeistas",
+      "questionNotFound": "Klausimas nerastas",
+      "resourceOutsideCourse": "Išteklius priklauso kitam kursui",
+      "socketDisconnected": "Ryšys nutrūko. Prisijunkite iš naujo.",
+      "translationStructureChanged": "Struktūra pasikeitė. Iš naujo atidarykite vertimą ir bandykite dar kartą."
     },
     "review": {
       "generatedImage": "Sugeneruotas paveikslėlis",
@@ -7896,6 +7904,9 @@
       "lessonTitlePlaceholder": "Pamokos pavadinimas",
       "lessonType": "Pamokos tipas",
       "removeLesson": "Pašalinti pamoką"
+    },
+    "linkPreview": {
+      "invalidUrl": "Įveskite galiojančią nuorodą"
     }
   },
   "phishing": {

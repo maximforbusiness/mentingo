@@ -100,7 +100,7 @@ export class NativeArchiveAssetsService {
     progress: NativeArchiveProgressReporter,
   ): NativeArchiveAssetStagingContext {
     if (archive.manifest.assets.length && !this.s3Service.isConfigured()) {
-      throw new BadRequestException("nativeArchive.error.storageUnavailable");
+      throw new BadRequestException("nativeArchive.errors.storageUnavailable");
     }
 
     const importPrefix = getNativeArchiveImportPrefix(actor.tenantId, randomUUID());
@@ -207,12 +207,12 @@ export class NativeArchiveAssetsService {
     archive: ParsedNativeArchive,
   ): Promise<Express.Multer.File> {
     if (asset.byteLength > MAX_FILE_SIZE_BYTES) {
-      throw new BadRequestException("nativeArchive.error.invalidAssetReference");
+      throw new BadRequestException("nativeArchive.errors.invalidAssetReference");
     }
 
     const sourceBuffer = await buffer(archive.openAsset(asset.path));
     if (sourceBuffer.length > MAX_FILE_SIZE_BYTES) {
-      throw new BadRequestException("nativeArchive.error.invalidAssetReference");
+      throw new BadRequestException("nativeArchive.errors.invalidAssetReference");
     }
 
     try {
@@ -235,7 +235,7 @@ export class NativeArchiveAssetsService {
       await nativeArchiveImageFilePipe.transform(file);
       return file;
     } catch {
-      throw new BadRequestException("nativeArchive.error.invalidAssetReference");
+      throw new BadRequestException("nativeArchive.errors.invalidAssetReference");
     }
   }
 

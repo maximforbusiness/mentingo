@@ -231,7 +231,7 @@ describe("Integration native archive export (e2e)", () => {
 
     expect(status).toMatchObject({
       state: NATIVE_ARCHIVE_JOB_STATE.FAILED,
-      failedReason: "nativeArchive.error.courseNotFound",
+      failedReason: "nativeArchive.errors.courseNotFound",
     });
     expect(storage.uploadedKeys).toEqual([]);
   });
@@ -255,7 +255,7 @@ describe("Integration native archive export (e2e)", () => {
         403,
       );
 
-      expect(response.body).toMatchObject({ message: "nativeArchive.error.accessDenied" });
+      expect(response.body).toMatchObject({ message: "nativeArchive.errors.accessDenied" });
     },
   );
 
@@ -264,7 +264,7 @@ describe("Integration native archive export (e2e)", () => {
 
     const response = await getJobStatus(apiKey, contentTenant.id, UNKNOWN_JOB_ID).expect(404);
 
-    expect(response.body).toMatchObject({ message: "nativeArchive.error.jobNotFound" });
+    expect(response.body).toMatchObject({ message: "nativeArchive.errors.jobNotFound" });
   });
 
   it("requires an integration key", async () => {

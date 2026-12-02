@@ -509,7 +509,7 @@ describe("Native archive import (e2e)", () => {
 
     await expect(
       importArchive(zipPath, { userId: student.id, tenantId: actor.tenantId } as CurrentUserType),
-    ).rejects.toThrow("nativeArchive.error.createAccessRequired");
+    ).rejects.toThrow("nativeArchive.errors.createAccessRequired");
   });
 
   it("rejects a malformed course snapshot before creating destination rows", async () => {
@@ -521,7 +521,7 @@ describe("Native archive import (e2e)", () => {
     );
 
     await expect(importArchive(zipPath)).rejects.toThrow(
-      "nativeArchive.error.invalidCourseSnapshot",
+      "nativeArchive.errors.invalidCourseSnapshot",
     );
     const destinationId = uuidv5(`native-archive:${INVALID_COURSE_ID}`, actor.tenantId);
     expect(await db.select().from(courses).where(eq(courses.id, destinationId))).toHaveLength(0);

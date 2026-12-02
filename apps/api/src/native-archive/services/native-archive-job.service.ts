@@ -66,7 +66,7 @@ export class NativeArchiveJobService {
     exportAccess: NativeArchiveExportAccess = NATIVE_ARCHIVE_EXPORT_ACCESS.ACTOR_PERMISSIONS,
   ): Promise<NativeArchiveJobReceipt> {
     if (!this.s3Service.isConfigured()) {
-      throw new BadRequestException("nativeArchive.error.storageUnavailable");
+      throw new BadRequestException("nativeArchive.errors.storageUnavailable");
     }
 
     const action =
@@ -96,7 +96,7 @@ export class NativeArchiveJobService {
     tenantOrigin?: string | null,
   ): Promise<NativeArchiveJobReceipt> {
     if (!this.s3Service.isConfigured()) {
-      throw new BadRequestException("nativeArchive.error.storageUnavailable");
+      throw new BadRequestException("nativeArchive.errors.storageUnavailable");
     }
 
     const job = await this.queueService.enqueue(
@@ -122,7 +122,7 @@ export class NativeArchiveJobService {
     if (!this.s3Service.isConfigured()) {
       await rm(file.path, { force: true });
 
-      throw new BadRequestException("nativeArchive.error.storageUnavailable");
+      throw new BadRequestException("nativeArchive.errors.storageUnavailable");
     }
 
     const key = getNativeArchiveUploadKey(actor.tenantId, randomUUID());
@@ -146,7 +146,7 @@ export class NativeArchiveJobService {
     { importSource, importMode }: NativeArchiveImportOptions = {},
   ): Promise<NativeArchiveJobReceipt> {
     if (!key.startsWith(getNativeArchiveUploadPrefix(actor.tenantId))) {
-      throw new ForbiddenException("nativeArchive.error.invalidUpload");
+      throw new ForbiddenException("nativeArchive.errors.invalidUpload");
     }
 
     const job = await this.queueService.enqueue(
@@ -247,12 +247,12 @@ export class NativeArchiveJobService {
     const job = await this.getAuthorizedArchiveJob(jobId, actor);
 
     if ((await job.getState()) !== NATIVE_ARCHIVE_JOB_STATE.COMPLETED)
-      throw new NotFoundException("nativeArchive.error.notReady");
+      throw new NotFoundException("nativeArchive.errors.notReady");
 
     const key = this.getArchiveExportKey(job.returnvalue);
 
     if (!key || !this.isArchiveExportKeyForTenant(key, actor.tenantId)) {
-      throw new NotFoundException("nativeArchive.error.notReady");
+      throw new NotFoundException("nativeArchive.errors.notReady");
     }
 
     return { key, filename: this.getArchiveDownloadFilename(job.returnvalue) };
@@ -272,12 +272,12 @@ export class NativeArchiveJobService {
     const queue: Queue = this.queueService.getQueue(QUEUE_NAMES.NATIVE_ARCHIVE);
     const job = await queue.getJob(jobId);
 
-    if (!job) throw new NotFoundException("nativeArchive.error.jobNotFound");
+    if (!job) throw new NotFoundException("nativeArchive.errors.jobNotFound");
 
     const data = job.data;
 
     if (data.actor.tenantId !== actor.tenantId || data.actor.userId !== actor.userId) {
-      throw new ForbiddenException("nativeArchive.error.accessDenied");
+      throw new ForbiddenException("nativeArchive.errors.accessDenied");
     }
 
     return job;

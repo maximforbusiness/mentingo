@@ -30,7 +30,12 @@
     "templateUnavailable": "Check the email template and connect it to an email action.",
     "applicationConflict": "This draft has already been applied. Open the saved configuration.",
     "sharedTemplateApprovalRequired": "Confirm the shared templates listed in the preview.",
-    "sessionNotFound": "This creator session is unavailable."
+    "sessionNotFound": "This creator session is unavailable.",
+    "invalidItems": "Select valid items to continue",
+    "invalidLanguage": "This language is not supported",
+    "invalidRequest": "The request is not valid",
+    "previewIncomplete": "Finish the preview before applying the changes",
+    "unavailable": "The creator is temporarily unavailable"
   },
   "liveCreator": {
     "replyNeeded": "AI is waiting for your reply",
@@ -205,22 +210,43 @@
     "dismissReview": "Mark reviewed",
     "error": "Could not process the Mentingo package.",
     "errors": {
-      "storageUnavailable": "Managed file storage is unavailable. Try again after it is configured.",
-      "liveTrainingUnavailable": "Live training must be enabled to import this Mentingo package.",
-      "embeddingUnavailable": "AI document processing is unavailable. Try again when it is configured.",
-      "unsupportedVersion": "This Mentingo package version is not supported.",
-      "missingAsset": "The Mentingo package is missing a required file.",
-      "invalidArchive": "This ZIP is not a valid Mentingo package.",
+      "storageUnavailable": "Storage is unavailable",
+      "liveTrainingUnavailable": "Live training is unavailable",
+      "embeddingUnavailable": "The embedding service is unavailable",
+      "unsupportedVersion": "The archive version is not supported",
+      "missingAsset": "The archive is missing a referenced asset",
+      "invalidArchive": "The archive is not valid",
       "jobFailed": "Something went wrong while processing the Mentingo package. Try again.",
       "videoStillProcessing": "A video in this course is still processing. Try again in a few minutes.",
       "videoEncodingFailed": "A video in this course failed to process. Upload it again and retry.",
       "videoMp4Unavailable": "A video in this course has no downloadable MP4 version. Enable MP4 fallback in the video library settings and re-encode the video.",
-      "courseNotSyncable": "This course was added as an editable copy and can't be synced. Delete it and add it again from the marketplace.",
-      "pathNotFound": "The development path to export was not found.",
-      "accessDenied": "You do not have permission to export this content.",
-      "liveTrainingIncomplete": "A Live Training linked to this course is incomplete and cannot be exported.",
-      "courseNotFound": "The course to export was not found.",
-      "categoryNotFound": "The course category was not found."
+      "courseNotSyncable": "This course cannot be synchronized",
+      "pathNotFound": "The path does not exist in the archive",
+      "accessDenied": "You do not have access to this archive",
+      "liveTrainingIncomplete": "Finish configuring the live training first",
+      "courseNotFound": "Course not found",
+      "categoryNotFound": "Category not found",
+      "archiveTooLarge": "The archive is too large",
+      "categoryCreationFailed": "Could not create the category",
+      "createAccessRequired": "You need permission to create courses",
+      "fileRequired": "An archive file is required",
+      "invalidAssetReference": "The archive references an unknown asset",
+      "invalidCategory": "The archive category is not valid",
+      "invalidCourseSnapshot": "The course snapshot is not valid",
+      "invalidJob": "The import job is not valid",
+      "invalidLearningPath": "The learning path snapshot is not valid",
+      "invalidLiveTraining": "The live training snapshot is not valid",
+      "invalidUpload": "The upload is not valid",
+      "invalidUploadChunk": "The upload chunk is not valid",
+      "invalidUploadLength": "The upload length is not valid",
+      "jobNotFound": "Import job not found",
+      "liveTrainingNotFound": "Live training not found",
+      "notReady": "The import is not ready yet",
+      "unsupportedLanguage": "The archive contains an unsupported language",
+      "unsupportedTusVersion": "The upload protocol version is not supported",
+      "uploadComplete": "The upload is already complete",
+      "uploadIncomplete": "The upload is not complete",
+      "uploadNotFound": "Upload not found"
     },
     "progress": {
       "waiting": "Waiting to start…",
@@ -628,7 +654,8 @@
           "noExpiry": "No expiration date",
           "previous": "Previous",
           "next": "Next",
-          "page": "Page {{page}} of {{totalPages}}"
+          "page": "Page {{page}} of {{totalPages}}",
+          "title": "Certificates"
         },
         "aiMentorPractice": {
           "description": "Create one focused practice scenario each day",
@@ -936,7 +963,8 @@
       "uploadingImage": "Uploading image...",
       "copyUrl": "The URL address was copied to the clipboard",
       "dueDate": "Due date: {{date}}",
-      "appVersion": "App Version: {{version}}"
+      "appVersion": "App Version: {{version}}",
+      "selectDate": "Select date"
     },
     "continueWithGoogle": "Continue with Google",
     "continueWithMicrosoft": "Continue with Microsoft",
@@ -947,7 +975,8 @@
     "refreshPage": "Refresh page",
     "validation": {
       "messageRequired": "Message is required.",
-      "nameMaxLength": "Must be at most {{max}} characters."
+      "nameMaxLength": "Must be at most {{max}} characters.",
+      "required": "This field is required"
     },
     "optionPicker": {
       "search": "Search",
@@ -1005,7 +1034,8 @@
     "remove": {
       "video": "Remove video",
       "presentation": "Remove presentation"
-    }
+    },
+    "uploading": "Uploading…"
   },
   "deleteFile": {
     "toast": {
@@ -1273,7 +1303,8 @@
     "reports": "Reports",
     "leaderboards": "Leaderboards",
     "gamification": "Gamification",
-    "forum": "Forum"
+    "forum": "Forum",
+    "superAdmin": "Super Admin"
   },
   "microsoftCalendar": {
     "title": "Microsoft Calendar",
@@ -1296,7 +1327,13 @@
       "continue": "Continue to Microsoft"
     },
     "errors": {
-      "syncCooldown": "Please wait before starting another sync."
+      "syncCooldown": "Please wait before starting another sync.",
+      "connectionNotFound": "Microsoft Calendar is not connected",
+      "invalidState": "The Microsoft Calendar authorization expired. Try again.",
+      "reconnectRequired": "Reconnect Microsoft Calendar to continue",
+      "refreshTokenMissing": "Microsoft Calendar has to be reconnected",
+      "syncInProgress": "A calendar sync is already running",
+      "unavailable": "Microsoft Calendar is unavailable"
     },
     "stale": {
       "title": "Calendar data may be out of date",
@@ -2489,7 +2526,8 @@
       "noGroupSelected": "Select at least one group.",
       "userMustHaveAtLeastOneRole": "User must have at least one role.",
       "trainerRoleRequiresLiveTraining": "The Trainer role is available only when Live Training is enabled.",
-      "lastActiveAdminRequired": "At least one active admin must remain. Assign the admin role to another active user first."
+      "lastActiveAdminRequired": "At least one active admin must remain. Assign the admin role to another active user first.",
+      "invalidRole": "This role cannot be assigned"
     },
     "import": {
       "toast": {
@@ -3062,6 +3100,12 @@
       "createNew": "Create new",
       "editGroup": "Edit group",
       "back": "Back"
+    },
+    "toast": {
+      "baseLanguageNameRequired": "Enter the name in the base language",
+      "invalidLanguageToDelete": "You cannot delete this language version",
+      "languageAlreadyExists": "This language version already exists",
+      "languageNotSupported": "This language is not supported"
     }
   },
   "enrollCourseView": {
@@ -3140,7 +3184,8 @@
       "lumaCourseGenerationSyncFailed": "Generated course could not be saved.",
       "lumaCourseGenerationSyncDismissed": "Generated course sync dismissed.",
       "maxOneVideoUploaded": "You cannot upload more than 1 video.",
-      "successfullyTransferredCourseOwnership": "Course ownership transferred successfully"
+      "successfullyTransferredCourseOwnership": "Course ownership transferred successfully",
+      "unexpectedError": "Something went wrong. Try again."
     },
     "errors": {
       "featureUnavailable": {
@@ -3369,7 +3414,8 @@
           "confirm": "Confirm transfer",
           "cancel": "Cancel"
         }
-      }
+      },
+      "trailerPreview": "Trailer preview"
     },
     "curriculum": {
       "emptyState": {
@@ -3508,7 +3554,9 @@
           "feedbackRangesMustStartAtZero": "Ranges must start at 0%.",
           "feedbackRangesMustEndAtHundred": "Ranges must end at 100%.",
           "feedbackRangesGapOrOverlap": "Ranges must cover 0-100% with no gaps or overlaps.",
-          "optionFeedbackMaxLength": "Feedback can have at most {{max}} characters"
+          "optionFeedbackMaxLength": "Feedback can have at most {{max}} characters",
+          "maxResources_one": "You can add at most {{count}} resource",
+          "maxResources_other": "You can add at most {{count}} resources"
         },
         "toast": {
           "lessonDisplayOrderUpdatedSuccessfully": "Lesson display order updated successfully",
@@ -4217,6 +4265,9 @@
           "matchingScoringPartial": "Points for each correct pair",
           "requiresReview": "Graded by reviewer",
           "optionFeedback": "Feedback for this answer"
+        },
+        "toolTip": {
+          "passingThreshold": "The minimum score a learner needs to pass this quiz."
         }
       }
     },
@@ -4420,7 +4471,8 @@
         "invalidSnapshot": "This course could not be prepared for SCORM export.",
         "fallback": "SCORM export failed."
       }
-    }
+    },
+    "invalidDate": "Enter a valid date"
   },
   "registerView": {
     "header": "Sign Up",
@@ -4768,7 +4820,8 @@
     "breadcrumbs": {
       "availableCourses": "Available Courses",
       "yourCourses": "Your Courses",
-      "back": "Back"
+      "back": "Back",
+      "lessonTitle": "Lesson"
     },
     "button": {
       "previous": "Previous",
@@ -5176,6 +5229,9 @@
       "overdueCourseNotificationsPreferenceChangeError": "Failed to update overdue course notification preferences",
       "publicCoursePreviewPreferenceChangeSuccess": "Course preview preference updated",
       "forumPreferenceChangeSuccess": "Forum preference has been updated successfully"
+    },
+    "errors": {
+      "liveTrainingDisableBlockedByTrainerRole": "Live training cannot be disabled while a trainer role exists"
     }
   },
   "registrationFormBuilder": {
@@ -5380,7 +5436,11 @@
       "notFound": "Announcement not found",
       "invalidSchedule": "Invalid announcement schedule",
       "invalidScheduleStep": "Announcement schedule must use 5 minute intervals",
-      "scheduleInPast": "Announcement schedule must be in the future"
+      "scheduleInPast": "Announcement schedule must be in the future",
+      "baseLanguageRequired": "Select the base language",
+      "duplicateLanguage": "This language already exists",
+      "invalidBaseLanguage": "The base language must be one of the announcement languages",
+      "translationsRequired": "Add at least one language version"
     }
   },
   "notifications": {
@@ -5524,7 +5584,9 @@
       "uploadTooLarge": "The file is too large to upload.",
       "imageResolutionTooLarge": "The image is too large. The maximum resolution is {{width}}×{{height}} px.",
       "imageAspectRatioMismatch": "The image must have a {{aspectRatio}} aspect ratio.",
-      "invalidImageReference": "The selected image isn't available. Upload the image again."
+      "invalidImageReference": "The selected image isn't available. Upload the image again.",
+      "imageVariantGenerationFailed": "Could not generate the image variants",
+      "previewGenerationFailed": "Could not generate the preview"
     },
     "import": {
       "noFileUploaded": "No file uploaded",
@@ -5800,7 +5862,8 @@
       "insert": "Insert",
       "delete": "Delete",
       "columns": {
-        "asset": "Asset"
+        "asset": "Asset",
+        "actions": "Actions"
       },
       "visibility": {
         "public": "Public",
@@ -6401,7 +6464,10 @@
       "targetUserRequired": "Choose an active user from the selected organization",
       "invalidSession": "Support session is invalid",
       "sessionExpired": "Your support session has expired. Start a new support session.",
-      "personalSettingsBlocked": "Personal settings cannot be changed in support mode."
+      "personalSettingsBlocked": "Personal settings cannot be changed in support mode.",
+      "invalidGrant": "This support access grant is not valid",
+      "misconfiguredSecret": "Support mode is not configured correctly",
+      "notInSupportMode": "You are not in support mode"
     }
   },
   "superAdminTenantsView": {
@@ -6547,7 +6613,8 @@
       "mfaAlreadyEnabled": "Two-factor authentication is already enabled.",
       "mfaCodeAlreadyUsed": "This code has already been used. Wait for a new code in your authenticator app and try again.",
       "invalidMfaCode": "Enter a valid six-digit authentication code.",
-      "invalidSettingsUpdate": "These security settings cannot be changed here."
+      "invalidSettingsUpdate": "These security settings cannot be changed here.",
+      "passwordChangeRequired": "Change your password before continuing"
     }
   },
   "sessionRevocation": {
@@ -6633,7 +6700,9 @@
       "invalidPluginOrigin": "Use an HTTPS plugin origin without a path (HTTP localhost is allowed in development)",
       "pluginAddressUnavailable": "Could not verify the plugin address. Try again.",
       "createFailed": "Failed to create integration API key",
-      "notFound": "Integration API key not found"
+      "notFound": "Integration API key not found",
+      "crossTenantAccessForbidden": "This API key cannot access another tenant",
+      "missingKeyTenantContext": "The API key is not bound to a tenant"
     }
   },
   "courseDuplication": {
@@ -6878,7 +6947,9 @@
       "sessionAlreadyActive": "A session for this Live Training is already in progress.",
       "onlineSessionRequired": "This action is available only for online Live Trainings.",
       "userNotFound": "User was not found.",
-      "sessionAlreadyFinished": "This Live Training session has already finished."
+      "sessionAlreadyFinished": "This Live Training session has already finished.",
+      "courseLinkForbidden": "You cannot link this live training to the selected course",
+      "liveKitWebhookUnauthorized": "The LiveKit webhook signature is not valid"
     }
   },
   "modernCourseView": {
@@ -7654,7 +7725,15 @@
       "appliedRefreshPending": "Changes were applied. Refresh the course if they are not visible yet.",
       "deepResearchPreferenceNotSaved": "Deep research was enabled for this request, but the preference could not be saved for future messages.",
       "webSearchPreferenceNotSaved": "Web search was allowed for this request, but the preference could not be saved for future messages.",
-      "matchingQuestionUnsupported": "Luma cannot edit quizzes with matching questions yet. Edit this quiz in the quiz editor."
+      "matchingQuestionUnsupported": "Luma cannot edit quizzes with matching questions yet. Edit this quiz in the quiz editor.",
+      "assetPreviewUnsupported": "This asset cannot be previewed",
+      "contextBindingConflict": "The authoring context changed. Reload the page.",
+      "duplicateJudgeReference": "The same AI Judge criterion is used twice",
+      "duplicateTarget": "This item was already changed",
+      "questionNotFound": "Question not found",
+      "resourceOutsideCourse": "The resource belongs to another course",
+      "socketDisconnected": "The connection was lost. Reconnect to continue.",
+      "translationStructureChanged": "The structure changed. Reopen the translation and try again."
     },
     "review": {
       "generatedImage": "Generated image",
@@ -7904,6 +7983,9 @@
       "lessonTitlePlaceholder": "Lesson title",
       "lessonType": "Lesson type",
       "removeLesson": "Remove lesson"
+    },
+    "linkPreview": {
+      "invalidUrl": "Enter a valid link"
     }
   },
   "phishing": {
@@ -9154,7 +9236,9 @@
       "guidanceNotFound": "Evaluation guidance not found.",
       "blockingErrorNotFound": "Blocking error not found.",
       "configurationNotFound": "The completion conditions configuration was not found.",
-      "invalidLessonType": "Completion conditions are available only for AI Mentor lessons."
+      "invalidLessonType": "Completion conditions are available only for AI Mentor lessons.",
+      "duplicateId": "Each AI Judge criterion needs a unique id",
+      "idNotAllowedOnCreate": "Do not send an id when creating a criterion"
     }
   },
   "aiMentorConfiguration": {
@@ -9162,7 +9246,8 @@
       "translationRequiresNonBaseLanguage": "Translations can only be edited in a language other than the course base language.",
       "configurationNotFound": "The AI Mentor configuration was not found.",
       "invalidLessonType": "AI Mentor configuration is available only for AI Mentor lessons.",
-      "invalidGraph": "The AI Mentor configuration is invalid."
+      "invalidGraph": "The AI Mentor configuration is invalid.",
+      "typeMismatch": "The configured type does not match this lesson"
     }
   },
   "assistant": {
@@ -10651,5 +10736,62 @@
       "connectedVia": "Connected via {{email}}",
       "saveAndVerify": "Save and verify"
     }
-  }
+  },
+  "adminNewsView": {
+    "toast": {
+      "cannotRemoveBaseLanguage": "You cannot remove the base language",
+      "createError": "Could not create the news post",
+      "createLanguageError": "Could not add the language version",
+      "deleteError": "Could not delete the news post",
+      "invalidLanguageError": "This language version is not valid",
+      "languageAlreadyExists": "This language version already exists",
+      "minimumLanguageError": "Keep at least one language version",
+      "notFoundError": "News post not found",
+      "removeLanguageError": "Could not remove the language version",
+      "updateError": "Could not update the news post"
+    }
+  },
+  "adminResources": {
+    "toast": {
+      "uploadError": "Could not upload the file"
+    }
+  },
+  "calendar": {
+    "errors": {
+      "eventNotFound": "Event not found",
+      "invalidDateRange": "The end date must be after the start date"
+    }
+  },
+  "courseChat": {
+    "errors": {
+      "cannotDeleteMessage": "You cannot delete this message",
+      "courseIdRequired": "Select a course",
+      "emptyMessage": "Write a message first",
+      "invalidParentMessage": "The message you reply to is no longer available",
+      "invalidReaction": "This reaction is not available",
+      "messageNotFound": "Message not found",
+      "notEnrolled": "You are not enrolled in this course",
+      "notFound": "Conversation not found"
+    }
+  },
+  "features": {
+    "error": {
+      "disabled": "This feature is disabled"
+    }
+  },
+  "integration": {
+    "trainingResults": {
+      "errors": {
+        "courseIdRequired": "courseId is required",
+        "invalidPagination": "The pagination parameters are not valid",
+        "studentIdRequired": "studentId is required"
+      }
+    }
+  },
+  "loginBackground": {
+    "toast": {
+      "loginBackgroundFetchError": "Could not load the login background"
+    }
+  },
+  "selectCategory": "Select category"
 }

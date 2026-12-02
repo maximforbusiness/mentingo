@@ -99,7 +99,7 @@ export class NativeArchiveSnapshotService {
   ): Promise<NativeArchiveSnapshotResult> {
     const learningPath = await this.nativeArchiveSnapshotRepository.findLearningPathById(pathId);
 
-    if (!learningPath) throw new NotFoundException("nativeArchive.error.pathNotFound");
+    if (!learningPath) throw new NotFoundException("nativeArchive.errors.pathNotFound");
 
     const canManage = await this.canActorManageContent(
       actor,
@@ -108,7 +108,7 @@ export class NativeArchiveSnapshotService {
       PERMISSIONS.LEARNING_PATH_UPDATE_OWN,
     );
 
-    if (!canManage) throw new ForbiddenException("nativeArchive.error.accessDenied");
+    if (!canManage) throw new ForbiddenException("nativeArchive.errors.accessDenied");
 
     const links = await this.nativeArchiveSnapshotRepository.findLearningPathCourses(pathId);
     const snapshots = await Promise.all(
@@ -198,7 +198,7 @@ export class NativeArchiveSnapshotService {
       const event = training && eventsById.get(training.calendarEventId);
 
       if (!training || !event)
-        throw new NotFoundException("nativeArchive.error.liveTrainingIncomplete");
+        throw new NotFoundException("nativeArchive.errors.liveTrainingIncomplete");
 
       return {
         lessonId: lesson.lessonId,
@@ -217,7 +217,7 @@ export class NativeArchiveSnapshotService {
   ): Promise<SourceSnapshot> {
     const course = await this.masterCourseRepository.getCourseById(courseId);
 
-    if (!course) throw new NotFoundException("nativeArchive.error.courseNotFound");
+    if (!course) throw new NotFoundException("nativeArchive.errors.courseNotFound");
 
     if (
       assertManage &&
@@ -228,12 +228,12 @@ export class NativeArchiveSnapshotService {
         PERMISSIONS.COURSE_UPDATE_OWN,
       ))
     ) {
-      throw new ForbiddenException("nativeArchive.error.accessDenied");
+      throw new ForbiddenException("nativeArchive.errors.accessDenied");
     }
 
     const snapshot = await this.courseTransferSnapshotService.buildSourceSnapshot(course);
 
-    if (!snapshot) throw new NotFoundException("nativeArchive.error.categoryNotFound");
+    if (!snapshot) throw new NotFoundException("nativeArchive.errors.categoryNotFound");
 
     if (!snapshot.course.authorMetadata) {
       const author = await this.nativeArchiveSnapshotRepository.findCourseAuthorMetadata(
@@ -353,7 +353,7 @@ export class NativeArchiveSnapshotService {
       );
       const found = available.filter((key): key is string => Boolean(key));
 
-      if (!found.length) throw new NotFoundException("nativeArchive.error.missingAsset");
+      if (!found.length) throw new NotFoundException("nativeArchive.errors.missingAsset");
       references.push(...found);
     }
     return references;
@@ -404,15 +404,15 @@ export class NativeArchiveSnapshotService {
     const errorKey = match(error.reason)
       .with(
         VIDEO_MP4_UNAVAILABLE_REASONS.STILL_PROCESSING,
-        () => "nativeArchive.error.videoStillProcessing",
+        () => "nativeArchive.errors.videoStillProcessing",
       )
       .with(
         VIDEO_MP4_UNAVAILABLE_REASONS.ENCODING_FAILED,
-        () => "nativeArchive.error.videoEncodingFailed",
+        () => "nativeArchive.errors.videoEncodingFailed",
       )
       .with(
         VIDEO_MP4_UNAVAILABLE_REASONS.NOT_GENERATED,
-        () => "nativeArchive.error.videoMp4Unavailable",
+        () => "nativeArchive.errors.videoMp4Unavailable",
       )
       .exhaustive();
 

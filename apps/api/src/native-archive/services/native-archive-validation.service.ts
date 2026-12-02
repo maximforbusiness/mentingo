@@ -85,12 +85,12 @@ export class NativeArchiveValidationService {
       asset.sourceReference.startsWith(`${extractedFilesReference}/`),
     );
 
-    if (!scormAssets.length) throw new BadRequestException("nativeArchive.error.missingAsset");
+    if (!scormAssets.length) throw new BadRequestException("nativeArchive.errors.missingAsset");
 
     for (const asset of scormAssets) {
       const relativePath = asset.sourceReference.slice(extractedFilesReference.length + 1);
       if (!Value.Check(nativeArchiveScormPathSegmentsSchema, relativePath.split("/"))) {
-        throw new BadRequestException("nativeArchive.error.invalidAssetReference");
+        throw new BadRequestException("nativeArchive.errors.invalidAssetReference");
       }
     }
   }
@@ -105,17 +105,17 @@ export class NativeArchiveValidationService {
       ? getAllImageVariantKeys(reference)
       : [reference];
     if (!expected.some((key) => available.has(key))) {
-      throw new BadRequestException("nativeArchive.error.missingAsset");
+      throw new BadRequestException("nativeArchive.errors.missingAsset");
     }
   }
 
   validateCourseSnapshot(value: Record<string, unknown>): NativeArchiveValidatedCourseSnapshot {
     if (!Value.Check(nativeArchiveCourseLanguageSchema, value)) {
-      throw new BadRequestException("nativeArchive.error.unsupportedLanguage");
+      throw new BadRequestException("nativeArchive.errors.unsupportedLanguage");
     }
 
     if (!Value.Check(nativeArchiveCourseSnapshotSchema, value)) {
-      throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+      throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
     }
 
     const snapshot = {
@@ -131,12 +131,12 @@ export class NativeArchiveValidationService {
     );
 
     if (hasIncompleteMatchingQuestion) {
-      throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+      throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
     }
 
     const chapterIds = new Set(snapshot.chapters.map((chapter) => chapter.id));
     if (snapshot.lessons.some((lesson) => !chapterIds.has(lesson.chapterId))) {
-      throw new BadRequestException("nativeArchive.error.invalidCourseSnapshot");
+      throw new BadRequestException("nativeArchive.errors.invalidCourseSnapshot");
     }
 
     return snapshot;
@@ -150,14 +150,14 @@ export class NativeArchiveValidationService {
   ): NativeArchiveLearningPathImportSnapshot | undefined {
     if (kind === NATIVE_ARCHIVE_KIND.COURSE) return;
 
-    if (!path) throw new BadRequestException("nativeArchive.error.invalidLearningPath");
+    if (!path) throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
 
     if (!Value.Check(nativeArchiveLearningPathLanguageSchema, path)) {
-      throw new BadRequestException("nativeArchive.error.unsupportedLanguage");
+      throw new BadRequestException("nativeArchive.errors.unsupportedLanguage");
     }
 
     if (!Value.Check(nativeArchiveLearningPathSchema, path) || path.id !== rootId) {
-      throw new BadRequestException("nativeArchive.error.invalidLearningPath");
+      throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
     }
 
     const links = path.courseLinks;
@@ -166,14 +166,14 @@ export class NativeArchiveValidationService {
       links.length !== courseIds.length ||
       links.some((link) => !courseIds.includes(link.courseId))
     ) {
-      throw new BadRequestException("nativeArchive.error.invalidLearningPath");
+      throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
     }
 
     if (
       new Set(links.map((link) => link.courseId)).size !== links.length ||
       new Set(links.map((link) => link.displayOrder)).size !== links.length
     ) {
-      throw new BadRequestException("nativeArchive.error.invalidLearningPath");
+      throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
     }
 
     return path;

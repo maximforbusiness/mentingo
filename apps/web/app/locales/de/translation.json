@@ -7633,7 +7633,15 @@
       "appliedRefreshPending": "Die Änderungen wurden angewendet. Aktualisieren Sie den Kurs, falls sie noch nicht sichtbar sind.",
       "deepResearchPreferenceNotSaved": "Die vertiefte Recherche wurde für diese Anfrage aktiviert, aber die Einstellung konnte nicht für weitere Nachrichten gespeichert werden.",
       "webSearchPreferenceNotSaved": "Die Websuche wurde für diese Anfrage erlaubt, aber die Einstellung konnte nicht für weitere Nachrichten gespeichert werden.",
-      "matchingQuestionUnsupported": "Luma kann Quiz mit Zuordnungsfragen noch nicht bearbeiten. Bearbeite dieses Quiz im Quiz-Editor."
+      "matchingQuestionUnsupported": "Luma kann Quiz mit Zuordnungsfragen noch nicht bearbeiten. Bearbeite dieses Quiz im Quiz-Editor.",
+      "assetPreviewUnsupported": "Diese Datei kann nicht in der Vorschau angezeigt werden",
+      "contextBindingConflict": "Der Bearbeitungskontext hat sich geändert. Lade die Seite neu.",
+      "duplicateJudgeReference": "Dasselbe AI-Judge-Kriterium wird zweimal verwendet",
+      "duplicateTarget": "Dieses Element wurde bereits geändert",
+      "questionNotFound": "Frage nicht gefunden",
+      "resourceOutsideCourse": "Die Ressource gehört zu einem anderen Kurs",
+      "socketDisconnected": "Die Verbindung wurde getrennt. Stelle sie erneut her.",
+      "translationStructureChanged": "Die Struktur hat sich geändert. Öffne die Übersetzung erneut und versuche es noch einmal."
     },
     "review": {
       "generatedImage": "Generiertes Bild",
@@ -7883,6 +7891,9 @@
       "lessonTitlePlaceholder": "Lektionstitel",
       "lessonType": "Lektionstyp",
       "removeLesson": "Lektion entfernen"
+    },
+    "linkPreview": {
+      "invalidUrl": "Gib einen gültigen Link ein"
     }
   },
   "phishing": {

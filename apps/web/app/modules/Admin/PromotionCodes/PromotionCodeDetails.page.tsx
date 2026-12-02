@@ -9,6 +9,7 @@ import { PageWrapper } from "~/components/PageWrapper";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Toggle } from "~/components/ui/toggle";
 import { formatPrice } from "~/lib/formatters/priceFormatter";
+import { formatLocalizedDate } from "~/utils/formatLocalizedDate";
 import { setPageTitle } from "~/utils/setPageTitle";
 
 import { CreatePageHeader } from "../components";
@@ -22,7 +23,8 @@ export const meta: MetaFunction = ({ matches }) =>
   setPageTitle(matches, "pages.promotionCodeDetails");
 
 const PromotionCodeDetails = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const notAvailable = t("activityLogsView.fallbacks.notAvailable");
   const { id } = useParams();
   const { data: promotionCode } = usePromotionCodeByIdSuspense(id as string);
   const { data: courses } = useCoursesSuspense();
@@ -104,8 +106,8 @@ const PromotionCodeDetails = () => {
               </label>
               <div className="text-lg">
                 {promotionCode?.expiresAt
-                  ? new Date(promotionCode.expiresAt * 1000).toLocaleString()
-                  : "n/a"}
+                  ? formatLocalizedDate(i18n.language, promotionCode.expiresAt * 1000)
+                  : notAvailable}
               </div>
               <div className="py-2">
                 <label className="text-sm text-gray-500">
@@ -113,8 +115,8 @@ const PromotionCodeDetails = () => {
                 </label>
                 <div className="text-lg">
                   {(promotionCode?.created &&
-                    new Date(promotionCode?.created * 1000).toLocaleString()) ??
-                    "n/a"}
+                    formatLocalizedDate(i18n.language, promotionCode?.created * 1000)) ??
+                    notAvailable}
                 </div>
               </div>
             </div>

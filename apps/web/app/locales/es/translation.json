@@ -7592,7 +7592,15 @@
       "applicationInProgress": "Se están aplicando otros cambios ahora mismo. Espera un momento e inténtalo de nuevo.",
       "receiptSynchronizationPending": "Tus cambios anteriores aún se están guardando. Inténtalo de nuevo en un momento.",
       "appliedRefreshPending": "Los cambios se aplicaron. Actualiza el curso si aún no son visibles.",
-      "matchingQuestionUnsupported": "Luma aún no puede editar cuestionarios con preguntas de emparejamiento. Edita este cuestionario en el editor de cuestionarios."
+      "matchingQuestionUnsupported": "Luma aún no puede editar cuestionarios con preguntas de emparejamiento. Edita este cuestionario en el editor de cuestionarios.",
+      "assetPreviewUnsupported": "No se puede previsualizar este archivo",
+      "contextBindingConflict": "El contexto de creación cambió. Recarga la página.",
+      "duplicateJudgeReference": "El mismo criterio de AI Judge se usa dos veces",
+      "duplicateTarget": "Este elemento ya se ha modificado",
+      "questionNotFound": "Pregunta no encontrada",
+      "resourceOutsideCourse": "El recurso pertenece a otro curso",
+      "socketDisconnected": "Se perdió la conexión. Vuelve a conectarte.",
+      "translationStructureChanged": "La estructura cambió. Vuelve a abrir la traducción e inténtalo de nuevo."
     },
     "review": {
       "generatedImage": "Imagen generada",
@@ -7842,6 +7850,9 @@
       "lessonTitlePlaceholder": "Título de la lección",
       "lessonType": "Tipo de lección",
       "removeLesson": "Eliminar lección"
+    },
+    "linkPreview": {
+      "invalidUrl": "Introduce un enlace válido"
     }
   },
   "phishing": {

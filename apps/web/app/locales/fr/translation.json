@@ -994,7 +994,7 @@
     },
     "details": {
       "imageCrop": "PNG, JPG/JPEG, WEBP ou SVG (max. {{maxSize}})",
-      "video": "MP4, MOV/QT, WEBM ou OGG (max. 5 Go)",
+      "video": "MP4, MOV/QT, WEBM ou OGG (max. {{maxSize}})",
       "presentation": "PPTX ou ODP (max. {{maxSize}})"
     },
     "processing": {
@@ -5249,7 +5249,7 @@
       "invalidFileType": "Le fichier est invalide ou son format n’est pas pris en charge.",
       "missingTenantContext": "Contexte de locataire manquant pour le téléchargement de fichiers",
       "presentationFileTooLarge": "La présentation est trop volumineuse. Importez un fichier de {{size}} {{unit}} maximum.",
-      "audioFileTooLarge": "Le fichier audio est trop volumineux. Importez un fichier audio de 200 Mo maximum.",
+      "audioFileTooLarge": "Le fichier audio est trop volumineux. Importez un fichier audio de {{size}} {{unit}} maximum.",
       "rangeNotSatisfiable": "La plage d'octets demandée n'est pas disponible.",
       "fileTooLarge": "Le fichier est trop volumineux. La taille maximale est de {{maxSize}}.",
       "uploadTooLarge": "Le fichier est trop volumineux pour être téléversé.",
@@ -6663,11 +6663,11 @@
       "uploadImage": "Télécharger une nouvelle image principale",
       "dropImage": "Déposez l'image principale ici",
       "browse": "ou cliquez pour parcourir",
-      "imageLimit": "PNG, JPG jusqu'à 10 Mo",
+      "imageLimit": "PNG, JPG jusqu'à {{maxSize}}",
       "imageRecommendation": "Recommandé : 1920 x 820 px (21:9)",
       "trailer": "Bande-annonce du cours (facultatif)",
       "dropVideo": "Déposez la bande-annonce ici",
-      "videoLimit": "MP4, MOV jusqu'à 50 Mo",
+      "videoLimit": "MP4, MOV jusqu'à {{maxSize}}",
       "videoRecommendation": "Recommandé : 30 à 90 secondes",
       "save": "Télécharger les médias"
     },
@@ -7386,7 +7386,15 @@
       "applicationInProgress": "D’autres modifications sont en cours d’application. Patientez un instant, puis réessayez.",
       "receiptSynchronizationPending": "Vos modifications précédentes sont encore en cours d’enregistrement. Réessayez dans un instant.",
       "appliedRefreshPending": "Les modifications ont été appliquées. Actualisez le cours si elles ne sont pas encore visibles.",
-      "matchingQuestionUnsupported": "Luma ne peut pas encore modifier les quiz contenant des questions d’association. Modifiez ce quiz dans l’éditeur de quiz."
+      "matchingQuestionUnsupported": "Luma ne peut pas encore modifier les quiz contenant des questions d’association. Modifiez ce quiz dans l’éditeur de quiz.",
+      "assetPreviewUnsupported": "Impossible de prévisualiser ce fichier",
+      "contextBindingConflict": "Le contexte de création a changé. Recharge la page.",
+      "duplicateJudgeReference": "Le même critère AI Judge est utilisé deux fois",
+      "duplicateTarget": "Cet élément a déjà été modifié",
+      "questionNotFound": "Question introuvable",
+      "resourceOutsideCourse": "La ressource appartient à un autre cours",
+      "socketDisconnected": "La connexion a été perdue. Reconnecte-toi.",
+      "translationStructureChanged": "La structure a changé. Rouvre la traduction et réessaie."
     },
     "review": {
       "generatedImage": "Image générée",
@@ -7636,6 +7644,9 @@
       "lessonTitlePlaceholder": "Titre de la leçon",
       "lessonType": "Type de leçon",
       "removeLesson": "Supprimer la leçon"
+    },
+    "linkPreview": {
+      "invalidUrl": "Saisis un lien valide"
     }
   },
   "phishing": {

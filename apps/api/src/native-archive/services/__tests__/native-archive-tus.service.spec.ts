@@ -63,7 +63,7 @@ describe("NativeArchiveTusService", () => {
 
     await expect(
       service.uploadImportChunk(session.uploadId, 0, Buffer.from("123456"), ACTOR),
-    ).rejects.toThrow("nativeArchive.error.invalidUploadChunk");
+    ).rejects.toThrow("nativeArchive.errors.invalidUploadChunk");
     expect(storage.uploadMultipartPart).not.toHaveBeenCalled();
   });
 
