@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const quizGradingDigestAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.QUIZ_GRADING_DIGEST,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Сводка очереди оценивания",
     [SUPPORTED_LANGUAGES.EN]: "Grading queue digest",
     [SUPPORTED_LANGUAGES.PL]: "Podsumowanie kolejki ocen",
     [SUPPORTED_LANGUAGES.DE]: "Übersicht der Bewertungswarteschlange",
@@ -19,6 +20,8 @@ export const quizGradingDigestAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Vertinimo eilės suvestinė",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]:
+      "Отправляется один раз в день проверяющим, когда новые ответы на тесты ожидают оценивания.",
     [SUPPORTED_LANGUAGES.EN]:
       "Sent once a day to reviewers when new quiz answers are waiting for grading.",
     [SUPPORTED_LANGUAGES.PL]:

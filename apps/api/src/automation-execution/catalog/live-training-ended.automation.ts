@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const liveTrainingEndedAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.LIVE_TRAINING_ENDED,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Живое обучение завершено",
     [SUPPORTED_LANGUAGES.EN]: "Live training ended",
     [SUPPORTED_LANGUAGES.PL]: "Szkolenie na żywo zakończone",
     [SUPPORTED_LANGUAGES.DE]: "Live-Schulung beendet",
@@ -19,6 +20,7 @@ export const liveTrainingEndedAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Tiesioginiai mokymai baigti",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]: "Отправляется, когда живое обучение завершено.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a live training is ended.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy szkolenie na żywo zostanie zakończone.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn eine Live-Schulung beendet wird.",

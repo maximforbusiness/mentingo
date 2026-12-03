@@ -3,6 +3,14 @@ import { EmailContent } from "types";
 
 export const getUserFirstLoginEmailTranslations = (language: SupportedLanguages, name: string) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Приветствие",
+      paragraphs: [
+        "Рады видеть вас здесь 🙂",
+        `Ваш первый вход выполнен успешно. ${name}, проверьте назначенные вам курсы.`,
+      ],
+      buttonText: "МОИ КУРСЫ",
+    },
     en: {
       heading: "Welcome",
       paragraphs: [

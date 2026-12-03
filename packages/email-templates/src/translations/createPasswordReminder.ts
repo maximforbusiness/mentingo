@@ -3,6 +3,14 @@ import { EmailContent } from "types";
 
 export const getCreatePasswordReminderEmailTranslations = (language: SupportedLanguages) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Напоминание",
+      paragraphs: [
+        "Дружеское напоминание: ваш аккаунт ещё не полностью настроен. 🔒",
+        "Чтобы завершить настройку аккаунта, пожалуйста, создайте пароль, нажав кнопку ниже. Если вы уже создали пароль, можете проигнорировать это напоминание.",
+      ],
+      buttonText: "СОЗДАТЬ ПАРОЛЬ",
+    },
     en: {
       heading: "Reminder",
       paragraphs: [

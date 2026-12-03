@@ -18,6 +18,25 @@ type DueDateCoursesCopy = {
 };
 
 const DUE_DATE_COURSES_COPY: Record<SupportedLanguages, DueDateCoursesCopy> = {
+  ru: {
+    overdue: (courses) => ({
+      heading: "Курсы с истёкшим сроком",
+      paragraphs: [
+        `Некоторые учащиеся не завершили ${courses} к установленному сроку.`,
+        "Откройте отчёт, чтобы увидеть, кому ещё нужно завершить.",
+      ],
+      buttonText: "ПРОСМОТРЕТЬ ОТЧЁТ",
+    }),
+    atRisk: (courses, dueWithinDays) => ({
+      heading: "Приближаются сроки по курсам",
+      paragraphs: [
+        `Некоторые учащиеся пока не завершили ${courses}, а срок сдачи — через ${dueWithinDays} дн.`,
+        "Откройте отчёт, чтобы увидеть, кому ещё нужно завершить.",
+      ],
+      buttonText: "ПРОСМОТРЕТЬ ОТЧЁТ",
+    }),
+    remainingCourses: (remainingCount) => `ещё ${remainingCount}`,
+  },
   en: {
     overdue: (courses) => ({
       heading: "Courses past their due date",

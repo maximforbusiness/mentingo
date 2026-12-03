@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const tenantUserCapacityAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.TENANT_USER_CAPACITY,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Оповещение о лимите пользователей",
     [SUPPORTED_LANGUAGES.EN]: "User capacity alert",
     [SUPPORTED_LANGUAGES.PL]: "Alert o limicie użytkowników",
     [SUPPORTED_LANGUAGES.DE]: "Warnung zur Benutzerkapazität",
@@ -19,6 +20,8 @@ export const tenantUserCapacityAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Įspėjimas apie naudotojų talpą",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]:
+      "Отправляется администраторам, когда организация приближается к лимиту пользователей, достигает его или исчерпывает доступные места для пользователей.",
     [SUPPORTED_LANGUAGES.EN]:
       "Sent to administrators when the organization approaches its user limit, reaches it, or runs out of user slots.",
     [SUPPORTED_LANGUAGES.PL]:

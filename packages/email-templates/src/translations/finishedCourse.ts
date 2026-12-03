@@ -7,6 +7,14 @@ export const getFinishedCourseEmailTranslations = (
   courseName: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Пользователь завершил курс",
+      paragraphs: [
+        "Здравствуйте! 🧑‍💻",
+        `${userName} completed ${courseName}. Review their progress.`,
+      ],
+      buttonText: "ПРОСМОТРЕТЬ ПРОГРЕСС",
+    },
     en: {
       heading: "User finished the course",
       paragraphs: ["Hello! 🧑‍💻", `${userName} completed ${courseName}. Review their progress.`],

@@ -7,6 +7,14 @@ export const getUserFinishedCourseEmailTranslations = (
   hasCertificate: boolean,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Курс завершён",
+      paragraphs: [
+        "Поздравляем! 🏁",
+        `Вы завершили ${courseName}. ${hasCertificate ? "Ваш сертификат готов к скачиванию; ознакомьтесь с рекомендованными следующими шагами." : ""}`,
+      ],
+      buttonText: hasCertificate ? "СКАЧАТЬ СЕРТИФИКАТ" : "ПРОДОЛЖИТЬ ОБУЧЕНИЕ",
+    },
     en: {
       heading: "Course completed",
       paragraphs: [

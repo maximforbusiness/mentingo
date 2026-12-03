@@ -7,6 +7,14 @@ export const getUserFinishedChapterEmailTranslations = (
   courseName: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Раздел завершён",
+      paragraphs: [
+        "Прогресс обновлён 🧩",
+        `Вы завершили ${chapterName} в ${courseName}. Следующие материалы готовы.`,
+      ],
+      buttonText: "СЛЕДУЮЩИЙ РАЗДЕЛ",
+    },
     en: {
       heading: "Chapter completed",
       paragraphs: [

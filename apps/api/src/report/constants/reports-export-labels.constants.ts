@@ -7,6 +7,7 @@ import { ES_REPORT_EXPORT_LABELS } from "./export-labels/es.export-labels";
 import { FR_REPORT_EXPORT_LABELS } from "./export-labels/fr.export-labels";
 import { LT_REPORT_EXPORT_LABELS } from "./export-labels/lt.export-labels";
 import { PL_REPORT_EXPORT_LABELS } from "./export-labels/pl.export-labels";
+import { RU_REPORT_EXPORT_LABELS } from "./export-labels/ru.export-labels";
 
 import type { SupportedLanguages } from "@repo/shared";
 
@@ -20,4 +21,5 @@ export const REPORT_EXPORT_LABELS: Record<SupportedLanguages, ReportExportLabels
   [SUPPORTED_LANGUAGES.CS]: CS_REPORT_EXPORT_LABELS,
   [SUPPORTED_LANGUAGES.ES]: ES_REPORT_EXPORT_LABELS,
   [SUPPORTED_LANGUAGES.FR]: FR_REPORT_EXPORT_LABELS,
+  [SUPPORTED_LANGUAGES.RU]: RU_REPORT_EXPORT_LABELS,
 };

@@ -3,6 +3,14 @@ import { EmailContent } from "types";
 
 export const getNewUserEmailTranslations = (language: SupportedLanguages, userName: string) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Новый профиль пользователя",
+      paragraphs: [
+        "Здравствуйте! 🧑‍💻",
+        `${userName} присоединился. Проверьте профиль и назначьте курсы.`,
+      ],
+      buttonText: "ОТКРЫТЬ ПРОФИЛЬ",
+    },
     en: {
       heading: "New user profile",
       paragraphs: ["Hello! 🧑‍💻", `${userName} has joined. Review the profile and assign courses.`],

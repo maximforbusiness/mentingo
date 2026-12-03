@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const adminOverdueCoursesAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.ADMIN_OVERDUE_COURSES,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Уведомление о просроченных курсах",
     [SUPPORTED_LANGUAGES.EN]: "Overdue courses notification",
     [SUPPORTED_LANGUAGES.PL]: "Powiadomienie o zaległych kursach",
     [SUPPORTED_LANGUAGES.DE]: "Benachrichtigung über überfällige Kurse",
@@ -19,6 +20,8 @@ export const adminOverdueCoursesAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Pranešimas apie kursus, kurių terminas praleistas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]:
+      "Отправляется администраторам о слушателях, у которых есть просроченные курсы.",
     [SUPPORTED_LANGUAGES.EN]: "Sent to administrators about learners with overdue courses.",
     [SUPPORTED_LANGUAGES.PL]:
       "Wysyłane do administratorów w sprawie uczestników z kursami po terminie.",

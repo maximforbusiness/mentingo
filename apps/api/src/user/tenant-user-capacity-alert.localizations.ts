@@ -15,6 +15,10 @@ export const getTenantUserCapacityAlertTexts = (
 
   return match(alertLevel)
     .with(TENANT_USER_CAPACITY_ALERT_LEVELS.APPROACHING_LIMIT, () => ({
+      ru: {
+        title: "Ваша организация приближается к лимиту пользователей",
+        message: `${activeUsersCount} из ${maxUsers} пользователей вашего плана активны. Архивируйте пользователей, которым больше не нужен доступ, или свяжитесь с поддержкой, чтобы увеличить лимит.`,
+      },
       en: {
         title: "Your organization is approaching its user limit",
         message: `${activeUsersCount} of the ${maxUsers} users in your plan are active. Archive users who no longer need access or contact support to raise the limit.`,
@@ -45,6 +49,10 @@ export const getTenantUserCapacityAlertTexts = (
       },
     }))
     .with(TENANT_USER_CAPACITY_ALERT_LEVELS.LIMIT_REACHED, () => ({
+      ru: {
+        title: "Ваша организация достигла лимита пользователей",
+        message: `${activeUsersCount} пользователей активны, а в ваш план входит ${maxUsers} пользователей. Всего может быть до ${allowedUsersCount} пользователей; после этого новые пользователи будут заблокированы. Свяжитесь с поддержкой, чтобы увеличить лимит.`,
+      },
       en: {
         title: "Your organization has reached its user limit",
         message: `${activeUsersCount} users are active and your plan includes ${maxUsers}. You can have up to ${allowedUsersCount} users in total; after that, new users will be blocked. Contact support to raise the limit.`,
@@ -75,6 +83,10 @@ export const getTenantUserCapacityAlertTexts = (
       },
     }))
     .with(TENANT_USER_CAPACITY_ALERT_LEVELS.CAPACITY_FULL, () => ({
+      ru: {
+        title: "Ваша организация не может добавлять новых пользователей",
+        message: `Все ${allowedUsersCount} слотов для пользователей заняты, поэтому пользователей нельзя добавлять или возвращать из архива. Архивируйте пользователей, которым больше не нужен доступ, или свяжитесь с поддержкой, чтобы увеличить лимит.`,
+      },
       en: {
         title: "Your organization can't add more users",
         message: `All ${allowedUsersCount} user slots are in use, so users can't be added or unarchived. Archive users who no longer need access or contact support to raise the limit.`,
@@ -105,6 +117,10 @@ export const getTenantUserCapacityAlertTexts = (
       },
     }))
     .with(TENANT_USER_CAPACITY_ALERT_LEVELS.OVER_CAPACITY, () => ({
+      ru: {
+        title: "В вашей организации больше пользователей, чем разрешено лимитом",
+        message: `${activeUsersCount} пользователей активны, но ваш лимит теперь составляет ${allowedUsersCount}. Пользователей нельзя добавлять или возвращать из архива, пока не будут архивированы как минимум ${excessUsersCount} пользователей. Свяжитесь с поддержкой, если вам нужен более высокий лимит.`,
+      },
       en: {
         title: "Your organization has more users than its limit allows",
         message: `${activeUsersCount} users are active, but your limit is now ${allowedUsersCount}. Users can't be added or unarchived until at least ${excessUsersCount} users are archived. Contact support if you need a higher limit.`,

@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const certificateExpiredAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.CERTIFICATE_EXPIRED,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Сертификат истек",
     [SUPPORTED_LANGUAGES.EN]: "Certificate expired",
     [SUPPORTED_LANGUAGES.PL]: "Certyfikat wygasł",
     [SUPPORTED_LANGUAGES.DE]: "Zertifikat abgelaufen",
@@ -19,6 +20,8 @@ export const certificateExpiredAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Sertifikato galiojimas pasibaigė",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]:
+      "Отправляется, когда срок действия сертификата слушателя истекает или сбрасывается.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner's certificate expires or is reset.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy certyfikat uczestnika wygasa lub zostaje zresetowany.",
     [SUPPORTED_LANGUAGES.DE]:

@@ -6,6 +6,14 @@ export const getPasswordRecoveryEmailTranslations = (
   name: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Восстановление пароля",
+      paragraphs: [
+        `Hey ${name}, you've requested a password reset 🔑`,
+        "Вы можете сбросить пароль с помощью кнопки ниже.",
+      ],
+      buttonText: "СБРОСИТЬ ПАРОЛЬ",
+    },
     en: {
       heading: "Password Recovery",
       paragraphs: [

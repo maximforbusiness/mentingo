@@ -91,6 +91,7 @@ export function getCurrencySymbol(language: string): CurrencyCode {
   const loweCaseLanguage = language.toLowerCase();
   const languageCurrencyMap: Record<string, CurrencyCode> = {
     pl: "PLN",
+    ru: "USD",
     en: "USD",
     es: "EUR",
     fr: "EUR",

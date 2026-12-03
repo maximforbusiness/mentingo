@@ -5,6 +5,11 @@ const UNSUBSCRIBE_LINK_TEXTS: Record<
   SupportedLanguages,
   { mentions: string; replies: string; thread: string }
 > = {
+  ru: {
+    mentions: "Отключить письма об упоминаниях",
+    replies: "Отключить письма об ответах",
+    thread: "Отписаться от обсуждения",
+  },
   en: {
     mentions: "Turn off emails about mentions",
     replies: "Turn off emails about replies",
@@ -63,6 +68,11 @@ export const getForumMentionEmailTranslations = (
   message: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Вас упомянули на форуме",
+      paragraphs: [`${authorFullName} упомянул вас в теме "${topicTitle}":`, message],
+      buttonText: "ОТКРЫТЬ ТЕМУ",
+    },
     en: {
       heading: "You were mentioned on the forum",
       paragraphs: [`${authorFullName} mentioned you in the topic "${topicTitle}":`, message],
@@ -114,6 +124,15 @@ export const getDiscussionReplyEmailTranslations = (
   latestReply: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Новые ответы в обсуждении, в котором вы участвуете",
+      paragraphs: [
+        `Обсуждение: ${discussionName}.`,
+        `Новых ответов: ${replyCount}. От: ${replyAuthors}.`,
+        `Последний ответ: ${latestReply}`,
+      ],
+      buttonText: "ОТКРЫТЬ ОБСУЖДЕНИЕ",
+    },
     en: {
       heading: "New replies in a discussion you take part in",
       paragraphs: [

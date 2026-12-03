@@ -6,6 +6,7 @@ export const getUserShortInactivityEmailTranslations = (
   courseName?: string,
 ) => {
   const activityContext: Record<SupportedLanguages, string> = {
+    ru: courseName ? `в курсе «${courseName}»` : "на платформе",
     en: courseName ? `in ${courseName}` : "on platform",
     pl: courseName ? `w kursie ${courseName}` : "na platformie",
     de: courseName ? `im Kurs ${courseName}` : "auf der Plattform",
@@ -16,6 +17,14 @@ export const getUserShortInactivityEmailTranslations = (
   };
 
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Напоминание",
+      paragraphs: [
+        "Продолжайте обучение 🔔",
+        `С вашей последней активности ${activityContext.ru} прошло 14 дней. Продолжите, чтобы не потерять прогресс.`,
+      ],
+      buttonText: courseName ? "ПРОДОЛЖИТЬ КУРС" : "ОТКРЫТЬ ПЛАТФОРМУ",
+    },
     en: {
       heading: "Reminder",
       paragraphs: [

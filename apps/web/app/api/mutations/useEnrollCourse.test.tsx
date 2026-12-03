@@ -11,6 +11,7 @@ import es from "~/locales/es/translation.json";
 import fr from "~/locales/fr/translation.json";
 import lt from "~/locales/lt/translation.json";
 import pl from "~/locales/pl/translation.json";
+import ru from "~/locales/ru/translation.json";
 
 import { useEnrollCourse } from "./useEnrollCourse";
 
@@ -71,6 +72,7 @@ describe("useEnrollCourse", () => {
       [SUPPORTED_LANGUAGES.FR]: fr,
       [SUPPORTED_LANGUAGES.LT]: lt,
       [SUPPORTED_LANGUAGES.PL]: pl,
+      [SUPPORTED_LANGUAGES.RU]: ru,
     };
 
     for (const language of Object.values(SUPPORTED_LANGUAGES)) {

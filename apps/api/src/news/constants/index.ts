@@ -1,6 +1,7 @@
 import type { SupportedLanguages } from "@repo/shared";
 
 export const baseNewsTitle = {
+  ru: "Новость без названия",
   en: "Untitled News",
   pl: "Aktualności bez tytułu",
   de: "Unbenannte Nachricht",

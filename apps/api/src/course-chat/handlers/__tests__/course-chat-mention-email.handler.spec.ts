@@ -11,6 +11,7 @@ describe("CourseChatMentionEmailHandler", () => {
     const actorId = "00000000-0000-0000-0000-000000000003";
     const mentionedUserId = "00000000-0000-0000-0000-000000000004";
     const localizedCourseTitles = {
+      ru: "Безопасность",
       en: "Safety",
       pl: "Bezpieczeństwo",
       de: "Sicherheit",
@@ -79,6 +80,7 @@ describe("CourseChatMentionEmailHandler", () => {
       expect.objectContaining({
         availableLocales: Object.values(SUPPORTED_LANGUAGES),
         content: {
+          ru: "В курсе «Безопасность»",
           en: 'In the course "Safety"',
           pl: 'W kursie "Bezpieczeństwo"',
           de: 'Im Kurs "Sicherheit"',

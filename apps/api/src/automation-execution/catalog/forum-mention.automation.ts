@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const forumMentionAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.FORUM_MENTION,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Упоминание на форуме",
     [SUPPORTED_LANGUAGES.EN]: "Forum mention",
     [SUPPORTED_LANGUAGES.PL]: "Wzmianka na forum",
     [SUPPORTED_LANGUAGES.DE]: "Erwähnung im Forum",
@@ -19,6 +20,7 @@ export const forumMentionAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Paminėjimas forume",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]: "Отправляется, когда пользователя упоминают в теме форума.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a user is mentioned in a forum topic.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy użytkownik zostanie oznaczony w temacie na forum.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Benutzer in einem Forenthema erwähnt wird.",

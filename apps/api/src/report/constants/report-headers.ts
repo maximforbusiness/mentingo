@@ -11,6 +11,15 @@ export interface ReportHeaders {
 }
 
 export const REPORT_HEADERS: Record<SupportedLanguages, ReportHeaders> = {
+  ru: {
+    studentName: "Название",
+    groupName: "Группы",
+    courseName: "Название курса",
+    lessonCount: "Количество уроков",
+    completedLessons: "Пройденные уроки",
+    progressPercentage: "Прогресс (%)",
+    quizResults: "Результаты последней попытки теста (%)",
+  },
   en: {
     studentName: "Name",
     groupName: "Groups",

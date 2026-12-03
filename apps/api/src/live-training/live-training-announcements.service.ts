@@ -149,6 +149,7 @@ export class LiveTrainingAnnouncementsService {
     switch (emailTemplate) {
       case ANNOUNCEMENT_EMAIL_TEMPLATES.LIVE_TRAINING_REMINDER:
         return this.translate(language, {
+          ru: `Обучение ${linkedTitle} начнётся ${formattedStart}.`,
           en: `Training ${linkedTitle} starts at ${formattedStart}.`,
           pl: `Szkolenie ${linkedTitle} rozpocznie się ${formattedStart}.`,
           de: `Die Live-Schulung ${linkedTitle} beginnt am ${formattedStart}.`,
@@ -159,6 +160,7 @@ export class LiveTrainingAnnouncementsService {
         });
       case ANNOUNCEMENT_EMAIL_TEMPLATES.LIVE_TRAINING_STARTED:
         return this.translate(language, {
+          ru: `Обучение ${linkedTitle} сейчас идёт.`,
           en: `Training ${linkedTitle} is active now.`,
           pl: `Szkolenie ${linkedTitle} jest teraz aktywne.`,
           de: `Die Live-Schulung ${linkedTitle} ist jetzt aktiv.`,
@@ -169,6 +171,7 @@ export class LiveTrainingAnnouncementsService {
         });
       default:
         return this.translate(language, {
+          ru: `Обучение ${linkedTitle} завершено.`,
           en: `Training ${linkedTitle} has ended.`,
           pl: `Szkolenie ${linkedTitle} zostało zakończone.`,
           de: `Die Live-Schulung ${linkedTitle} wurde beendet.`,

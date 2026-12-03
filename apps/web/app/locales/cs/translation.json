@@ -898,7 +898,8 @@
       "lt": "Litevština",
       "cs": "Čeština",
       "es": "Španělština",
-      "fr": "Francouzština"
+      "fr": "Francouzština",
+      "ru": "Ruština"
     },
     "lessonTypes": {
       "content": "Obsah",

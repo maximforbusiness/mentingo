@@ -1,4 +1,5 @@
 export const baseArticleTitle = {
+  ru: "Статья без названия",
   en: "Untitled Article",
   pl: "Artykuł bez tytułu",
   de: "Unbenannter Artikel",
@@ -9,6 +10,7 @@ export const baseArticleTitle = {
 };
 
 export const baseArticleSectionTitle = {
+  ru: "Раздел без названия",
   en: "Untitled section",
   pl: "Sekcja bez tytułu",
   de: "Unbenannter Abschnitt",

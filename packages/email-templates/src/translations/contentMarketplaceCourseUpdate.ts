@@ -6,6 +6,14 @@ export const getContentMarketplaceCourseUpdateEmailTranslations = (
   coursesWithNewVersion: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Обновления курсов в маркетплейсе контента",
+      paragraphs: [
+        `Доступны новые версии для: ${coursesWithNewVersion}.`,
+        "Откройте маркетплейс контента и выполните синхронизацию, чтобы получить последнюю версию.",
+      ],
+      buttonText: "ОТКРЫТЬ МАРКЕТПЛЕЙС",
+    },
     en: {
       heading: "Course updates in the content marketplace",
       paragraphs: [

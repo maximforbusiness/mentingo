@@ -6,6 +6,7 @@ export const getUserLongInactivityEmailTranslations = (
   courseName?: string,
 ) => {
   const activityContext: Record<SupportedLanguages, string> = {
+    ru: courseName ? `в курсе «${courseName}»` : "на платформе",
     en: courseName ? `in ${courseName}` : "on platform",
     pl: courseName ? `w kursie ${courseName}` : "na platformie",
     de: courseName ? `in ${courseName}` : "auf der Plattform",
@@ -16,6 +17,14 @@ export const getUserLongInactivityEmailTranslations = (
   };
 
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Пора вернуться к курсу",
+      paragraphs: [
+        "Продолжайте обучение 📚",
+        `С вашей последней активности ${activityContext.ru} прошло 30 дней. Если вернуться сейчас, вы успеете завершить программу в срок.`,
+      ],
+      buttonText: "ПРОДОЛЖИТЬ КУРС",
+    },
     en: {
       heading: "Time to resume your course",
       paragraphs: [

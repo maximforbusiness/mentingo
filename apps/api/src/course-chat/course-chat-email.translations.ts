@@ -3,6 +3,7 @@ import type { SupportedLanguages } from "@repo/shared";
 export const getCourseChatMentionEmailHeading = (language: SupportedLanguages) =>
   (
     ({
+      ru: "Вас упомянули в чате курса",
       en: "You were mentioned in course chat",
       pl: "Oznaczono Cię na czacie kursu",
       de: "Du wurdest im Kurschat erwähnt",
@@ -16,6 +17,7 @@ export const getCourseChatMentionEmailHeading = (language: SupportedLanguages) =
 export const getCourseChatMentionEmailButtonText = (language: SupportedLanguages) =>
   (
     ({
+      ru: "Открыть обсуждение курса",
       en: "Open course discussion",
       pl: "Otwórz dyskusję kursu",
       de: "Kursdiskussion öffnen",
@@ -36,6 +38,10 @@ export const getCourseChatMentionEmailParagraphs = (
   },
 ) => {
   const translations = {
+    ru: [
+      `Здравствуйте, ${params.recipientName}! ${params.authorName} упомянул(а) вас в курсе ${params.courseName}.`,
+      `"${params.messageContent}"`,
+    ],
     en: [
       `Hi ${params.recipientName}, ${params.authorName} mentioned you in ${params.courseName}.`,
       `"${params.messageContent}"`,

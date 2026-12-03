@@ -7,6 +7,7 @@ import CertificateContent from "./CertificateContent";
 describe("CertificateContent", () => {
   it("renders certificate copy in every supported language", () => {
     const expectedLabels = {
+      [SUPPORTED_LANGUAGES.RU]: "НАСТОЯЩИМ УДОСТОВЕРЯЕТСЯ, ЧТО",
       [SUPPORTED_LANGUAGES.EN]: "THIS IS TO CERTIFY THAT",
       [SUPPORTED_LANGUAGES.PL]: "NINIEJSZYM ZAŚWIADCZA SIĘ, ŻE",
       [SUPPORTED_LANGUAGES.DE]: "HIERMIT WIRD BESTÄTIGT, DASS",

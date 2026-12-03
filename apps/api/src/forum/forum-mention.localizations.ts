@@ -8,6 +8,7 @@ export function getLocalizedForumMentionContentAnnouncement(
   const title = escape(topicTitle);
 
   return {
+    ru: `В теме форума «${title}»`,
     en: `In the forum topic "${title}"`,
     pl: `W temacie na forum "${title}"`,
     de: `Im Forenthema "${title}"`,

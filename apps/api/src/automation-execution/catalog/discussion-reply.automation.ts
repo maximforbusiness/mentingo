@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const discussionReplyAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.DISCUSSION_REPLY,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Новые ответы в обсуждении",
     [SUPPORTED_LANGUAGES.EN]: "New replies in a discussion",
     [SUPPORTED_LANGUAGES.PL]: "Nowe odpowiedzi w dyskusji",
     [SUPPORTED_LANGUAGES.DE]: "Neue Antworten in einer Diskussion",
@@ -19,6 +20,8 @@ export const discussionReplyAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Nauji atsakymai diskusijoje",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]:
+      "Отправляется участникам темы обсуждения курса или темы форума о новых ответах; все ответы объединяются в одно письмо.",
     [SUPPORTED_LANGUAGES.EN]:
       "Sent to the participants of a course discussion thread or a forum topic about new replies, grouped into one email.",
     [SUPPORTED_LANGUAGES.PL]:

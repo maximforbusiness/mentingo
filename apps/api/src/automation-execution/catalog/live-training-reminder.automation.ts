@@ -11,6 +11,7 @@ export const liveTrainingReminderAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.LIVE_TRAINING_REMINDER,
   legacyDescription: "Sent when a live training is reminder.",
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Напоминание о живом обучении",
     [SUPPORTED_LANGUAGES.EN]: "Live training reminder",
     [SUPPORTED_LANGUAGES.PL]: "Przypomnienie o szkoleniu na żywo",
     [SUPPORTED_LANGUAGES.DE]: "Erinnerung an eine Live-Schulung",
@@ -20,6 +21,7 @@ export const liveTrainingReminderAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Priminimas apie tiesioginius mokymus",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]: "Отправляется как напоминание о предстоящем живом обучении.",
     [SUPPORTED_LANGUAGES.EN]: "Sent as a reminder for an upcoming live training.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane jako przypomnienie o nadchodzącym szkoleniu na żywo.",
     [SUPPORTED_LANGUAGES.DE]: "Wird als Erinnerung an eine bevorstehende Live-Schulung gesendet.",

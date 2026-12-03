@@ -29,6 +29,15 @@ export const getUserAssignedToCourseEmailTranslations = (
     : undefined;
 
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Новый курс",
+      paragraphs: [
+        "Вы записаны 🎓",
+        `Теперь у вас есть доступ к ${courseName}. Он доступен в вашем аккаунте.`,
+        enMandatoryCourseParagraph,
+      ].filter(Boolean) as string[],
+      buttonText: "МОИ КУРСЫ",
+    },
     en: {
       heading: "New course",
       paragraphs: [

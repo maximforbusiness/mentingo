@@ -377,6 +377,11 @@ export class LearningPathCertificateService {
         pageTitle: `Certyfikat ukończenia ścieżki rozwoju "${title}"`,
         pageDescription: `${context.certificate.fullName} ukończył/a ścieżkę rozwoju "${title}" i otrzymał/a certyfikat.`,
       },
+      ru: {
+        openLabel: "Открыть платформу",
+        pageTitle: `Сертификат о завершении траектории обучения «${title}»`,
+        pageDescription: `${context.certificate.fullName} завершил(а) курс «${title}» и получил(а) сертификат.`,
+      },
       en: {
         openLabel: "Open platform",
         pageTitle: `Learning path completion certificate for "${title}"`,

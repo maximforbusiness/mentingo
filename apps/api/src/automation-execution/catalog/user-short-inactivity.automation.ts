@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const userShortInactivityAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.USER_SHORT_INACTIVITY,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Напоминание о кратковременной неактивности",
     [SUPPORTED_LANGUAGES.EN]: "Short inactivity reminder",
     [SUPPORTED_LANGUAGES.PL]: "Przypomnienie po krótkiej nieaktywności",
     [SUPPORTED_LANGUAGES.DE]: "Erinnerung bei kurzer Inaktivität",
@@ -19,6 +20,7 @@ export const userShortInactivityAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Priminimas po trumpo neaktyvumo",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]: "Отправляется, когда слушатель недавно перестал продвигаться.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner has recently stopped progressing.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik niedawno przestał robić postępy.",
     [SUPPORTED_LANGUAGES.DE]:

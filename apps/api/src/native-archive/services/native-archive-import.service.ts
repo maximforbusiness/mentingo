@@ -474,7 +474,8 @@ export class NativeArchiveImportService {
       }
 
       if (parsed.manifest.kind === NATIVE_ARCHIVE_KIND.LEARNING_PATH) {
-        if (!learningPath) throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
+        if (!learningPath)
+          throw new BadRequestException("nativeArchive.errors.invalidLearningPath");
         await this.createImportedLearningPath(
           actor,
           staged,

@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const userInviteAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.USER_INVITE,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Приглашение для пользователя",
     [SUPPORTED_LANGUAGES.EN]: "User invitation",
     [SUPPORTED_LANGUAGES.PL]: "Zaproszenie użytkownika",
     [SUPPORTED_LANGUAGES.DE]: "Benutzereinladung",
@@ -19,6 +20,7 @@ export const userInviteAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Naudotojo kvietimas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]: "Отправляется, когда пользователя приглашают на платформу.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a user is invited to the platform.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy użytkownik zostanie zaproszony na platformę.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn ein Benutzer zur Plattform eingeladen wird.",

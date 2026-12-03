@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const userAssignedToCourseAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.USER_ASSIGNED_TO_COURSE,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Назначение курса",
     [SUPPORTED_LANGUAGES.EN]: "Course assignment",
     [SUPPORTED_LANGUAGES.PL]: "Przypisanie do kursu",
     [SUPPORTED_LANGUAGES.DE]: "Kurszuweisung",
@@ -19,6 +20,7 @@ export const userAssignedToCourseAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Kurso priskyrimas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]: "Отправляется, когда обучающемуся назначается курс.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when a learner is assigned to a course.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy uczestnik zostanie przypisany do kursu.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn einem Lernenden ein Kurs zugewiesen wird.",

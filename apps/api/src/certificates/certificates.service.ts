@@ -902,6 +902,11 @@ export class CertificatesService implements OnModuleDestroy {
         pageTitle: `Certyfikat ukończenia kursu "${context.certificate.courseTitle}"`,
         pageDescription: `${context.certificate.fullName} ukończył/a kurs "${context.certificate.courseTitle}" i otrzymał/a certyfikat.`,
       },
+      ru: {
+        openLabel: "Открыть платформу",
+        pageTitle: `Сертификат о завершении курса «${context.certificate.courseTitle}»`,
+        pageDescription: `${context.certificate.fullName} завершил(а) курс «${context.certificate.courseTitle}» и получил(а) сертификат.`,
+      },
       en: {
         openLabel: "Open platform",
         pageTitle: `Course completion certificate for "${context.certificate.courseTitle}"`,

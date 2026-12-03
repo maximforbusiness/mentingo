@@ -2,6 +2,7 @@ import type { SupportedLanguages } from "@repo/shared";
 
 export const getLiveTrainingEmailButtonText = (language: SupportedLanguages) => {
   const translations: Record<SupportedLanguages, string> = {
+    ru: "Открыть живое обучение",
     en: "Open Live Training",
     pl: "Otwórz Szkolenie na żywo",
     de: "Live-Schulung öffnen",

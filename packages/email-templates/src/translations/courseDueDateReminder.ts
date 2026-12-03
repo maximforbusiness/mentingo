@@ -6,6 +6,7 @@ const getDaysLabel = (language: SupportedLanguages, daysBeforeDueDate: number) =
 
   if (Number.isNaN(normalizedDaysBeforeDueDate)) {
     const labels: Record<SupportedLanguages, string> = {
+      ru: "скоро",
       en: "soon",
       pl: "wkrótce",
       de: "bald",
@@ -20,6 +21,7 @@ const getDaysLabel = (language: SupportedLanguages, daysBeforeDueDate: number) =
 
   if (normalizedDaysBeforeDueDate === 1) {
     const labels: Record<SupportedLanguages, string> = {
+      ru: "завтра",
       en: "tomorrow",
       pl: "jutro",
       de: "morgen",
@@ -34,6 +36,7 @@ const getDaysLabel = (language: SupportedLanguages, daysBeforeDueDate: number) =
 
   if (normalizedDaysBeforeDueDate === 0) {
     const labels: Record<SupportedLanguages, string> = {
+      ru: "сегодня",
       en: "today",
       pl: "dziś",
       de: "heute",
@@ -47,6 +50,9 @@ const getDaysLabel = (language: SupportedLanguages, daysBeforeDueDate: number) =
   }
 
   const labels: Record<SupportedLanguages, string> = {
+    // The abbreviated unit is invariant, which keeps the phrasing correct for any count: the
+    // editable template variant substitutes the number into this sentence.
+    ru: `через ${normalizedDaysBeforeDueDate} дн.`,
     en: `in ${normalizedDaysBeforeDueDate} days`,
     pl: `za ${normalizedDaysBeforeDueDate} ${normalizedDaysBeforeDueDate === 1 ? "dzień" : "dni"}`,
     de: `in ${daysBeforeDueDate} Tagen`,
@@ -68,6 +74,11 @@ export const getCourseDueDateReminderEmailTranslations = (
   const daysLabel = getDaysLabel(language, daysBeforeDueDate);
 
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Приближается срок прохождения курса",
+      paragraphs: [`Срок прохождения курса «${courseName}» истекает ${daysLabel}.`],
+      buttonText: "ОТКРЫТЬ КУРС",
+    },
     en: {
       heading: "Course deadline approaching",
       paragraphs: [`The deadline to complete course "${courseName}" is ${daysLabel}.`],

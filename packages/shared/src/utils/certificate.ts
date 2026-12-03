@@ -49,6 +49,22 @@ export const CERTIFICATE_KIND = {
 export type CertificateKind = (typeof CERTIFICATE_KIND)[keyof typeof CERTIFICATE_KIND];
 
 const certificateTranslations = {
+  ru: {
+    documentTitle: "Сертификат об окончании",
+    fileName: "Сертификат",
+    certificate: "СЕРТИФИКАТ",
+    courseCompletion: "ОБ ОКОНЧАНИИ КУРСА",
+    certifyThat: "НАСТОЯЩИМ УДОСТОВЕРЯЕТСЯ, ЧТО",
+    successfulCompletion: {
+      [CERTIFICATE_KIND.COURSE]: "успешно завершил(а) курс",
+      [CERTIFICATE_KIND.LEARNING_PATH]: "успешно завершил(а) программу развития",
+    },
+    confirmation: "подтверждая тем самым участие во всей программе обучения.",
+    date: "Дата",
+    expiryDate: "Действителен до",
+    signature: "Подпись",
+    certificateId: "ID сертификата",
+  },
   pl: {
     documentTitle: "Certyfikat ukończenia",
     fileName: "Certyfikat",

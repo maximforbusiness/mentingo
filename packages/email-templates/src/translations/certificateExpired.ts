@@ -11,6 +11,16 @@ export const getCertificateExpiredEmailTranslations = (
   const isManualReset = reason === CERTIFICATE_ARCHIVE_REASONS.MANUAL_RESET;
 
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: isManualReset ? "Сброс сертификата" : "Сертификат истек",
+      paragraphs: [
+        isManualReset
+          ? `Ваш сертификат для ${courseName} был сброшен администратором.`
+          : `Ваш сертификат для ${courseName} истёк.`,
+        "Сертификат был архивирован, а прогресс по курсу сброшен. Пройдите курс заново, чтобы получить новый сертификат.",
+      ],
+      buttonText: "ОТКРЫТЬ КУРС",
+    },
     en: {
       heading: isManualReset ? "Certificate reset" : "Certificate expired",
       paragraphs: [

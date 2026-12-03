@@ -8,6 +8,14 @@ export const getQuizAttemptGradedEmailTranslations = (
   score: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Ваш тест оценён.",
+      paragraphs: [
+        `Проверяющий оценил ваши ответы в ${lessonName} (${courseName}).`,
+        `Ваш результат: ${score}%.`,
+      ],
+      buttonText: "ПРОСМОТРЕТЬ РЕЗУЛЬТАТЫ",
+    },
     en: {
       heading: "Your quiz has been graded",
       paragraphs: [
@@ -75,6 +83,14 @@ export const getQuizGradingDigestEmailTranslations = (
   pendingAnswersCount: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Ответы ждут проверки",
+      paragraphs: [
+        `Новые ответы, отправленные за последние 24 часа: ${newAnswersCount}.`,
+        `Все ответы в очереди на проверку: ${pendingAnswersCount}.`,
+      ],
+      buttonText: "ОТКРЫТЬ ОЧЕРЕДЬ ОЦЕНИВАНИЯ",
+    },
     en: {
       heading: "Answers waiting for review",
       paragraphs: [

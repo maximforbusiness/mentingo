@@ -17,6 +17,17 @@ type CourseUpdateCopy = {
 };
 
 const COURSE_UPDATE_COPY: Record<SupportedLanguages, CourseUpdateCopy> = {
+  ru: {
+    singleCourse: (courseTitle) => ({
+      title: "У курса из маркетплейса появилась новая версия",
+      message: `В маркетплейсе контента опубликована новая версия ${courseTitle}. Откройте маркетплейс контента и синхронизируйте курс, чтобы обновить его.`,
+    }),
+    severalCourses: (updatedCourses) => ({
+      title: "У курсов из маркетплейса появились новые версии",
+      message: `В маркетплейсе контента опубликованы новые версии ${updatedCourses}. Откройте маркетплейс контента и синхронизируйте эти курсы, чтобы обновить их.`,
+    }),
+    remainingCourses: (remainingCount) => `ещё ${remainingCount}`,
+  },
   en: {
     singleCourse: (courseTitle) => ({
       title: "A marketplace course has a new version",

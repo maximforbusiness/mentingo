@@ -7,6 +7,14 @@ export const getCertificateExpirationWarningEmailTranslations = (
   expiresAt: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Сертификат скоро истекает",
+      paragraphs: [
+        `Your certificate for ${courseName} expires on ${expiresAt}.`,
+        "После истечения срока ваш прогресс по курсу будет сброшен, и вам нужно будет заново пройти курс, чтобы получить новый сертификат.",
+      ],
+      buttonText: "ОТКРЫТЬ КУРС",
+    },
     en: {
       heading: "Certificate expires soon",
       paragraphs: [

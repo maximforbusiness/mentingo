@@ -5,6 +5,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
   LocalizedEmailValue<string>
 > = {
   WELCOME: {
+    ru: "Приветствие",
     en: "Welcome",
     pl: "Powitanie",
     de: "Willkommen",
@@ -14,6 +15,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Bienvenue",
   },
   PASSWORD_RECOVERY: {
+    ru: "Восстановление пароля",
     en: "Password recovery",
     pl: "Odzyskiwanie hasła",
     de: "Passwortwiederherstellung",
@@ -23,6 +25,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Récupération du mot de passe",
   },
   PASSWORD_REMINDER: {
+    ru: "Напоминание о создании пароля",
     en: "Password creation reminder",
     pl: "Przypomnienie o utworzeniu hasła",
     de: "Erinnerung zur Passworterstellung",
@@ -32,6 +35,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel de création du mot de passe",
   },
   USER_INVITE: {
+    ru: "Приглашение для пользователя",
     en: "User invitation",
     pl: "Zaproszenie użytkownika",
     de: "Benutzereinladung",
@@ -41,6 +45,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Invitation d’un utilisateur",
   },
   USER_FIRST_LOGIN: {
+    ru: "Первый вход",
     en: "First login",
     pl: "Pierwsze logowanie",
     de: "Erste Anmeldung",
@@ -50,6 +55,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Première connexion",
   },
   USER_ASSIGNED_TO_COURSE: {
+    ru: "Назначение курса",
     en: "Course assignment",
     pl: "Przypisanie do kursu",
     de: "Kurszuweisung",
@@ -59,6 +65,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Affectation à un cours",
   },
   USER_SHORT_INACTIVITY: {
+    ru: "Напоминание о кратковременной неактивности",
     en: "Short inactivity reminder",
     pl: "Przypomnienie o krótkiej nieaktywności",
     de: "Erinnerung bei kurzer Inaktivität",
@@ -68,6 +75,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel d’inactivité courte",
   },
   USER_LONG_INACTIVITY: {
+    ru: "Напоминание о длительной неактивности",
     en: "Long inactivity reminder",
     pl: "Przypomnienie o długiej nieaktywności",
     de: "Erinnerung bei längerer Inaktivität",
@@ -77,6 +85,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel d’inactivité prolongée",
   },
   USER_FINISHED_CHAPTER: {
+    ru: "Завершение раздела",
     en: "Chapter completion",
     pl: "Ukończenie rozdziału",
     de: "Kapitelabschluss",
@@ -86,6 +95,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Achèvement du chapitre",
   },
   USER_FINISHED_COURSE: {
+    ru: "Завершение курса",
     en: "Course completion",
     pl: "Ukończenie kursu",
     de: "Kursabschluss",
@@ -95,6 +105,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Achèvement du cours",
   },
   CERTIFICATE_EXPIRATION_WARNING: {
+    ru: "Предупреждение об истечении срока действия сертификата",
     en: "Certificate expiration warning",
     pl: "Ostrzeżenie o wygaśnięciu certyfikatu",
     de: "Warnung vor Zertifikatsablauf",
@@ -104,6 +115,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Avertissement d’expiration du certificat",
   },
   CERTIFICATE_EXPIRED: {
+    ru: "Сертификат истек",
     en: "Certificate expired",
     pl: "Certyfikat wygasł",
     de: "Zertifikat abgelaufen",
@@ -113,6 +125,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Certificat expiré",
   },
   ADMIN_NEW_USER: {
+    ru: "Уведомление о новом пользователе",
     en: "New user notification",
     pl: "Powiadomienie o nowym użytkowniku",
     de: "Benachrichtigung über neuen Benutzer",
@@ -122,6 +135,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Notification de nouvel utilisateur",
   },
   ADMIN_FINISHED_COURSE: {
+    ru: "Уведомление администраторам о завершении курса",
     en: "Admin course completion notification",
     pl: "Powiadomienie administratora o ukończeniu kursu",
     de: "Administratorbenachrichtigung zum Kursabschluss",
@@ -131,6 +145,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Notification à l’administrateur de l’achèvement du cours",
   },
   ADMIN_OVERDUE_COURSES: {
+    ru: "Уведомление о просроченных курсах",
     en: "Overdue courses notification",
     pl: "Powiadomienie o zaległych kursach",
     de: "Benachrichtigung über überfällige Kurse",
@@ -140,6 +155,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Notification de cours en retard",
   },
   ADMIN_COURSE_DUE_DATES_AT_RISK: {
+    ru: "Сроки по курсам под риском",
     en: "Course due dates at risk",
     pl: "Zagrożone terminy kursów",
     de: "Gefährdete Kursfristen",
@@ -149,6 +165,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Dates limites de cours menacées",
   },
   COURSE_DUE_DATE_REMINDER: {
+    ru: "Напоминание о сроке курса",
     en: "Course due-date reminder",
     pl: "Przypomnienie o terminie kursu",
     de: "Erinnerung an den Kurstermin",
@@ -158,6 +175,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel de l’échéance du cours",
   },
   MAGIC_LINK: {
+    ru: "Волшебная ссылка",
     en: "Magic link",
     pl: "Link do logowania",
     de: "Anmeldelink",
@@ -167,6 +185,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Lien de connexion",
   },
   COURSE_CHAT_MENTION: {
+    ru: "Упоминание в чате курса",
     en: "Course chat mention",
     pl: "Wzmianka na czacie kursu",
     de: "Erwähnung im Kurschat",
@@ -176,6 +195,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Mention dans le chat du cours",
   },
   ANNOUNCEMENT: {
+    ru: "Объявление",
     en: "Announcement",
     pl: "Ogłoszenie",
     de: "Ankündigung",
@@ -185,6 +205,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Annonce",
   },
   LIVE_TRAINING_STARTED: {
+    ru: "Живое обучение началось",
     en: "Live training started",
     pl: "Szkolenie na żywo rozpoczęte",
     de: "Live-Schulung gestartet",
@@ -194,6 +215,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Formation en direct commencée",
   },
   LIVE_TRAINING_REMINDER: {
+    ru: "Напоминание о живом обучении",
     en: "Live training reminder",
     pl: "Przypomnienie o szkoleniu na żywo",
     de: "Erinnerung an die Live-Schulung",
@@ -203,6 +225,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Rappel de formation en direct",
   },
   LIVE_TRAINING_ENDED: {
+    ru: "Живое обучение завершено",
     en: "Live training ended",
     pl: "Szkolenie na żywo zakończone",
     de: "Live-Schulung beendet",
@@ -212,6 +235,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Formation en direct terminée",
   },
   QUIZ_ATTEMPT_GRADED: {
+    ru: "Тест проверен",
     en: "Quiz graded",
     pl: "Quiz oceniony",
     de: "Quiz bewertet",
@@ -221,6 +245,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Quiz évalué",
   },
   QUIZ_GRADING_DIGEST: {
+    ru: "Ответы ждут проверки",
     en: "Answers waiting for review",
     pl: "Odpowiedzi czekające na ocenę",
     de: "Antworten warten auf Bewertung",
@@ -230,6 +255,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Réponses en attente d’évaluation",
   },
   FORUM_MENTION: {
+    ru: "Упоминание на форуме",
     en: "Forum mention",
     pl: "Wzmianka na forum",
     de: "Erwähnung im Forum",
@@ -239,6 +265,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Mention sur le forum",
   },
   DISCUSSION_REPLY: {
+    ru: "Новые ответы в обсуждении",
     en: "New replies in a discussion",
     pl: "Nowe odpowiedzi w dyskusji",
     de: "Neue Antworten in einer Diskussion",
@@ -248,6 +275,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Nouvelles réponses dans une discussion",
   },
   TENANT_USER_CAPACITY: {
+    ru: "Оповещение о лимите пользователей",
     en: "User capacity alert",
     pl: "Alert o limicie użytkowników",
     de: "Warnung zur Benutzerkapazität",
@@ -257,6 +285,7 @@ export const EMAIL_TEMPLATE_NAMES: Record<
     fr: "Alerte de capacité d'utilisateurs",
   },
   CONTENT_MARKETPLACE_COURSE_UPDATE: {
+    ru: "Обновление курса из маркетплейса",
     en: "Marketplace course update",
     pl: "Aktualizacja kursu z katalogu kursów",
     de: "Kursaktualisierung im Marketplace",

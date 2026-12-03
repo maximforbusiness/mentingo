@@ -5,6 +5,7 @@ import de from "video.js/dist/lang/de.json";
 import es from "video.js/dist/lang/es.json";
 import fr from "video.js/dist/lang/fr.json";
 import pl from "video.js/dist/lang/pl.json";
+import ru from "video.js/dist/lang/ru.json";
 
 // Video.js ships no Lithuanian dictionary, so "lt" falls back to the built-in English strings.
 const VIDEO_JS_DICTIONARIES: Partial<Record<SupportedLanguages, Record<string, string>>> = {
@@ -13,6 +14,7 @@ const VIDEO_JS_DICTIONARIES: Partial<Record<SupportedLanguages, Record<string, s
   [SUPPORTED_LANGUAGES.ES]: es,
   [SUPPORTED_LANGUAGES.FR]: fr,
   [SUPPORTED_LANGUAGES.PL]: pl,
+  [SUPPORTED_LANGUAGES.RU]: ru,
 };
 
 /** Registers the Video.js dictionary for the UI language and returns the language code to pass to the player. */

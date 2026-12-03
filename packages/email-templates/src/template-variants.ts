@@ -22,6 +22,7 @@ import type { PublishedEmailTemplate, EmailTemplateVariant } from "./publication
 
 const suffixes = {
   withDeadline: {
+    ru: "со сроком",
     en: "with deadline",
     pl: "z terminem",
     de: "mit Frist",
@@ -31,6 +32,7 @@ const suffixes = {
     lt: "su terminu",
   },
   withoutDeadline: {
+    ru: "без срока",
     en: "without deadline",
     pl: "bez terminu",
     de: "ohne Frist",
@@ -40,6 +42,7 @@ const suffixes = {
     lt: "be termino",
   },
   withCertificate: {
+    ru: "с сертификатом",
     en: "with certificate",
     pl: "z certyfikatem",
     de: "mit Zertifikat",
@@ -49,6 +52,7 @@ const suffixes = {
     lt: "su pažymėjimu",
   },
   withoutCertificate: {
+    ru: "без сертификата",
     en: "without certificate",
     pl: "bez certyfikatu",
     de: "ohne Zertifikat",
@@ -58,6 +62,7 @@ const suffixes = {
     lt: "be pažymėjimo",
   },
   reset: {
+    ru: "сброшен администратором",
     en: "reset by administrator",
     pl: "reset przez administratora",
     de: "vom Administrator zurückgesetzt",
@@ -67,6 +72,7 @@ const suffixes = {
     lt: "nustatyta iš naujo administratoriaus",
   },
   expired: {
+    ru: "срок действия истек",
     en: "validity ended",
     pl: "koniec ważności",
     de: "Gültigkeit abgelaufen",
@@ -76,6 +82,7 @@ const suffixes = {
     lt: "galiojimas baigėsi",
   },
   course: {
+    ru: "курс",
     en: "course",
     pl: "kurs",
     de: "Kurs",
@@ -85,6 +92,7 @@ const suffixes = {
     lt: "kursas",
   },
   platform: {
+    ru: "платформа",
     en: "platform",
     pl: "platforma",
     de: "Plattform",
@@ -94,6 +102,7 @@ const suffixes = {
     lt: "platforma",
   },
   today: {
+    ru: "срок сегодня",
     en: "due today",
     pl: "termin dzisiaj",
     de: "heute fällig",
@@ -103,6 +112,7 @@ const suffixes = {
     lt: "terminas šiandien",
   },
   tomorrow: {
+    ru: "срок завтра",
     en: "due tomorrow",
     pl: "termin jutro",
     de: "morgen fällig",
@@ -112,6 +122,7 @@ const suffixes = {
     lt: "terminas rytoj",
   },
   upcoming: {
+    ru: "ближайший срок",
     en: "upcoming deadline",
     pl: "nadchodzący termin",
     de: "bevorstehende Frist",

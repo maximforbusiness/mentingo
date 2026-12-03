@@ -1,4 +1,4 @@
-import { Faker, en, pl, de, fr, es, cs_CZ, base } from "@faker-js/faker";
+import { Faker, en, pl, de, fr, es, cs_CZ, ru, base } from "@faker-js/faker";
 import {
   SUPPORTED_LANGUAGES,
   AUTOMATION_PLACEHOLDER_TYPES,
@@ -11,6 +11,7 @@ import {
 import { AUTOMATION_EVENT_CATALOG } from "src/automations/catalog/automation-event-catalog";
 
 const PREVIEW_LOCALES: Record<SupportedLanguages, typeof en> = {
+  ru,
   en,
   pl,
   de,
@@ -21,6 +22,7 @@ const PREVIEW_LOCALES: Record<SupportedLanguages, typeof en> = {
 };
 
 const PREVIEW_TEXT: Record<SupportedLanguages, { course: string; example: string }> = {
+  ru: { course: "Основы лидерства", example: "Пример" },
   en: { course: "Leadership essentials", example: "Example" },
   pl: { course: "Podstawy przywództwa", example: "Przykład" },
   de: { course: "Grundlagen der Führung", example: "Beispiel" },

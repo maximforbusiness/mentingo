@@ -10,6 +10,7 @@ import type { BuiltInAutomationDefinition } from "../automation-execution.types"
 export const announcementAutomation: BuiltInAutomationDefinition = {
   eventKind: AUTOMATION_EVENT_KINDS.ANNOUNCEMENT,
   name: {
+    [SUPPORTED_LANGUAGES.RU]: "Объявление",
     [SUPPORTED_LANGUAGES.EN]: "Announcement",
     [SUPPORTED_LANGUAGES.PL]: "Ogłoszenie",
     [SUPPORTED_LANGUAGES.DE]: "Ankündigung",
@@ -19,6 +20,7 @@ export const announcementAutomation: BuiltInAutomationDefinition = {
     [SUPPORTED_LANGUAGES.LT]: "Skelbimas",
   },
   description: {
+    [SUPPORTED_LANGUAGES.RU]: "Отправляется, когда объявление рассылается по электронной почте.",
     [SUPPORTED_LANGUAGES.EN]: "Sent when an announcement is delivered by email.",
     [SUPPORTED_LANGUAGES.PL]: "Wysyłane, gdy ogłoszenie jest dostarczane pocztą elektroniczną.",
     [SUPPORTED_LANGUAGES.DE]: "Wird gesendet, wenn eine Ankündigung per E-Mail zugestellt wird.",

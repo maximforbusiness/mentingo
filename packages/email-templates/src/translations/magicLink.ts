@@ -3,6 +3,13 @@ import { EmailContent } from "types";
 
 export const getMagicLinkEmailTranslations = (language: SupportedLanguages) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Ссылка для входа",
+      paragraphs: [
+        "Вы получили ссылку для входа в учётную запись. Нажмите кнопку ниже, чтобы открыть её.",
+      ],
+      buttonText: "ОТКРЫТЬ ССЫЛКУ ДЛЯ ВХОДА",
+    },
     en: {
       heading: "Login Link",
       paragraphs: [

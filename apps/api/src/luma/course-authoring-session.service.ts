@@ -26,6 +26,9 @@ import { CourseAuthoringDraftContextService } from "./course-authoring-draft-con
 import { CourseAuthoringDraftRepository } from "./course-authoring-draft.repository";
 import { toWireAuthoringOperation } from "./course-authoring-operation.mapper";
 import { LumaService } from "./luma.service";
+import { toLumaLanguage } from "./luma-language";
+
+import type { SupportedLanguages } from "@repo/shared";
 import { authoringSourceUploadResponseSchema } from "./schema/course-authoring-application.schema";
 import {
   authoringSessionSchema,
@@ -116,7 +119,7 @@ export class CourseAuthoringSessionService {
           commandId: input.commandId,
           courseId,
           actorId: actor.userId,
-          language: input.language,
+          language: toLumaLanguage(input.language),
           context,
         }),
       ),
@@ -129,7 +132,7 @@ export class CourseAuthoringSessionService {
       courseId,
       sessionId: session.sessionId,
       actorId: actor.userId,
-      language: session.language,
+      language: toLumaLanguage(session.language as SupportedLanguages),
       cursorSequence: session.snapshotSequence,
     });
     return session;
@@ -161,13 +164,16 @@ export class CourseAuthoringSessionService {
           commandId: input.commandId,
           courseId: draft.id,
           actorId: actor.userId,
-          language: input.language,
+          language: toLumaLanguage(input.language),
           context: {
             draftCourse: true,
             ...(personRefs.length ? { personRefs } : {}),
             courseId: draft.id,
-            language: input.language,
-            categories,
+            language: toLumaLanguage(input.language),
+            categories: categories.map((category) => ({
+              ...category,
+              language: toLumaLanguage(category.language),
+            })),
             tenantPalette,
             canCreateCategory: hasPermission(currentActor.permissions, PERMISSIONS.CATEGORY_MANAGE),
           },

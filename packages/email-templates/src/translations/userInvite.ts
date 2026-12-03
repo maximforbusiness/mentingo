@@ -6,6 +6,14 @@ export const getUserInviteEmailTranslations = (
   invitedByUserName: string,
 ) => {
   const emailContent: Record<SupportedLanguages, EmailContent> = {
+    ru: {
+      heading: "Вас пригласили",
+      paragraphs: [
+        "Здравствуйте 👋",
+        `Вас пригласил ${invitedByUserName} на платформу электронного обучения. Нажмите кнопку ниже, чтобы начать совершенствовать свои навыки.`,
+      ],
+      buttonText: "ПРИСОЕДИНИТЬСЯ СЕЙЧАС",
+    },
     en: {
       heading: "You're invited",
       paragraphs: [

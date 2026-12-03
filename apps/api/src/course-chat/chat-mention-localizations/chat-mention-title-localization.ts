@@ -2,6 +2,7 @@ import type { SupportedLanguages } from "@repo/shared/";
 
 export function getLocalizedUserMentionTitleAnnouncement(mentioningUserFullName: string) {
   const title: Record<SupportedLanguages, string> = {
+    ru: `${mentioningUserFullName} упомянул(а) вас`,
     en: `${mentioningUserFullName} mentioned you`,
     pl: `${mentioningUserFullName} wspomniał o Tobie`,
     de: `${mentioningUserFullName} hat dich erwähnt`,
