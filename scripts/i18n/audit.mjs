@@ -27,6 +27,7 @@ export const REQUIRED_PLURAL_CATEGORIES = {
   pl: ["one", "few", "many", "other"],
   cs: ["one", "few", "many", "other"],
   lt: ["one", "few", "many", "other"],
+  ru: ["one", "few", "many", "other"],
 };
 
 const LOCALES_DIR = path.join("apps", "web", "app", "locales");
@@ -175,7 +176,18 @@ export async function auditI18n({ repoRoot }) {
   for (const locale of availableLocales) {
     const keys = locales.get(locale);
     const missing = [...baseKeys.keys()].filter((key) => !keys.has(key));
-    const extra = [...keys.keys()].filter((key) => !baseKeys.has(key));
+    const requiredCategoriesForLocale =
+      REQUIRED_PLURAL_CATEGORIES[locale] ?? REQUIRED_PLURAL_CATEGORIES[BASE_LOCALE];
+    const extra = [...keys.keys()].filter((key) => {
+      if (baseKeys.has(key)) return false;
+      const { base, category } = splitPluralKey(key);
+      // `key_few` exists only because this locale needs that category for a known plural base.
+      return !(
+        category &&
+        requiredCategoriesForLocale.includes(category) &&
+        baseKeys.has(`${base}_one`)
+      );
+    });
     // Empty values only matter where the base locale defines the key; elsewhere the key is an orphan.
     const empty = [...keys.entries()].filter(([key, value]) => value === "" && baseKeys.has(key));
     const identical = [...keys.entries()].filter(
@@ -208,8 +220,20 @@ export async function auditI18n({ repoRoot }) {
       if (baseValue === undefined) continue;
       const expected = placeholdersOf(baseValue);
       const actual = placeholdersOf(value);
+      const { base, category } = splitPluralKey(key);
+      // Plural translations may use any placeholder that appears in one of the base forms:
+      // Russian needs {{count}} in the singular form while English hardcodes "1 user".
+      const allowed = category
+        ? new Set(
+            PLURAL_CATEGORIES.flatMap((sibling) => [
+              ...placeholdersOf(baseKeys.get(`${base}_${sibling}`)),
+            ]),
+          )
+        : expected;
       const missingVariables = [...expected].filter((name) => !actual.has(name));
-      const extraVariables = [...actual].filter((name) => !expected.has(name));
+      const extraVariables = [...actual].filter(
+        (name) => !expected.has(name) && !allowed.has(name),
+      );
       if (missingVariables.length || extraVariables.length) {
         placeholderMismatches.push({ key, missingVariables, extraVariables });
       }

@@ -16,6 +16,8 @@
     "i18n:check": "node scripts/i18n/check.mjs",
     "i18n:check:strict": "node scripts/i18n/check.mjs --strict",
     "i18n:check:all": "node scripts/i18n/check.mjs --all",
+    "i18n:translate": "node scripts/i18n/translate.mjs",
+    "i18n:translate:ts": "node scripts/i18n/translate.mjs --ts",
     "generate:client": "pnpm run --filter=web generate:client",
     "db:generate": "pnpm run --filter=api db:generate",
     "db:migrate": "pnpm run --filter=api db:migrate",
