@@ -34,6 +34,7 @@
     "db:seed-reports": "tsx ./src/seed/reports-seed.ts",
     "db:seed-due-dates": "tsx ./src/seed/course-due-dates-seed.ts",
     "db:seed-forum": "tsx ./src/seed/forum-seed.ts",
+    "db:seed-coaching": "tsx ./src/seed/coaching/coaching-seed.ts",
     "db:seed-directory-sync": "tsx ./src/seed/directory-sync-seed.ts",
     "db:truncate-tables": "tsx ./src/seed/truncateTables.ts",
     "content-marketplace:mock": "tsx ./scripts/contentMarketplaceMock.ts",

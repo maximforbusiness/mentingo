@@ -73,6 +73,25 @@ pnpm db:migrate
 Также на BL-Home не используйте `pnpm setup:unix`: он перезаписывает `.env`, требует Docker и
 стандартные порты.
 
+Дополнительные сиды поверх уже засеянной базы безопасны: они только добавляют данные и
+пропускают тенант, где данные уже есть.
+
+```bash
+pnpm db:seed:coaching   # курс «Коучинговая практика» с тремя roleplay-уроками (ИИ-тренажёр по коучингу)
+```
+
+Проверка e2e-тестов требует отдельной базы и работает с переменными окружения, потому что
+`global-setup` не читает `.env`:
+
+```bash
+cd apps/api
+DATABASE_URL="postgres://postgres:guidebook@127.0.0.1:41432/guidebook" \
+DATABASE_TEST_URL="postgresql://postgres:guidebook@127.0.0.1:41432/guidebook_test" \
+REDIS_TEST_URL="redis://127.0.0.1:41679/1" \
+node --experimental-vm-modules node_modules/jest/bin/jest.js --config ./test/jest-e2e.json \
+  src/ai/__tests__/coaching-state.e2e-spec.ts
+```
+
 ## Порты и файлы
 
 Все listeners, кроме внешнего HTTPS BB Connect, привязаны к loopback.
