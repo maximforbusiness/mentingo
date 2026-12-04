@@ -7,9 +7,14 @@ import {
   type LocalizedText,
 } from "@repo/shared";
 
-export const COACHING_SEED_COURSE_TITLE = "Коучинговая практика / Coaching practice";
-/** Marker that makes the seeder idempotent without hiding the course from learners. */
-export const COACHING_SEED_COURSE_MARKER = "coaching-practice";
+export const COACHING_SEED_COURSE_TITLE: LocalizedText = {
+  ru: "Коучинговая практика",
+  en: "Coaching practice",
+};
+export const COACHING_SEED_COURSE_DESCRIPTION: LocalizedText = {
+  ru: "Три учебных диалога с клиентами, которые раскрываются постепенно.",
+  en: "Three training conversations with clients who reveal themselves gradually.",
+};
 
 export type CoachingSeedScenario = {
   /** Stable identifier, also used in the lesson title for idempotency. */

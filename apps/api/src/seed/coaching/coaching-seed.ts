@@ -20,7 +20,11 @@ import {
 
 import { getSeedTenantOrigins } from "../seed-helpers";
 
-import { COACHING_SEED_COURSE_TITLE, COACHING_SEED_SCENARIOS } from "./coaching-seed-data";
+import {
+  COACHING_SEED_COURSE_DESCRIPTION,
+  COACHING_SEED_COURSE_TITLE,
+  COACHING_SEED_SCENARIOS,
+} from "./coaching-seed-data";
 
 import type { LocalizedText, SupportedLanguages } from "@repo/shared";
 import type { DatabasePg, UUIDType } from "src/common";
@@ -82,7 +86,7 @@ async function seedTenant(origin: string) {
       .where(
         and(
           eq(courses.tenantId, tenant.id),
-          sql`${courses.title}->>${BASE_LANGUAGE} = ${COACHING_SEED_COURSE_TITLE}`,
+          sql`${courses.title}->>${BASE_LANGUAGE} = ${COACHING_SEED_COURSE_TITLE.en}`,
         ),
       );
 
@@ -116,13 +120,8 @@ async function seedTenant(origin: string) {
     const [course] = await db
       .insert(courses)
       .values({
-        title: jsonb(localized(COACHING_SEED_COURSE_TITLE, "Coaching practice")),
-        description: jsonb(
-          localized(
-            "Три учебных диалога с клиентами, которые раскрываются постепенно.",
-            "Three training conversations with clients who reveal themselves gradually.",
-          ),
-        ),
+        title: jsonb(COACHING_SEED_COURSE_TITLE),
+        description: jsonb(COACHING_SEED_COURSE_DESCRIPTION),
         baseLanguage: BASE_LANGUAGE,
         availableLocales: SEED_LANGUAGES,
         status: "published",

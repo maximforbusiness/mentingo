@@ -201,13 +201,20 @@ describe("Coaching client state (real database)", () => {
 });
 
 describe("Coaching state block in the assembled prompt", () => {
-  it("puts the block last and keeps withheld facts out of it", async () => {
+  let promptContext: Awaited<ReturnType<typeof createE2ETest>> | undefined;
+
+  afterAll(async () => {
+    await promptContext?.app.close();
+  });
+
+  it("keeps the block out of the way of the history and withholds closed facts", async () => {
     const context = await createE2ETest({
       useDbProxy: true,
       customProviders: [
         { provide: RagService, useValue: { getContext: jest.fn(async () => ({ chunks: [] })) } },
       ],
     });
+    promptContext = context;
     const tenantId = context.defaultTenantId;
     await context.dbAdmin.execute(sql`SELECT set_config('app.tenant_id', ${tenantId}, false)`);
     await createSettingsFactory(context.dbAdmin).create({ userId: null });
@@ -253,7 +260,5 @@ describe("Coaching state block in the assembled prompt", () => {
     expect(stateBlock?.content).toContain("Срок сдвигали дважды.");
     expect(stateBlock?.content).not.toContain("уволят");
     expect(stateBlock?.content).toContain("- страх");
-
-    await context.app.close();
   });
 });
