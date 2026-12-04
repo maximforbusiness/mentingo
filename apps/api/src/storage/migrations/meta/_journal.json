@@ -1912,6 +1912,13 @@
       "when": 1796350619641,
       "tag": "0272_coaching_client_state",
       "breakpoints": true
+    },
+    {
+      "idx": 273,
+      "version": "7",
+      "when": 1796409572263,
+      "tag": "0273_judge_criterion_kind",
+      "breakpoints": true
     }
   ]
 }

@@ -4133,6 +4133,17 @@
             "guidanceRequired": "Scoring guidance description is required",
             "completeGuidanceRequired": "Add scoring guidance for this criterion",
             "blockingErrorRequired": "Blocking error description is required"
+          },
+          "criterionKind": {
+            "label": "Criterion type",
+            "scale": {
+              "label": "Scored",
+              "description": "Awards points from 0 to the maximum. Partial credit is possible."
+            },
+            "binary": {
+              "label": "Pass/fail",
+              "description": "A mandatory check worth one point. Failing it fails the attempt, whatever the total."
+            }
           }
         },
         "courseGenerationComposer": {
@@ -9249,7 +9260,8 @@
       "configurationNotFound": "The completion conditions configuration was not found.",
       "invalidLessonType": "Completion conditions are available only for AI Mentor lessons.",
       "duplicateId": "Each AI Judge criterion needs a unique id",
-      "idNotAllowedOnCreate": "Do not send an id when creating a criterion"
+      "idNotAllowedOnCreate": "Do not send an id when creating a criterion",
+      "binaryMaxScore": "A pass/fail criterion must be worth exactly one point."
     }
   },
   "aiMentorConfiguration": {

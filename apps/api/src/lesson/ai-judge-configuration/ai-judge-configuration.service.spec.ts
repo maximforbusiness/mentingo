@@ -106,6 +106,7 @@ describe("AiJudgeConfigurationService", () => {
         title: translate(criterion.title),
         expectedBehavior: translate(criterion.expectedBehavior),
         maxScore: criterion.maxScore,
+        criterionKind: criterion.criterionKind,
       })),
     );
     repository.getScoreGuidanceInLanguage.mockResolvedValue(
@@ -248,6 +249,7 @@ describe("AiJudgeConfigurationService", () => {
             id: criterionId,
             configurationId,
             maxScore: 5,
+            criterionKind: "scale" as const,
             title: { en: "Contact selection", pl: "Dobór kontaktów" },
             expectedBehavior: { en: "Select three suitable contacts" },
             tenantId,

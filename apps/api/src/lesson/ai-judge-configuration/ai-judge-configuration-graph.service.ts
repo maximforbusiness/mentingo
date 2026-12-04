@@ -1,4 +1,5 @@
 import { BadRequestException, Inject, Injectable, NotFoundException } from "@nestjs/common";
+import { AI_JUDGE_CRITERION_KIND } from "@repo/shared";
 
 import { DatabasePg, type UUIDType } from "src/common";
 import { DB } from "src/storage/db/db.providers";
@@ -25,6 +26,19 @@ const contentValidationErrorKeys = {
 
 @Injectable()
 export class AiJudgeConfigurationGraphService {
+  /**
+   * A binary criterion is a pass/fail check, so it is worth exactly one point. Anything else would
+   * silently turn it into a scale with mandatory semantics.
+   */
+  private assertBinaryCriteria(criteria: AiJudgeConfigurationInput["criteria"]) {
+    const invalid = criteria.some(
+      (criterion) =>
+        criterion.criterionKind === AI_JUDGE_CRITERION_KIND.BINARY && criterion.maxScore !== 1,
+    );
+
+    if (invalid) throw new BadRequestException("aiJudgeConfiguration.errors.binaryMaxScore");
+  }
+
   constructor(
     @Inject(DB) private readonly db: DatabasePg,
     private readonly aiJudgeConfigurationRepository: AiJudgeConfigurationRepository,
@@ -46,6 +60,7 @@ export class AiJudgeConfigurationGraphService {
     baseLanguage: SupportedLanguages,
     transaction: DatabasePg,
   ): Promise<UUIDType> {
+    this.assertBinaryCriteria(data.criteria);
     this.validateGraph(data);
     this.validateCreateInput(data);
 
@@ -90,6 +105,7 @@ export class AiJudgeConfigurationGraphService {
     data: AiJudgeConfigurationInput,
     baseLanguage: SupportedLanguages,
   ): Promise<UUIDType> {
+    this.assertBinaryCriteria(data.criteria);
     this.validateGraph(data);
 
     return this.db.transaction(async (transaction) => {

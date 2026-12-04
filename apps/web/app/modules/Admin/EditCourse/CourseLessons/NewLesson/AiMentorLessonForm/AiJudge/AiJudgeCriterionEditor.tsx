@@ -1,7 +1,7 @@
-import { AI_JUDGE_MAX_CRITERION_SCORE } from "@repo/shared";
+import { AI_JUDGE_CRITERION_KIND, AI_JUDGE_MAX_CRITERION_SCORE } from "@repo/shared";
 import { ChevronDown, Circle, CircleCheck, Trash2 } from "lucide-react";
 import { useEffect } from "react";
-import { useFieldArray, useWatch } from "react-hook-form";
+import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -14,6 +14,13 @@ import { AutosizeTextarea } from "~/components/ui/autosize-textarea";
 import { Button } from "~/components/ui/button";
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/select";
 import { Tooltip, TooltipArrow, TooltipContent, TooltipTrigger } from "~/components/ui/tooltip";
 import { cn } from "~/lib/utils";
 
@@ -48,6 +55,9 @@ export const AiJudgeCriterionEditor = ({
     name: `criteria.${criterionIndex}.scoreGuidance`,
     keyName: "formId",
   });
+  const setValue = useFormContext<AiJudgeConfigurationDraft>().setValue;
+  const setMaxScoreField = (score: number) =>
+    setValue(`criteria.${criterionIndex}.maxScore`, score, { shouldDirty: true });
   const maxScore = useWatch({
     control,
     name: `criteria.${criterionIndex}.maxScore`,
@@ -60,6 +70,11 @@ export const AiJudgeCriterionEditor = ({
     control,
     name: `criteria.${criterionIndex}`,
   });
+  const criterionKind = useWatch({
+    control,
+    name: `criteria.${criterionIndex}.criterionKind`,
+  });
+  const isBinary = criterionKind === AI_JUDGE_CRITERION_KIND.BINARY;
   const isComplete = isAiJudgeCriterionComplete(criterion);
   const criterionTitle =
     criterion.title.trim() || t("adminCourseView.curriculum.lesson.aiJudge.untitledCriterion");
@@ -156,6 +171,53 @@ export const AiJudgeCriterionEditor = ({
       </div>
 
       <AccordionContent className="border-t border-neutral-100 p-4">
+        <FormField
+          control={control}
+          name={`criteria.${criterionIndex}.criterionKind`}
+          render={({ field }) => (
+            <FormItem className="mb-4">
+              <FormLabel className="text-neutral-900">
+                {t("adminCourseView.curriculum.lesson.aiJudge.criterionKind.label")}
+              </FormLabel>
+              <Select
+                value={field.value ?? AI_JUDGE_CRITERION_KIND.SCALE}
+                disabled={!canEditStructure}
+                onValueChange={(value) => {
+                  const nextKind = value as typeof AI_JUDGE_CRITERION_KIND.BINARY;
+                  field.onChange(nextKind);
+
+                  if (nextKind !== AI_JUDGE_CRITERION_KIND.BINARY) return;
+
+                  // A binary criterion is a pass/fail check: one point, two anchors.
+                  setMaxScoreField(1);
+                  guidance.replace(reconcileScoreGuidance(1, guidanceValues));
+                }}
+              >
+                <FormControl>
+                  <SelectTrigger
+                    data-testid={`curriculum-ai-mentor-judge-criterion-${criterionIndex}-kind-select`}
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value={AI_JUDGE_CRITERION_KIND.SCALE}>
+                    {t("adminCourseView.curriculum.lesson.aiJudge.criterionKind.scale.label")}
+                  </SelectItem>
+                  <SelectItem value={AI_JUDGE_CRITERION_KIND.BINARY}>
+                    {t("adminCourseView.curriculum.lesson.aiJudge.criterionKind.binary.label")}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-neutral-500">
+                {isBinary
+                  ? t("adminCourseView.curriculum.lesson.aiJudge.criterionKind.binary.description")
+                  : t("adminCourseView.curriculum.lesson.aiJudge.criterionKind.scale.description")}
+              </p>
+            </FormItem>
+          )}
+        />
+
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem]">
           <FormField
             control={control}
@@ -194,7 +256,7 @@ export const AiJudgeCriterionEditor = ({
                     type="number"
                     min={1}
                     max={AI_JUDGE_MAX_CRITERION_SCORE}
-                    disabled={!canEditStructure}
+                    disabled={!canEditStructure || isBinary}
                     className={cn({ "border-error-500": fieldState.invalid })}
                     onChange={(event) => field.onChange(event.target.valueAsNumber)}
                   />

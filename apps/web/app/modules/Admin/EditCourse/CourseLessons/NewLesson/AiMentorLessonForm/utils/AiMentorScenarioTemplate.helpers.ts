@@ -1,4 +1,5 @@
 import {
+  AI_JUDGE_CRITERION_KIND,
   AI_MENTOR_ROLEPLAY_DIFFICULTY,
   AI_MENTOR_TEACHING_STYLE,
   AI_MENTOR_TYPE,
@@ -68,6 +69,7 @@ const buildJudgeConfiguration = (
       title: expectedBehavior,
       expectedBehavior,
       maxScore: 1,
+      criterionKind: AI_JUDGE_CRITERION_KIND.BINARY,
       scoreGuidance: [
         {
           score: 0,

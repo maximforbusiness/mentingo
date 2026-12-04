@@ -1,0 +1,1 @@
+ALTER TABLE "ai_judge_criteria" ADD COLUMN "criterion_kind" varchar(16) DEFAULT 'scale' NOT NULL;

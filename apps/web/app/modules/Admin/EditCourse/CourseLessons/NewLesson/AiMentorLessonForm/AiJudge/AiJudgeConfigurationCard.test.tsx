@@ -19,6 +19,7 @@ const configuredAssessment: AiJudgeConfigurationDraft = {
       title: "Needs discovery",
       expectedBehavior: "Asks open questions",
       maxScore: 2,
+      criterionKind: "scale",
       scoreGuidance: [],
     },
   ],

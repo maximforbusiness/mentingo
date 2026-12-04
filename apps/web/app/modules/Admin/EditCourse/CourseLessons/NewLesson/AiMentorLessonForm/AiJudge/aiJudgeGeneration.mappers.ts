@@ -1,9 +1,10 @@
 import {
+  AI_JUDGE_CRITERION_KIND,
+  AI_JUDGE_DRAFT_CHANGE_FIELD,
   AI_JUDGE_GENERATION_MAX_ATTEMPTS,
   AI_JUDGE_GENERATION_STATUS,
-  AI_JUDGE_DRAFT_CHANGE_FIELD,
-  AI_JUDGE_VALIDATION_TARGET,
   AI_JUDGE_VALIDATION_SEVERITY,
+  AI_JUDGE_VALIDATION_TARGET,
 } from "@repo/shared";
 
 import { formatHtmlString } from "~/lib/formatters/formatHtmlString";
@@ -157,6 +158,7 @@ export const mapGeneratedAiJudgeConfigurationToDraft = (
     title: criterion.title,
     expectedBehavior: criterion.expectedBehavior,
     maxScore: criterion.maxScore,
+    criterionKind: criterion.criterionKind ?? AI_JUDGE_CRITERION_KIND.SCALE,
     scoreGuidance: criterion.scoreGuidance.map((guidance) => ({
       id: guidance.id,
       score: guidance.score,

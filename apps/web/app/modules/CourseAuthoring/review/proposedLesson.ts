@@ -1,4 +1,5 @@
 import {
+  AI_JUDGE_CRITERION_KIND,
   AI_MENTOR_TTS_PRESET,
   AI_MENTOR_TYPE,
   AI_MENTOR_VOICE_MODE,
@@ -288,6 +289,10 @@ export const proposedMentorConfiguration = (
             title: text(criterion.title),
             expectedBehavior: text(criterion.expectedBehavior),
             maxScore: numberOrUndefined(criterion.maxScore) ?? 0,
+            criterionKind:
+              criterion.criterionKind === AI_JUDGE_CRITERION_KIND.BINARY
+                ? AI_JUDGE_CRITERION_KIND.BINARY
+                : AI_JUDGE_CRITERION_KIND.SCALE,
             scoreGuidance: (Array.isArray(criterion.scoreGuidance)
               ? criterion.scoreGuidance.filter(isObject)
               : []

@@ -6,6 +6,10 @@ import postgres from "postgres";
 
 import { LESSON_TYPES } from "src/lesson/lesson.type";
 import {
+  aiJudgeBlockingErrors,
+  aiJudgeConfigurations,
+  aiJudgeCriteria,
+  aiJudgeScoreGuidance,
   aiMentorConfigurations,
   aiMentorLessons,
   aiMentorRoleplayConfigurations,
@@ -20,6 +24,11 @@ import {
 
 import { getSeedTenantOrigins } from "../seed-helpers";
 
+import {
+  COACHING_JUDGE_RUBRIC,
+  COACHING_SCENARIO_BLOCKING_ERRORS,
+  type JudgeCriterionSeed,
+} from "./coaching-judge-rubric";
 import {
   COACHING_SEED_COURSE_DESCRIPTION,
   COACHING_SEED_COURSE_TITLE,
@@ -189,6 +198,8 @@ async function seedTenant(origin: string) {
         disclosurePolicy: null,
         tenantId: tenant.id,
       });
+
+      await seedJudgeRubric(db, tenant.id, mentorLesson.id, scenario.slug);
     }
 
     await enrollTenantStudents(db, tenant.id, course.id);
@@ -197,6 +208,70 @@ async function seedTenant(origin: string) {
       `✅ ${origin}: coaching practice course with ${COACHING_SEED_SCENARIOS.length} roleplay lessons`,
     );
   });
+}
+
+/** The shared coaching rubric plus one scenario-specific blocking error. */
+async function seedJudgeRubric(
+  db: DatabasePg,
+  tenantId: UUIDType,
+  aiMentorLessonId: UUIDType,
+  scenarioSlug: string,
+) {
+  const [configuration] = await db
+    .insert(aiJudgeConfigurations)
+    .values({
+      aiMentorLessonId,
+      taskGoal: jsonb(COACHING_JUDGE_RUBRIC.taskGoal),
+      passingThresholdPercent: COACHING_JUDGE_RUBRIC.passingThresholdPercent,
+      tenantId,
+    })
+    .returning({ id: aiJudgeConfigurations.id });
+
+  for (const criterion of COACHING_JUDGE_RUBRIC.criteria) {
+    await seedCriterion(db, tenantId, configuration.id, criterion);
+  }
+
+  const blockingErrors = [
+    ...COACHING_JUDGE_RUBRIC.blockingErrors,
+    ...(COACHING_SCENARIO_BLOCKING_ERRORS[scenarioSlug] ?? []),
+  ];
+
+  for (const description of blockingErrors) {
+    await db.insert(aiJudgeBlockingErrors).values({
+      configurationId: configuration.id,
+      description: jsonb(description),
+      tenantId,
+    });
+  }
+}
+
+async function seedCriterion(
+  db: DatabasePg,
+  tenantId: UUIDType,
+  configurationId: UUIDType,
+  criterion: JudgeCriterionSeed,
+) {
+  const [created] = await db
+    .insert(aiJudgeCriteria)
+    .values({
+      configurationId,
+      title: jsonb(criterion.title),
+      expectedBehavior: jsonb(criterion.expectedBehavior),
+      maxScore: criterion.maxScore,
+      criterionKind: criterion.criterionKind,
+      tenantId,
+    })
+    .returning({ id: aiJudgeCriteria.id });
+
+  for (const guidance of criterion.scoreGuidance) {
+    await db.insert(aiJudgeScoreGuidance).values({
+      criterionId: created.id,
+      score: guidance.score,
+      description: jsonb(guidance.description),
+      example: null,
+      tenantId,
+    });
+  }
 }
 
 function localized(ru: string, en: string): LocalizedText {

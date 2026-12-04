@@ -14,6 +14,7 @@ const rubric: AiJudgeRubric = {
       title: "Report",
       expectedBehavior: "Report facts",
       maxScore: 1,
+      criterionKind: "scale",
       scoreGuidance: [],
     },
   ],

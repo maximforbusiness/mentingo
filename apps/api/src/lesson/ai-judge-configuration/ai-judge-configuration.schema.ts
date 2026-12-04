@@ -1,4 +1,8 @@
-import { AI_JUDGE_MAX_CRITERION_SCORE, SUPPORTED_LANGUAGES } from "@repo/shared";
+import {
+  AI_JUDGE_CRITERION_KIND,
+  AI_JUDGE_MAX_CRITERION_SCORE,
+  SUPPORTED_LANGUAGES,
+} from "@repo/shared";
 import { Type } from "@sinclair/typebox";
 
 import { UUIDSchema } from "src/common";
@@ -24,6 +28,8 @@ export const aiJudgeCriterionContentSchema = Type.Object(
     title: nonEmptyTextSchema,
     expectedBehavior: nonEmptyTextSchema,
     maxScore: maxScoreSchema,
+    /** Optional for older callers; `scale` is the default and keeps the existing behaviour. */
+    criterionKind: Type.Optional(Type.Enum(AI_JUDGE_CRITERION_KIND)),
     scoreGuidance: Type.Array(aiJudgeScoreGuidanceContentSchema, { minItems: 1 }),
   },
   { additionalProperties: false },
@@ -87,6 +93,7 @@ const aiJudgeCriterionResponseSchema = Type.Object({
   title: Type.String(),
   expectedBehavior: Type.String(),
   maxScore: maxScoreSchema,
+  criterionKind: Type.Enum(AI_JUDGE_CRITERION_KIND),
   scoreGuidance: Type.Array(aiJudgeScoreGuidanceResponseSchema),
 });
 

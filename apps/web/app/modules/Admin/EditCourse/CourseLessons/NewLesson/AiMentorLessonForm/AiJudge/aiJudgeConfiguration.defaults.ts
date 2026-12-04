@@ -1,3 +1,5 @@
+import { AI_JUDGE_CRITERION_KIND } from "./aiJudgeConfiguration.types";
+
 import type {
   AiJudgeConfigurationDraft,
   AiJudgeCriterionDraft,
@@ -38,6 +40,7 @@ export const createEmptyCriterion = (): AiJudgeCriterionDraft => ({
   title: "",
   expectedBehavior: "",
   maxScore: 1,
+  criterionKind: AI_JUDGE_CRITERION_KIND.SCALE,
   scoreGuidance: reconcileScoreGuidance(1, []),
 });
 

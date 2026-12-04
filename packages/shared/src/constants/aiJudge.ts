@@ -1,5 +1,19 @@
 export const AI_JUDGE_MAX_CRITERION_SCORE = 5;
 
+/**
+ * How a criterion contributes to the result.
+ *
+ * `binary` criteria are mandatory: they are scored 0 or 1 and failing any of them fails the attempt
+ * regardless of the total. `scale` criteria contribute points and are weighted by their max score.
+ */
+export const AI_JUDGE_CRITERION_KIND = {
+  BINARY: "binary",
+  SCALE: "scale",
+} as const;
+
+export type AiJudgeCriterionKind =
+  (typeof AI_JUDGE_CRITERION_KIND)[keyof typeof AI_JUDGE_CRITERION_KIND];
+
 export const AI_JUDGE_GENERATION_MODE = {
   CREATE: "create",
   IMPROVE: "improve",

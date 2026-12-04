@@ -277,6 +277,7 @@ export class AiJudgeConfigurationRepository {
           language,
         ),
         maxScore: aiJudgeCriteria.maxScore,
+        criterionKind: aiJudgeCriteria.criterionKind,
       })
       .from(aiJudgeCriteria)
       .where(eq(aiJudgeCriteria.configurationId, configurationId))

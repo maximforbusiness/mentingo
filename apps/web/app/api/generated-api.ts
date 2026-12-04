@@ -4298,8 +4298,6 @@ export type BetaCreateAiMentorLessonBody = {
         characterGoal: string;
         difficulty: "cooperative" | "realistic" | "challenging";
         factsAndConstraints?: string | null;
-        openingInstruction?: string | null;
-        additionalInstructions?: string | null;
         clientScenario?: {
           client: {
             surface: {
@@ -4651,6 +4649,8 @@ export type BetaCreateAiMentorLessonBody = {
             isRupture?: boolean;
           }[];
         } | null;
+        openingInstruction?: string | null;
+        additionalInstructions?: string | null;
       };
   aiJudgeConfiguration: {
     /** @minLength 1 */
@@ -4682,6 +4682,7 @@ export type BetaCreateAiMentorLessonBody = {
         description: string;
         example?: string | null;
       }[];
+      criterionKind?: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -5227,6 +5228,7 @@ export interface GetConfigurationResponse {
         description: string;
         example: string | null;
       }[];
+      criterionKind: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -5269,6 +5271,7 @@ export interface ReplaceConfigurationBody {
       description: string;
       example?: string | null;
     }[];
+    criterionKind?: "binary" | "scale";
   }[];
   blockingErrors: {
     /** @format uuid */
@@ -5311,6 +5314,7 @@ export interface ReplaceConfigurationResponse {
         description: string;
         example: string | null;
       }[];
+      criterionKind: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -5382,6 +5386,7 @@ export interface UpdateTranslationsResponse {
         description: string;
         example: string | null;
       }[];
+      criterionKind: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -5429,8 +5434,6 @@ export type GenerateBody =
               characterGoal: string;
               difficulty: "cooperative" | "realistic" | "challenging";
               factsAndConstraints?: string | null;
-              openingInstruction?: string | null;
-              additionalInstructions?: string | null;
               clientScenario?: {
                 client: {
                   surface: {
@@ -5782,6 +5785,8 @@ export type GenerateBody =
                   isRupture?: boolean;
                 }[];
               } | null;
+              openingInstruction?: string | null;
+              additionalInstructions?: string | null;
             };
       };
       mode: "create";
@@ -5822,8 +5827,6 @@ export type GenerateBody =
               characterGoal: string;
               difficulty: "cooperative" | "realistic" | "challenging";
               factsAndConstraints?: string | null;
-              openingInstruction?: string | null;
-              additionalInstructions?: string | null;
               clientScenario?: {
                 client: {
                   surface: {
@@ -6175,6 +6178,8 @@ export type GenerateBody =
                   isRupture?: boolean;
                 }[];
               } | null;
+              openingInstruction?: string | null;
+              additionalInstructions?: string | null;
             };
       };
       mode: "improve";
@@ -6212,6 +6217,7 @@ export type GenerateBody =
             description: string;
             example?: string | null;
           }[];
+          criterionKind?: "binary" | "scale";
         }[];
         blockingErrors: {
           /** @format uuid */
@@ -6399,6 +6405,7 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
+              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -6537,6 +6544,7 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
+              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -6722,6 +6730,7 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
+              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -6907,6 +6916,7 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
+              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7088,6 +7098,7 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
+              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7275,6 +7286,7 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
+              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7394,6 +7406,7 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
+              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7528,8 +7541,6 @@ export interface ValidateConfigurationBody {
           characterGoal: string;
           difficulty: "cooperative" | "realistic" | "challenging";
           factsAndConstraints?: string | null;
-          openingInstruction?: string | null;
-          additionalInstructions?: string | null;
           clientScenario?: {
             client: {
               surface: {
@@ -7881,6 +7892,8 @@ export interface ValidateConfigurationBody {
               isRupture?: boolean;
             }[];
           } | null;
+          openingInstruction?: string | null;
+          additionalInstructions?: string | null;
         };
   };
   /** @minLength 1 */
@@ -7915,6 +7928,7 @@ export interface ValidateConfigurationBody {
         description: string;
         example?: string | null;
       }[];
+      criterionKind?: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -8017,8 +8031,6 @@ export interface GetAiMentorConfigurationResponse {
         characterGoal: string;
         difficulty: "cooperative" | "realistic" | "challenging";
         factsAndConstraints: string | null;
-        openingInstruction: string | null;
-        additionalInstructions: string | null;
         clientScenario: {
           client: {
             surface: {
@@ -8370,6 +8382,8 @@ export interface GetAiMentorConfigurationResponse {
             isRupture?: boolean;
           }[];
         } | null;
+        openingInstruction: string | null;
+        additionalInstructions: string | null;
       };
 }
 
@@ -8399,8 +8413,6 @@ export type ReplaceAiMentorConfigurationBody =
       characterGoal: string;
       difficulty: "cooperative" | "realistic" | "challenging";
       factsAndConstraints?: string | null;
-      openingInstruction?: string | null;
-      additionalInstructions?: string | null;
       clientScenario?: {
         client: {
           surface: {
@@ -8747,6 +8759,8 @@ export type ReplaceAiMentorConfigurationBody =
           isRupture?: boolean;
         }[];
       } | null;
+      openingInstruction?: string | null;
+      additionalInstructions?: string | null;
     };
 
 export interface ReplaceAiMentorConfigurationResponse {
@@ -8791,8 +8805,6 @@ export interface ReplaceAiMentorConfigurationResponse {
         characterGoal: string;
         difficulty: "cooperative" | "realistic" | "challenging";
         factsAndConstraints: string | null;
-        openingInstruction: string | null;
-        additionalInstructions: string | null;
         clientScenario: {
           client: {
             surface: {
@@ -9144,6 +9156,8 @@ export interface ReplaceAiMentorConfigurationResponse {
             isRupture?: boolean;
           }[];
         } | null;
+        openingInstruction: string | null;
+        additionalInstructions: string | null;
       };
 }
 
@@ -9217,8 +9231,6 @@ export interface UpdateAiMentorConfigurationTranslationsResponse {
         characterGoal: string;
         difficulty: "cooperative" | "realistic" | "challenging";
         factsAndConstraints: string | null;
-        openingInstruction: string | null;
-        additionalInstructions: string | null;
         clientScenario: {
           client: {
             surface: {
@@ -9570,6 +9582,8 @@ export interface UpdateAiMentorConfigurationTranslationsResponse {
             isRupture?: boolean;
           }[];
         } | null;
+        openingInstruction: string | null;
+        additionalInstructions: string | null;
       };
 }
 
@@ -9773,8 +9787,6 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 characterGoal: string;
                 difficulty: "cooperative" | "realistic" | "challenging";
                 factsAndConstraints?: string | null;
-                openingInstruction?: string | null;
-                additionalInstructions?: string | null;
                 clientScenario?: {
                   client: {
                     surface: {
@@ -10126,6 +10138,8 @@ export interface GetAiMentorConfigurationGenerationResponse {
                     isRupture?: boolean;
                   }[];
                 } | null;
+                openingInstruction?: string | null;
+                additionalInstructions?: string | null;
               };
           attemptHistory: {
             /**
@@ -10240,8 +10254,6 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 characterGoal: string;
                 difficulty: "cooperative" | "realistic" | "challenging";
                 factsAndConstraints?: string | null;
-                openingInstruction?: string | null;
-                additionalInstructions?: string | null;
                 clientScenario?: {
                   client: {
                     surface: {
@@ -10593,6 +10605,8 @@ export interface GetAiMentorConfigurationGenerationResponse {
                     isRupture?: boolean;
                   }[];
                 } | null;
+                openingInstruction?: string | null;
+                additionalInstructions?: string | null;
               };
           validation: {
             passed: boolean;
@@ -10741,8 +10755,6 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 characterGoal: string;
                 difficulty: "cooperative" | "realistic" | "challenging";
                 factsAndConstraints?: string | null;
-                openingInstruction?: string | null;
-                additionalInstructions?: string | null;
                 clientScenario?: {
                   client: {
                     surface: {
@@ -11094,6 +11106,8 @@ export interface GetAiMentorConfigurationGenerationResponse {
                     isRupture?: boolean;
                   }[];
                 } | null;
+                openingInstruction?: string | null;
+                additionalInstructions?: string | null;
               };
           validation: {
             passed: boolean;
@@ -11242,8 +11256,6 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 characterGoal: string;
                 difficulty: "cooperative" | "realistic" | "challenging";
                 factsAndConstraints?: string | null;
-                openingInstruction?: string | null;
-                additionalInstructions?: string | null;
                 clientScenario?: {
                   client: {
                     surface: {
@@ -11595,6 +11607,8 @@ export interface GetAiMentorConfigurationGenerationResponse {
                     isRupture?: boolean;
                   }[];
                 } | null;
+                openingInstruction?: string | null;
+                additionalInstructions?: string | null;
               };
           validation: {
             passed: boolean;
@@ -11739,8 +11753,6 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 characterGoal: string;
                 difficulty: "cooperative" | "realistic" | "challenging";
                 factsAndConstraints?: string | null;
-                openingInstruction?: string | null;
-                additionalInstructions?: string | null;
                 clientScenario?: {
                   client: {
                     surface: {
@@ -12092,6 +12104,8 @@ export interface GetAiMentorConfigurationGenerationResponse {
                     isRupture?: boolean;
                   }[];
                 } | null;
+                openingInstruction?: string | null;
+                additionalInstructions?: string | null;
               };
           validation: {
             passed: boolean;
@@ -12242,8 +12256,6 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 characterGoal: string;
                 difficulty: "cooperative" | "realistic" | "challenging";
                 factsAndConstraints?: string | null;
-                openingInstruction?: string | null;
-                additionalInstructions?: string | null;
                 clientScenario?: {
                   client: {
                     surface: {
@@ -12595,6 +12607,8 @@ export interface GetAiMentorConfigurationGenerationResponse {
                     isRupture?: boolean;
                   }[];
                 } | null;
+                openingInstruction?: string | null;
+                additionalInstructions?: string | null;
               };
           attemptHistory: {
             /**
@@ -12690,8 +12704,6 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 characterGoal: string;
                 difficulty: "cooperative" | "realistic" | "challenging";
                 factsAndConstraints?: string | null;
-                openingInstruction?: string | null;
-                additionalInstructions?: string | null;
                 clientScenario?: {
                   client: {
                     surface: {
@@ -13043,6 +13055,8 @@ export interface GetAiMentorConfigurationGenerationResponse {
                     isRupture?: boolean;
                   }[];
                 } | null;
+                openingInstruction?: string | null;
+                additionalInstructions?: string | null;
               };
           attemptHistory: {
             /**
@@ -41452,6 +41466,10 @@ export interface OpenCourseHandoffResponse {
 export interface ListMessagesResponse {
   data: {
     items: {
+      mentions?: {
+        ref: string;
+        displayName: string;
+      }[];
       /** @format uuid */
       id: string;
       clientMessageId?: string | null;
@@ -41526,6 +41544,10 @@ export interface SendMessageBody {
 export interface SendMessageResponse {
   data: {
     userMessage: {
+      mentions?: {
+        ref: string;
+        displayName: string;
+      }[];
       /** @format uuid */
       id: string;
       clientMessageId?: string | null;
@@ -41565,6 +41587,10 @@ export interface SendMessageResponse {
       updatedAt: string;
     };
     assistantMessage: {
+      mentions?: {
+        ref: string;
+        displayName: string;
+      }[];
       /** @format uuid */
       id: string;
       clientMessageId?: string | null;
@@ -45694,6 +45720,7 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
+                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -45753,6 +45780,7 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
+                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -45778,8 +45806,6 @@ export type SendAuthoringCommandBody =
                         characterGoal: string;
                         difficulty: "cooperative" | "realistic" | "challenging";
                         factsAndConstraints: string | null;
-                        openingInstruction: string | null;
-                        additionalInstructions: string | null;
                         clientScenario: {
                           client: {
                             surface: {
@@ -46131,6 +46157,8 @@ export type SendAuthoringCommandBody =
                             isRupture?: boolean;
                           }[];
                         } | null;
+                        openingInstruction: string | null;
+                        additionalInstructions: string | null;
                       };
                     }
                 );
@@ -46474,6 +46502,7 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
+                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -46533,6 +46562,7 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
+                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -46558,8 +46588,6 @@ export type SendAuthoringCommandBody =
                         characterGoal: string;
                         difficulty: "cooperative" | "realistic" | "challenging";
                         factsAndConstraints: string | null;
-                        openingInstruction: string | null;
-                        additionalInstructions: string | null;
                         clientScenario: {
                           client: {
                             surface: {
@@ -46911,6 +46939,8 @@ export type SendAuthoringCommandBody =
                             isRupture?: boolean;
                           }[];
                         } | null;
+                        openingInstruction: string | null;
+                        additionalInstructions: string | null;
                       };
                     }
                 );
@@ -47253,6 +47283,7 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
+                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -47312,6 +47343,7 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
+                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -47337,8 +47369,6 @@ export type SendAuthoringCommandBody =
                         characterGoal: string;
                         difficulty: "cooperative" | "realistic" | "challenging";
                         factsAndConstraints: string | null;
-                        openingInstruction: string | null;
-                        additionalInstructions: string | null;
                         clientScenario: {
                           client: {
                             surface: {
@@ -47690,6 +47720,8 @@ export type SendAuthoringCommandBody =
                             isRupture?: boolean;
                           }[];
                         } | null;
+                        openingInstruction: string | null;
+                        additionalInstructions: string | null;
                       };
                     }
                 );
@@ -48182,8 +48214,6 @@ export interface GetAuthoringCourseContextResponse {
               characterGoal: string;
               difficulty: "cooperative" | "realistic" | "challenging";
               factsAndConstraints: string | null;
-              openingInstruction: string | null;
-              additionalInstructions: string | null;
               clientScenario: {
                 client: {
                   surface: {
@@ -48535,6 +48565,8 @@ export interface GetAuthoringCourseContextResponse {
                   isRupture?: boolean;
                 }[];
               } | null;
+              openingInstruction: string | null;
+              additionalInstructions: string | null;
             };
         judgeConfiguration?: {
           /** @format uuid */
@@ -48568,6 +48600,7 @@ export interface GetAuthoringCourseContextResponse {
               description: string;
               example: string | null;
             }[];
+            criterionKind: "binary" | "scale";
           }[];
           blockingErrors: {
             /** @format uuid */
@@ -49396,6 +49429,10 @@ export interface OpenCreatorSessionResponse {
       sourceRefs?: string[];
     }[];
     turns: {
+      mentions?: {
+        ref: string;
+        displayName: string;
+      }[];
       /** @format uuid */
       id: string;
       role: "user" | "assistant";
@@ -49449,6 +49486,10 @@ export interface GetCreatorSessionResponse {
       sourceRefs?: string[];
     }[];
     turns: {
+      mentions?: {
+        ref: string;
+        displayName: string;
+      }[];
       /** @format uuid */
       id: string;
       role: "user" | "assistant";
@@ -49591,6 +49632,10 @@ export interface SendCreatorCommandResponse {
       sourceRefs?: string[];
     }[];
     turns: {
+      mentions?: {
+        ref: string;
+        displayName: string;
+      }[];
       /** @format uuid */
       id: string;
       role: "user" | "assistant";

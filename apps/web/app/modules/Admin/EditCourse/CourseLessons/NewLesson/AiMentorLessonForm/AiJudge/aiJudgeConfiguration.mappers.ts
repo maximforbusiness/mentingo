@@ -23,6 +23,7 @@ export const mapAiJudgeConfigurationResponseToDraft = (
     title: criterion.title,
     expectedBehavior: criterion.expectedBehavior,
     maxScore: criterion.maxScore,
+    criterionKind: criterion.criterionKind,
     scoreGuidance: criterion.scoreGuidance.map((guidance) => ({
       id: guidance.id,
       score: guidance.score,
@@ -46,6 +47,7 @@ export const mapAiJudgeConfigurationDraftToBaseInput = (
     title: criterion.title,
     expectedBehavior: criterion.expectedBehavior,
     maxScore: criterion.maxScore,
+    criterionKind: criterion.criterionKind,
     scoreGuidance: criterion.scoreGuidance.map((guidance) => ({
       id: guidance.id,
       score: guidance.score,

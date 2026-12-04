@@ -247,6 +247,7 @@ export class AiJudgeConfigurationService {
         title: criterion.title,
         expectedBehavior: criterion.expectedBehavior,
         maxScore: criterion.maxScore,
+        criterionKind: criterion.criterionKind,
         scoreGuidance: scoreGuidance
           .filter((guidance) => guidance.criterionId === criterion.id)
           .map((guidance) => ({

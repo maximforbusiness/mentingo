@@ -35,6 +35,7 @@ import {
   CERTIFICATE_STATUSES,
   SUPPORTED_LANGUAGES,
   SUPPORT_SESSION_STATUSES,
+  type AiJudgeCriterionKind,
   type CoachingClientScenario,
   type CoachingClientState,
   type CoachingDisclosurePolicy,
@@ -1228,6 +1229,10 @@ export const aiJudgeCriteria = pgTable(
       .references(() => aiJudgeConfigurations.id, { onDelete: "cascade" })
       .notNull(),
     maxScore: integer("max_score").notNull(),
+    criterionKind: varchar("criterion_kind", { length: 16 })
+      .$type<AiJudgeCriterionKind>()
+      .notNull()
+      .default("scale"),
     title: jsonb("title").$type<LocalizedText>().default({}).notNull(),
     expectedBehavior: jsonb("expected_behavior").$type<LocalizedText>().default({}).notNull(),
     tenantId,

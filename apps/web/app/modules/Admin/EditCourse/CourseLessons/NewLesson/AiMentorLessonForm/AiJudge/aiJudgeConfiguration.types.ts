@@ -1,6 +1,11 @@
-import { AI_JUDGE_GENERATION_MODE, AI_JUDGE_GENERATION_STATUS } from "@repo/shared";
+import {
+  AI_JUDGE_CRITERION_KIND,
+  AI_JUDGE_GENERATION_MODE,
+  AI_JUDGE_GENERATION_STATUS,
+} from "@repo/shared";
 
 import type {
+  AiJudgeCriterionKind,
   AiJudgeDraftChangeField,
   AiJudgeDraftChangeType,
   AiJudgeGenerationStatus as SharedAiJudgeGenerationStatus,
@@ -19,6 +24,8 @@ export type AiJudgeCriterionDraft = {
   title: string;
   expectedBehavior: string;
   maxScore: number;
+  /** `binary` criteria are pass/fail checks that must all pass; `scale` criteria add points. */
+  criterionKind: AiJudgeCriterionKind;
   scoreGuidance: AiJudgeScoreGuidanceDraft[];
 };
 
@@ -35,7 +42,7 @@ export type AiJudgeConfigurationDraft = {
   blockingErrors: AiJudgeBlockingErrorDraft[];
 };
 
-export { AI_JUDGE_GENERATION_MODE, AI_JUDGE_GENERATION_STATUS };
+export { AI_JUDGE_CRITERION_KIND, AI_JUDGE_GENERATION_MODE, AI_JUDGE_GENERATION_STATUS };
 
 export type AiJudgeGenerationStatus = SharedAiJudgeGenerationStatus;
 export type AiJudgeGenerationMode =

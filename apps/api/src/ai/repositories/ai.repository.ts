@@ -651,6 +651,7 @@ export class AiRepository {
                       'title', ${criterionTitle},
                       'expectedBehavior', ${expectedBehavior},
                       'maxScore', ${aiJudgeCriteria.maxScore},
+                      'criterionKind', ${aiJudgeCriteria.criterionKind},
                       'scoreGuidance', COALESCE(
                         (
                           SELECT jsonb_agg(

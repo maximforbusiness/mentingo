@@ -1,4 +1,4 @@
-import { AI_JUDGE_MAX_CRITERION_SCORE, stripHtmlTags } from "@repo/shared";
+import { AI_JUDGE_CRITERION_KIND, AI_JUDGE_MAX_CRITERION_SCORE, stripHtmlTags } from "@repo/shared";
 import { z } from "zod";
 
 import type { TFunction } from "i18next";
@@ -43,6 +43,7 @@ export const aiJudgeConfigurationSchema = (t: TFunction) =>
                 1,
                 t("adminCourseView.curriculum.lesson.aiJudge.validation.expectedBehaviorRequired"),
               ),
+            criterionKind: z.nativeEnum(AI_JUDGE_CRITERION_KIND),
             maxScore: z.coerce
               .number()
               .int()

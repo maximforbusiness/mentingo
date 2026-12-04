@@ -94,6 +94,7 @@ describe("proposed AI Mentor lesson", () => {
           title: "Empathy",
           expectedBehavior: "Acknowledges the frustration",
           maxScore: 2,
+          criterionKind: "scale",
           scoreGuidance: [{ score: 2, description: "Names the feeling", example: undefined }],
         },
       ],

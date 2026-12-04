@@ -1,3 +1,5 @@
+import { AI_JUDGE_CRITERION_KIND } from "@repo/shared";
+
 import { AI_JUDGE_CRITERION_STATUS } from "src/ai/judge-configuration/judge-configuration.types";
 
 import type {
@@ -23,6 +25,12 @@ export const evaluateAiJudgeResult = (
     const configuredCriterion = configuredCriteria.get(criterionResult.criterionRef);
     if (!configuredCriterion || returnedCriterionRefs.has(criterionResult.criterionRef))
       throw new Error("AI Judge returned an unknown or duplicate criterion reference");
+    if (configuredCriterion.criterionKind === AI_JUDGE_CRITERION_KIND.BINARY) {
+      if (configuredCriterion.maxScore !== 1)
+        throw new Error("Binary criterion must have maxScore 1");
+      if (criterionResult.awardedScore > 1)
+        throw new Error("AI Judge awarded more than one point to a binary criterion");
+    }
     if (criterionResult.awardedScore > configuredCriterion.maxScore)
       throw new Error("AI Judge awarded a score outside the configured range");
     returnedCriterionRefs.add(criterionResult.criterionRef);
@@ -75,7 +83,13 @@ export const evaluateAiJudgeResult = (
   const maxScore = rubric.criteria.reduce((total, criterion) => total + criterion.maxScore, 0);
   const minScore = Math.ceil((maxScore * rubric.passingThresholdPercent) / 100);
   const percentage = maxScore > 0 ? Math.ceil((score / maxScore) * 100) : 100;
-  const passed = score >= minScore && blockingErrors.length === 0;
+  const failedMandatoryCriteria = criteria.filter(
+    (criterion) =>
+      rubric.criteria.find((config) => config.id === criterion.criterionId)?.criterionKind ===
+        AI_JUDGE_CRITERION_KIND.BINARY && criterion.awardedScore < criterion.maxScore,
+  );
+  const passed =
+    score >= minScore && blockingErrors.length === 0 && failedMandatoryCriteria.length === 0;
 
   return {
     minScore,

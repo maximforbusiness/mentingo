@@ -1,5 +1,5 @@
 import type { MentorJudgeResponse } from "@mentingo/luma-sdk";
-import type { SupportedLanguages } from "@repo/shared";
+import type { AiJudgeCriterionKind, SupportedLanguages } from "@repo/shared";
 
 export const AI_JUDGE_CRITERION_STATUS = {
   NOT_MET: "not_met",
@@ -21,6 +21,8 @@ export type AiJudgeCriterion = {
   title: string;
   expectedBehavior: string;
   maxScore: number;
+  /** `binary` criteria are mandatory: any 0 fails the attempt regardless of the total. */
+  criterionKind: AiJudgeCriterionKind;
   scoreGuidance: AiJudgeScoreGuidance[];
 };
 

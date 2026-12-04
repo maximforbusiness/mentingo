@@ -1,4 +1,4 @@
-import type { LocalizedText, SupportedLanguages } from "@repo/shared";
+import type { AiJudgeCriterionKind, LocalizedText, SupportedLanguages } from "@repo/shared";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import type { UUIDType } from "src/common";
 import type { CourseTranslationContext } from "src/courses/types/course.types";
@@ -58,6 +58,7 @@ export type AiJudgeCriterionLanguageRead = {
   title: string;
   expectedBehavior: string;
   maxScore: number;
+  criterionKind: AiJudgeCriterionKind;
 };
 
 export type AiJudgeScoreGuidanceLanguageRead = {

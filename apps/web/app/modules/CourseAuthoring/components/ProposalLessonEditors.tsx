@@ -1,5 +1,5 @@
 /** Provides native editors for the supported quiz and AI Mentor operation payloads. */
-import { AI_MENTOR_TYPE } from "@repo/shared";
+import { AI_JUDGE_CRITERION_KIND, AI_MENTOR_TYPE } from "@repo/shared";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -1005,6 +1005,10 @@ const judgeDraft = (payload: Record<string, unknown>): AiJudgeConfigurationDraft
       expectedBehavior:
         typeof criterion.expectedBehavior === "string" ? criterion.expectedBehavior : "",
       maxScore: numericValue(criterion.maxScore, 1),
+      criterionKind:
+        criterion.criterionKind === AI_JUDGE_CRITERION_KIND.BINARY
+          ? AI_JUDGE_CRITERION_KIND.BINARY
+          : AI_JUDGE_CRITERION_KIND.SCALE,
       scoreGuidance: asObjects(criterion.scoreGuidance).map((guidance) => ({
         score: numericValue(guidance.score),
         description: typeof guidance.description === "string" ? guidance.description : "",

@@ -52667,6 +52667,18 @@
                           "maximum": 5,
                           "type": "integer"
                         },
+                        "criterionKind": {
+                          "anyOf": [
+                            {
+                              "const": "binary",
+                              "type": "string"
+                            },
+                            {
+                              "const": "scale",
+                              "type": "string"
+                            }
+                          ]
+                        },
                         "scoreGuidance": {
                           "minItems": 1,
                           "type": "array",
@@ -55534,6 +55546,18 @@
                           "maximum": 5,
                           "type": "integer"
                         },
+                        "criterionKind": {
+                          "anyOf": [
+                            {
+                              "const": "binary",
+                              "type": "string"
+                            },
+                            {
+                              "const": "scale",
+                              "type": "string"
+                            }
+                          ]
+                        },
                         "scoreGuidance": {
                           "type": "array",
                           "items": {
@@ -55575,6 +55599,7 @@
                         "title",
                         "expectedBehavior",
                         "maxScore",
+                        "criterionKind",
                         "scoreGuidance"
                       ]
                     }
@@ -55770,6 +55795,18 @@
                   "maximum": 5,
                   "type": "integer"
                 },
+                "criterionKind": {
+                  "anyOf": [
+                    {
+                      "const": "binary",
+                      "type": "string"
+                    },
+                    {
+                      "const": "scale",
+                      "type": "string"
+                    }
+                  ]
+                },
                 "scoreGuidance": {
                   "minItems": 1,
                   "type": "array",
@@ -55893,6 +55930,18 @@
                       "maximum": 5,
                       "type": "integer"
                     },
+                    "criterionKind": {
+                      "anyOf": [
+                        {
+                          "const": "binary",
+                          "type": "string"
+                        },
+                        {
+                          "const": "scale",
+                          "type": "string"
+                        }
+                      ]
+                    },
                     "scoreGuidance": {
                       "type": "array",
                       "items": {
@@ -55934,6 +55983,7 @@
                     "title",
                     "expectedBehavior",
                     "maxScore",
+                    "criterionKind",
                     "scoreGuidance"
                   ]
                 }
@@ -56226,6 +56276,18 @@
                       "maximum": 5,
                       "type": "integer"
                     },
+                    "criterionKind": {
+                      "anyOf": [
+                        {
+                          "const": "binary",
+                          "type": "string"
+                        },
+                        {
+                          "const": "scale",
+                          "type": "string"
+                        }
+                      ]
+                    },
                     "scoreGuidance": {
                       "type": "array",
                       "items": {
@@ -56267,6 +56329,7 @@
                     "title",
                     "expectedBehavior",
                     "maxScore",
+                    "criterionKind",
                     "scoreGuidance"
                   ]
                 }
@@ -59291,6 +59354,18 @@
                           "maximum": 5,
                           "type": "integer"
                         },
+                        "criterionKind": {
+                          "anyOf": [
+                            {
+                              "const": "binary",
+                              "type": "string"
+                            },
+                            {
+                              "const": "scale",
+                              "type": "string"
+                            }
+                          ]
+                        },
                         "scoreGuidance": {
                           "minItems": 1,
                           "type": "array",
@@ -59922,6 +59997,18 @@
                                   "maximum": 5,
                                   "type": "integer"
                                 },
+                                "criterionKind": {
+                                  "anyOf": [
+                                    {
+                                      "const": "binary",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "const": "scale",
+                                      "type": "string"
+                                    }
+                                  ]
+                                },
                                 "scoreGuidance": {
                                   "minItems": 1,
                                   "type": "array",
@@ -60463,6 +60550,18 @@
                                   "minimum": 1,
                                   "maximum": 5,
                                   "type": "integer"
+                                },
+                                "criterionKind": {
+                                  "anyOf": [
+                                    {
+                                      "const": "binary",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "const": "scale",
+                                      "type": "string"
+                                    }
+                                  ]
                                 },
                                 "scoreGuidance": {
                                   "minItems": 1,
@@ -61159,6 +61258,18 @@
                                   "maximum": 5,
                                   "type": "integer"
                                 },
+                                "criterionKind": {
+                                  "anyOf": [
+                                    {
+                                      "const": "binary",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "const": "scale",
+                                      "type": "string"
+                                    }
+                                  ]
+                                },
                                 "scoreGuidance": {
                                   "minItems": 1,
                                   "type": "array",
@@ -61854,6 +61965,18 @@
                                   "maximum": 5,
                                   "type": "integer"
                                 },
+                                "criterionKind": {
+                                  "anyOf": [
+                                    {
+                                      "const": "binary",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "const": "scale",
+                                      "type": "string"
+                                    }
+                                  ]
+                                },
                                 "scoreGuidance": {
                                   "minItems": 1,
                                   "type": "array",
@@ -62547,6 +62670,18 @@
                                   "minimum": 1,
                                   "maximum": 5,
                                   "type": "integer"
+                                },
+                                "criterionKind": {
+                                  "anyOf": [
+                                    {
+                                      "const": "binary",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "const": "scale",
+                                      "type": "string"
+                                    }
+                                  ]
                                 },
                                 "scoreGuidance": {
                                   "minItems": 1,
@@ -63247,6 +63382,18 @@
                                   "maximum": 5,
                                   "type": "integer"
                                 },
+                                "criterionKind": {
+                                  "anyOf": [
+                                    {
+                                      "const": "binary",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "const": "scale",
+                                      "type": "string"
+                                    }
+                                  ]
+                                },
                                 "scoreGuidance": {
                                   "minItems": 1,
                                   "type": "array",
@@ -63668,6 +63815,18 @@
                                   "minimum": 1,
                                   "maximum": 5,
                                   "type": "integer"
+                                },
+                                "criterionKind": {
+                                  "anyOf": [
+                                    {
+                                      "const": "binary",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "const": "scale",
+                                      "type": "string"
+                                    }
+                                  ]
                                 },
                                 "scoreGuidance": {
                                   "minItems": 1,
@@ -65542,6 +65701,18 @@
                       "minimum": 1,
                       "maximum": 5,
                       "type": "integer"
+                    },
+                    "criterionKind": {
+                      "anyOf": [
+                        {
+                          "const": "binary",
+                          "type": "string"
+                        },
+                        {
+                          "const": "scale",
+                          "type": "string"
+                        }
+                      ]
                     },
                     "scoreGuidance": {
                       "minItems": 1,
@@ -225729,6 +225900,18 @@
                                                     "maximum": 5,
                                                     "type": "integer"
                                                   },
+                                                  "criterionKind": {
+                                                    "anyOf": [
+                                                      {
+                                                        "const": "binary",
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "const": "scale",
+                                                        "type": "string"
+                                                      }
+                                                    ]
+                                                  },
                                                   "scoreGuidance": {
                                                     "type": "array",
                                                     "items": {
@@ -226017,6 +226200,18 @@
                                                     "minimum": 1,
                                                     "maximum": 5,
                                                     "type": "integer"
+                                                  },
+                                                  "criterionKind": {
+                                                    "anyOf": [
+                                                      {
+                                                        "const": "binary",
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "const": "scale",
+                                                        "type": "string"
+                                                      }
+                                                    ]
                                                   },
                                                   "scoreGuidance": {
                                                     "type": "array",
@@ -229353,6 +229548,18 @@
                                                     "maximum": 5,
                                                     "type": "integer"
                                                   },
+                                                  "criterionKind": {
+                                                    "anyOf": [
+                                                      {
+                                                        "const": "binary",
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "const": "scale",
+                                                        "type": "string"
+                                                      }
+                                                    ]
+                                                  },
                                                   "scoreGuidance": {
                                                     "type": "array",
                                                     "items": {
@@ -229641,6 +229848,18 @@
                                                     "minimum": 1,
                                                     "maximum": 5,
                                                     "type": "integer"
+                                                  },
+                                                  "criterionKind": {
+                                                    "anyOf": [
+                                                      {
+                                                        "const": "binary",
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "const": "scale",
+                                                        "type": "string"
+                                                      }
+                                                    ]
                                                   },
                                                   "scoreGuidance": {
                                                     "type": "array",
@@ -232972,6 +233191,18 @@
                                                     "maximum": 5,
                                                     "type": "integer"
                                                   },
+                                                  "criterionKind": {
+                                                    "anyOf": [
+                                                      {
+                                                        "const": "binary",
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "const": "scale",
+                                                        "type": "string"
+                                                      }
+                                                    ]
+                                                  },
                                                   "scoreGuidance": {
                                                     "type": "array",
                                                     "items": {
@@ -233260,6 +233491,18 @@
                                                     "minimum": 1,
                                                     "maximum": 5,
                                                     "type": "integer"
+                                                  },
+                                                  "criterionKind": {
+                                                    "anyOf": [
+                                                      {
+                                                        "const": "binary",
+                                                        "type": "string"
+                                                      },
+                                                      {
+                                                        "const": "scale",
+                                                        "type": "string"
+                                                      }
+                                                    ]
                                                   },
                                                   "scoreGuidance": {
                                                     "type": "array",
@@ -238660,6 +238903,18 @@
                                           "maximum": 5,
                                           "type": "integer"
                                         },
+                                        "criterionKind": {
+                                          "anyOf": [
+                                            {
+                                              "const": "binary",
+                                              "type": "string"
+                                            },
+                                            {
+                                              "const": "scale",
+                                              "type": "string"
+                                            }
+                                          ]
+                                        },
                                         "scoreGuidance": {
                                           "type": "array",
                                           "items": {
@@ -238701,6 +238956,7 @@
                                         "title",
                                         "expectedBehavior",
                                         "maxScore",
+                                        "criterionKind",
                                         "scoreGuidance"
                                       ]
                                     }

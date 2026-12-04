@@ -3974,7 +3974,18 @@
             "completeGuidanceRequired": "Добавьте рекомендации по оцениванию для этого критерия",
             "blockingErrorRequired": "Описание блокирующей ошибки обязательно"
           },
-          "cardTitle": "Условия завершения"
+          "cardTitle": "Условия завершения",
+          "criterionKind": {
+            "label": "Тип критерия",
+            "scale": {
+              "label": "Со шкалой",
+              "description": "Даёт баллы от 0 до максимума. Возможна частичная оценка."
+            },
+            "binary": {
+              "label": "Обязательный (да/нет)",
+              "description": "Обязательная проверка на один балл. Провал обнуляет попытку независимо от суммы."
+            }
+          }
         },
         "aiMentorConfiguration": {
           "cardTitle": "Поведение AI Mentor",
@@ -9410,7 +9421,8 @@
       "idNotAllowedOnCreate": "Не отправляйте ID при создании критерия",
       "translationRequiresNonBaseLanguage": "Переводы можно редактировать только на языке, отличном от базового языка курса.",
       "criterionNotFound": "Критерий завершения не найден.",
-      "guidanceNotFound": "Руководство по оценке не найдено."
+      "guidanceNotFound": "Руководство по оценке не найдено.",
+      "binaryMaxScore": "Обязательный критерий должен стоить ровно один балл."
     }
   },
   "aiMentorConfiguration": {
