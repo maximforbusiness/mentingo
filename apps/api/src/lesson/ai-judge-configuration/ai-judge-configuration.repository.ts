@@ -1,4 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
+import { AI_JUDGE_CRITERION_KIND } from "@repo/shared";
 import { and, asc, eq, inArray, isNotNull, type SQL } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
@@ -372,6 +373,7 @@ export class AiJudgeConfigurationRepository {
       .values({
         configurationId,
         maxScore: data.maxScore,
+        criterionKind: data.criterionKind ?? AI_JUDGE_CRITERION_KIND.SCALE,
         title: buildJsonbField(language, data.title),
         expectedBehavior: buildJsonbField(language, data.expectedBehavior),
       })
@@ -391,6 +393,9 @@ export class AiJudgeConfigurationRepository {
       .update(aiJudgeCriteria)
       .set({
         maxScore: data.maxScore,
+        // Explicit default: a rubric applied without kinds (AI generation, older callers) must not
+        // leave a binary criterion behind with a higher maximum, which the evaluator rejects.
+        criterionKind: data.criterionKind ?? AI_JUDGE_CRITERION_KIND.SCALE,
         title: setJsonbField(aiJudgeCriteria.title, language, data.title),
         expectedBehavior: setJsonbField(
           aiJudgeCriteria.expectedBehavior,

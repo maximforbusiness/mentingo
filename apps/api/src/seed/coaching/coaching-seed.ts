@@ -240,6 +240,9 @@ async function seedJudgeRubric(
     await db.insert(aiJudgeBlockingErrors).values({
       configurationId: configuration.id,
       description: jsonb(description),
+      // CURRENT_TIMESTAMP is transaction start time, so rows inserted in one transaction would be
+      // indistinguishable to an ORDER BY createdAt and the rubric order would drift after edits.
+      createdAt: sql`CLOCK_TIMESTAMP()`,
       tenantId,
     });
   }
@@ -259,6 +262,7 @@ async function seedCriterion(
       expectedBehavior: jsonb(criterion.expectedBehavior),
       maxScore: criterion.maxScore,
       criterionKind: criterion.criterionKind,
+      createdAt: sql`CLOCK_TIMESTAMP()`,
       tenantId,
     })
     .returning({ id: aiJudgeCriteria.id });
@@ -269,6 +273,7 @@ async function seedCriterion(
       score: guidance.score,
       description: jsonb(guidance.description),
       example: null,
+      createdAt: sql`CLOCK_TIMESTAMP()`,
       tenantId,
     });
   }

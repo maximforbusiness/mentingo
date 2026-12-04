@@ -102,6 +102,63 @@ describe("AiJudgeConfigurationGraphService", () => {
     );
   });
 
+  it("passes the criterion kind through to the stored criterion", async () => {
+    repository.createConfiguration.mockResolvedValue({ id: configurationId } as never);
+    repository.createCriterion.mockResolvedValue({ id: criterionIds[0] } as never);
+
+    await service.createConfigurationInTransaction(
+      aiMentorLessonId,
+      {
+        ...validInput,
+        criteria: [
+          {
+            title: "Reflects the client",
+            expectedBehavior: "Reflects the client at least twice.",
+            maxScore: 1,
+            criterionKind: "binary",
+            scoreGuidance: [
+              { score: 0, description: "No reflection" },
+              { score: 1, description: "Two reflections" },
+            ],
+          },
+        ],
+      },
+      SUPPORTED_LANGUAGES.EN,
+      db,
+    );
+
+    expect(repository.createCriterion).toHaveBeenCalledWith(
+      configurationId,
+      expect.objectContaining({ criterionKind: "binary", maxScore: 1 }),
+      SUPPORTED_LANGUAGES.EN,
+      db,
+    );
+  });
+
+  it("rejects a pass/fail criterion worth more than one point", async () => {
+    repository.createConfiguration.mockResolvedValue({ id: configurationId } as never);
+
+    await expect(
+      service.createConfigurationInTransaction(
+        aiMentorLessonId,
+        {
+          ...validInput,
+          criteria: [
+            {
+              title: "Reflects the client",
+              expectedBehavior: "Reflects the client at least twice.",
+              maxScore: 3,
+              criterionKind: "binary",
+              scoreGuidance: createGuidance(3),
+            },
+          ],
+        },
+        SUPPORTED_LANGUAGES.EN,
+        db,
+      ),
+    ).rejects.toThrow("aiJudgeConfiguration.errors.binaryMaxScore");
+  });
+
   it("accepts a configuration without scoring criteria", async () => {
     repository.createConfiguration.mockResolvedValue({ id: configurationId } as never);
 
