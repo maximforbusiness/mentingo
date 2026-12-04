@@ -253,3 +253,21 @@ describe("coaching fact visibility", () => {
     expect(policy.regressions).toHaveLength(resolveDisclosurePolicy(undefined).regressions.length);
   });
 });
+
+describe("coaching fact visibility with broken data", () => {
+  it("keeps a fact with an unknown gate hidden instead of leaking it", () => {
+    const state = initial();
+    const brokenFacts = [
+      { id: "surface", openAt: COACHING_DISCLOSURE_GATE.OPENING, text: { en: "surface" } },
+      { id: "typo", openAt: "felt_safee" as never, text: { en: "deep secret" } },
+    ];
+
+    const visible = getVisibleFacts({
+      state,
+      move: COACHING_COACH_MOVE.OPEN_QUESTION,
+      facts: brokenFacts,
+    });
+
+    expect(visible.map((entry) => entry.id)).toEqual(["surface"]);
+  });
+});

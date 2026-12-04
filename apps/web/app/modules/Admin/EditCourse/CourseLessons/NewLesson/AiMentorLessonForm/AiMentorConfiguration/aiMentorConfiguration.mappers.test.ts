@@ -95,3 +95,61 @@ describe("AI Mentor configuration mappers", () => {
     expect(translation).not.toHaveProperty("clientScenario");
   });
 });
+
+describe("coaching scenario text", () => {
+  it("turns the JSON text into the object the API expects and drops the text field", () => {
+    const scenario = {
+      client: {
+        surface: { en: "Fine." },
+        processingPolicy: { en: "Answers." },
+        innerMonologue: { en: "Nothing." },
+        affectStart: "guarded" as const,
+        trustStart: 0.1,
+      },
+      facts: [
+        { id: "a", openAt: "opening" as const, text: { en: "Busy." } },
+        { id: "b", openAt: "asked_or_natural" as const, text: { en: "Deadline moved." } },
+        {
+          id: "c",
+          openAt: "felt_safe" as const,
+          text: { en: "Afraid." },
+          guardOn: ["advice" as const],
+        },
+      ],
+      antiGoals: [{ en: "advise" }],
+    };
+
+    const payload = mapAiMentorConfigurationDraftToBaseInput({
+      type: AI_MENTOR_TYPE.ROLEPLAY,
+      scenario: "Invoice",
+      aiRole: "Customer",
+      learnerRole: "Support",
+      characterGoal: "Explain",
+      difficulty: AI_MENTOR_ROLEPLAY_DIFFICULTY.REALISTIC,
+      factsAndConstraints: "",
+      openingInstruction: "",
+      additionalInstructions: "",
+      coachingScenarioText: JSON.stringify(scenario),
+    });
+
+    expect(payload).not.toHaveProperty("coachingScenarioText");
+    expect(payload.type === AI_MENTOR_TYPE.ROLEPLAY && payload.clientScenario).toEqual(scenario);
+  });
+
+  it("sends null when the text is empty", () => {
+    const payload = mapAiMentorConfigurationDraftToBaseInput({
+      type: AI_MENTOR_TYPE.ROLEPLAY,
+      scenario: "Invoice",
+      aiRole: "Customer",
+      learnerRole: "Support",
+      characterGoal: "Explain",
+      difficulty: AI_MENTOR_ROLEPLAY_DIFFICULTY.REALISTIC,
+      factsAndConstraints: "",
+      openingInstruction: "",
+      additionalInstructions: "",
+      coachingScenarioText: "",
+    });
+
+    expect(payload.type === AI_MENTOR_TYPE.ROLEPLAY && payload.clientScenario).toBeNull();
+  });
+});

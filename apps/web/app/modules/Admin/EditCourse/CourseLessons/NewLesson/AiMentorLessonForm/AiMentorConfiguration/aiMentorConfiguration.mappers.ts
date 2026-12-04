@@ -1,5 +1,10 @@
 import { AI_MENTOR_TYPE } from "@repo/shared";
 
+import {
+  formatCoachingScenarioText,
+  parseCoachingScenarioText,
+} from "./aiMentorConfiguration.coachingScenario";
+
 import type {
   AiMentorConfigurationDraft,
   AiMentorConfigurationResponse,
@@ -34,6 +39,7 @@ export const mapAiMentorConfigurationResponseToDraft = (
     factsAndConstraints: response.factsAndConstraints ?? "",
     clientScenario: response.clientScenario ?? null,
     disclosurePolicy: response.disclosurePolicy ?? null,
+    coachingScenarioText: formatCoachingScenarioText(response.clientScenario),
     openingInstruction: response.openingInstruction ?? "",
     additionalInstructions: response.additionalInstructions ?? "",
   };
@@ -54,13 +60,17 @@ export const mapAiMentorConfigurationDraftToBaseInput = (
     };
   }
 
+  const { coachingScenarioText, ...rest } = draft;
+
   return {
-    ...draft,
+    ...rest,
     scenario: draft.scenario.trim(),
     aiRole: draft.aiRole.trim(),
     learnerRole: draft.learnerRole.trim(),
     characterGoal: draft.characterGoal.trim(),
     factsAndConstraints: normalizeOptionalText(draft.factsAndConstraints),
+    clientScenario: parseCoachingScenarioText(coachingScenarioText),
+    disclosurePolicy: draft.disclosurePolicy ?? null,
     openingInstruction: normalizeOptionalText(draft.openingInstruction),
     additionalInstructions: normalizeOptionalText(draft.additionalInstructions),
   };

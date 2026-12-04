@@ -1,270 +1,121 @@
 import {
-  COACHING_CLIENT_AFFECT,
-  COACHING_COACH_MOVE,
-  COACHING_DISCLOSURE_GATE,
   COACHING_DISCLOSURE_GATE_ORDER,
   getCoachingGateRank,
   type CoachingClientScenario,
   type CoachingDisclosureGate,
 } from "@repo/shared";
-import { useEffect, useState } from "react";
-import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "~/components/ui/button";
-import {
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "~/components/ui/form";
+import { Label } from "~/components/ui/label";
 import { Textarea } from "~/components/ui/textarea";
 
-type CoachingFormValues = {
-  clientScenario?: CoachingClientScenario | null;
-};
+import {
+  buildExampleCoachingScenarioText,
+  parseCoachingScenarioText,
+} from "../aiMentorConfiguration.coachingScenario";
 
 type CoachingScenarioFieldProps = {
   canEditStructure: boolean;
+  value: string | undefined;
+  errorMessage?: string;
+  onChange: (value: string) => void;
 };
 
-const localized = (language: string, text: string) => ({ [language]: text });
-
-/** A smallest viable scenario, so an author starts from something that already passes validation. */
-const buildExampleScenario = (language: string): CoachingClientScenario => ({
-  client: {
-    surface: localized(
-      language,
-      "Клиент входит в разговор сдержанно и отрицает, что есть проблема.",
-    ),
-    processingPolicy: localized(
-      language,
-      "Отвечает коротко на общий вопрос. Оживает, когда её слова возвращают точно и без оценки.",
-    ),
-    innerMonologue: localized(language, "Всё равно не поймут."),
-    affectStart: COACHING_CLIENT_AFFECT.GUARDED,
-    trustStart: 0.2,
-  },
-  facts: [
-    {
-      id: "surface",
-      openAt: COACHING_DISCLOSURE_GATE.OPENING,
-      text: localized(language, "На работе всё ровно, но радости нет."),
-    },
-    {
-      id: "asked",
-      openAt: COACHING_DISCLOSURE_GATE.ASKED_OR_NATURAL,
-      text: localized(language, "Последние месяцы не хочется идти на работу по утрам."),
-      topics: ["утро", "работа"],
-    },
-    {
-      id: "deep",
-      openAt: COACHING_DISCLOSURE_GATE.FELT_SAFE,
-      text: localized(language, "Руководитель сказал, что снимет меня с проекта."),
-      guardOn: [COACHING_COACH_MOVE.ADVICE],
-      topics: ["руководитель"],
-    },
-  ],
-  disclosurePolicy: {},
-  antiGoals: [localized(language, "предложить сменить работу до того, как клиент назвал запрос")],
-});
-
-const parseScenario = (value: string): CoachingClientScenario | null => {
-  if (!value.trim()) return null;
-
-  const parsed: unknown = JSON.parse(value);
-
-  if (!parsed || typeof parsed !== "object") throw new Error("shape");
-  if (!("client" in parsed) || typeof parsed.client !== "object") throw new Error("shape");
-  if (!("facts" in parsed) || !Array.isArray(parsed.facts)) throw new Error("shape");
-  if (!("antiGoals" in parsed) || !Array.isArray(parsed.antiGoals)) throw new Error("shape");
-
-  return parsed as CoachingClientScenario;
-};
-
-const formatScenario = (value: CoachingClientScenario | null | undefined): string =>
-  value ? JSON.stringify(value, null, 2) : "";
-
-const getDeepestGate = (facts: CoachingClientScenario["facts"]): CoachingDisclosureGate =>
-  facts.reduce<CoachingDisclosureGate>(
+const getDeepestGate = (scenario: CoachingClientScenario): CoachingDisclosureGate =>
+  scenario.facts.reduce<CoachingDisclosureGate>(
     (deepest, fact) =>
       getCoachingGateRank(fact.openAt) > getCoachingGateRank(deepest) ? fact.openAt : deepest,
     COACHING_DISCLOSURE_GATE_ORDER[0],
   );
 
+const readScenario = (value: string | undefined): CoachingClientScenario | null => {
+  try {
+    return parseCoachingScenarioText(value);
+  } catch {
+    return null;
+  }
+};
+
 /**
- * Authors the coaching scenario as JSON.
+ * Edits the coaching scenario as JSON text.
  *
- * The scenario is a nested structure with per-language text, which the single-language form model
- * cannot edit field by field. The field keeps the typed text locally, writes only a valid parsed
- * scenario into the form, and blocks submit while the text does not parse.
+ * The form holds the text, the form schema parses it, and the mapper turns it into the API object on
+ * save, so text that does not parse blocks submit instead of silently saving the previous value.
  */
-export const CoachingScenarioField = ({ canEditStructure }: CoachingScenarioFieldProps) => {
-  const { t, i18n } = useTranslation();
-  const form = useFormContext<CoachingFormValues>();
-
-  return (
-    <FormField
-      control={form.control}
-      name="clientScenario"
-      render={({ field, fieldState }) => {
-        const scenario = field.value ?? null;
-
-        return (
-          <CoachingScenarioEditor
-            canEditStructure={canEditStructure}
-            scenario={scenario}
-            errorMessage={fieldState.error?.message}
-            language={i18n.language}
-            onChange={(nextScenario) => {
-              form.setValue("clientScenario", nextScenario, { shouldDirty: true });
-              form.clearErrors("clientScenario");
-            }}
-            onInvalid={(messageKey) => {
-              form.setError("clientScenario", { type: "manual", message: t(messageKey) });
-            }}
-            labels={{
-              label: t(
-                "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.label",
-              ),
-              optional: t("adminCourseView.curriculum.lesson.aiMentorConfiguration.optional"),
-              description: t(
-                "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.description",
-              ),
-              placeholder: t(
-                "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.placeholder",
-              ),
-              insertExample: t(
-                "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.insertExample",
-              ),
-              clear: t(
-                "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.clear",
-              ),
-              factsSummary: (count, gate) =>
-                t(
-                  "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.factsSummary",
-                  { count, gate },
-                ),
-              invalidJson: t(
-                "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.invalidJson",
-              ),
-              invalidShape: t(
-                "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.invalidShape",
-              ),
-            }}
-          />
-        );
-      }}
-    />
-  );
-};
-
-type CoachingScenarioEditorProps = {
-  canEditStructure: boolean;
-  scenario: CoachingClientScenario | null;
-  errorMessage?: string;
-  language: string;
-  onChange: (scenario: CoachingClientScenario | null) => void;
-  onInvalid: (messageKey: string) => void;
-  labels: {
-    label: string;
-    optional: string;
-    description: string;
-    placeholder: string;
-    insertExample: string;
-    clear: string;
-    factsSummary: (count: number, gate: string) => string;
-    invalidJson: string;
-    invalidShape: string;
-  };
-};
-
-const CoachingScenarioEditor = ({
+export const CoachingScenarioField = ({
   canEditStructure,
-  scenario,
+  value,
   errorMessage,
-  language,
   onChange,
-  onInvalid,
-  labels,
-}: CoachingScenarioEditorProps) => {
-  const [text, setText] = useState(() => formatScenario(scenario));
+}: CoachingScenarioFieldProps) => {
+  const { t, i18n } = useTranslation();
+  const scenario = readScenario(value);
 
-  // Adopt values that arrive from outside (dialog opened later, another language loaded).
-  useEffect(() => {
-    const formatted = formatScenario(scenario);
-    if (formatted === text) return;
-
-    try {
-      const parsed = parseScenario(text);
-      if (JSON.stringify(parsed) === JSON.stringify(scenario)) return;
-    } catch {
-      // keep the broken text so the author sees what they typed
-      return;
-    }
-
-    setText(formatted);
-  }, [scenario, text]);
-
-  const applyText = (nextText: string) => {
-    setText(nextText);
-
-    try {
-      onChange(parseScenario(nextText));
-    } catch (error) {
-      onInvalid(error instanceof SyntaxError ? labels.invalidJson : labels.invalidShape);
-    }
-  };
-
-  const facts = scenario?.facts ?? [];
+  const label = t("adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.label");
 
   return (
-    <FormItem data-testid="coaching-scenario-field">
-      <FormLabel>
-        {labels.label}
-        <span className="ml-1 font-normal text-neutral-500">{labels.optional}</span>
-      </FormLabel>
-      <FormDescription>{labels.description}</FormDescription>
-      <FormControl>
-        <Textarea
-          value={text}
-          onChange={(event) => applyText(event.target.value)}
-          disabled={!canEditStructure}
-          rows={14}
-          spellCheck={false}
-          className="font-mono text-xs"
-          placeholder={labels.placeholder}
-          aria-label={labels.label}
-        />
-      </FormControl>
+    <div className="space-y-2" data-testid="coaching-scenario-field">
+      <Label htmlFor="coaching-scenario-text">
+        {label}
+        <span className="ml-1 font-normal text-neutral-500">
+          {t("adminCourseView.curriculum.lesson.aiMentorConfiguration.optional")}
+        </span>
+      </Label>
+      <p className="text-sm text-neutral-500">
+        {t("adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.description")}
+      </p>
+      <Textarea
+        id="coaching-scenario-text"
+        value={value ?? ""}
+        onChange={(event) => onChange(event.target.value)}
+        disabled={!canEditStructure}
+        rows={14}
+        spellCheck={false}
+        className="font-mono text-xs"
+        placeholder={t(
+          "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.placeholder",
+        )}
+        aria-label={label}
+        aria-invalid={Boolean(errorMessage)}
+      />
       <div className="flex flex-wrap items-center gap-2">
         <Button
           type="button"
           variant="outline"
           size="sm"
           disabled={!canEditStructure}
-          onClick={() => applyText(JSON.stringify(buildExampleScenario(language), null, 2))}
+          onClick={() => onChange(buildExampleCoachingScenarioText(i18n.language))}
         >
-          {labels.insertExample}
+          {t(
+            "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.insertExample",
+          )}
         </Button>
         <Button
           type="button"
           variant="ghost"
           size="sm"
           disabled={!canEditStructure}
-          onClick={() => applyText("")}
+          onClick={() => onChange("")}
         >
-          {labels.clear}
+          {t("adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.clear")}
         </Button>
-        {facts.length > 0 && (
+        {scenario && scenario.facts.length > 0 && (
           <span className="text-xs text-neutral-500">
-            {labels.factsSummary(facts.length, getDeepestGate(facts))}
+            {t(
+              "adminCourseView.curriculum.lesson.aiMentorConfiguration.coachingScenario.factsSummary",
+              { count: scenario.facts.length, gate: getDeepestGate(scenario) },
+            )}
           </span>
         )}
       </div>
-      <FormMessage>{errorMessage}</FormMessage>
-    </FormItem>
+      {errorMessage && (
+        <p className="text-sm font-medium text-error-500" role="alert">
+          {errorMessage}
+        </p>
+      )}
+    </div>
   );
 };
+
+export const COACHING_SCENARIO_FIELD_NAME = "coachingScenarioText";

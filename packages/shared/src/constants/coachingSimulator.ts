@@ -150,9 +150,18 @@ export const DEFAULT_COACHING_DISCLOSURE_POLICY: CoachingDisclosurePolicy = {
   ],
 };
 
-/** Rank of a gate, 0-based. Unknown values sort below `opening`. */
-export const getCoachingGateRank = (gate: CoachingDisclosureGate): number =>
-  COACHING_DISCLOSURE_GATE_ORDER.indexOf(gate);
+/**
+ * Rank of a gate, 0-based.
+ *
+ * Unknown values fail closed: they rank as the deepest gate, so a scenario with a typo in `openAt`
+ * can never make a fact visible earlier than intended. Saved scenarios are rejected before that
+ * (see the authoring checklist), so this only protects against data written around the API.
+ */
+export const getCoachingGateRank = (gate: CoachingDisclosureGate): number => {
+  const rank = COACHING_DISCLOSURE_GATE_ORDER.indexOf(gate);
+
+  return rank === -1 ? COACHING_DISCLOSURE_GATE_ORDER.length - 1 : rank;
+};
 
 /** True when `gate` is at or above `reference`. */
 export const isCoachingGateAtLeast = (

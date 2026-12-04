@@ -9266,7 +9266,11 @@
         "duplicateFactId": "Fact identifiers must be unique and non-empty.",
         "missingDeepFact": "Add at least one fact that opens only at the felt_safe gate or later.",
         "missingGuardedFact": "Add at least one fact guarded against a coach move, so the client can withhold it.",
-        "innerMonologueLeak": "The private interpretation must not repeat the text of a fact."
+        "innerMonologueLeak": "The private interpretation must not repeat the text of a fact.",
+        "unknownGate": "Every fact must open at one of the known gates: opening, asked_or_natural, felt_heard, felt_safe, earned_deep_trust.",
+        "unknownMove": "A guarded fact or a policy rule names a coach move that does not exist. Copy the moves from the example.",
+        "unknownAffect": "The starting affect must be one of: guarded, neutral, warm, upset, withdrawn.",
+        "invalidTrust": "The starting trust must be a number between 0 and 1."
       }
     }
   },

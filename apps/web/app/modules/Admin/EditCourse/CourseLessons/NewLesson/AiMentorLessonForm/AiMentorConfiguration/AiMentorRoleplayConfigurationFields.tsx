@@ -3,12 +3,16 @@ import {
   AI_MENTOR_TYPE,
   type AiMentorRoleplayDifficulty,
 } from "@repo/shared";
+import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+
+import { FormField } from "~/components/ui/form";
 
 import { ConfigurationTextField } from "./fields/AiMentorConfigurationFieldInputs";
 import { CoachingScenarioField } from "./fields/CoachingScenarioField";
 import { ConfigurationChoiceCards } from "./fields/ConfigurationChoiceCards";
 
+import type { AiMentorConfigurationDraft } from "./aiMentorConfiguration.types";
 import type { Choice } from "./fields/ConfigurationChoiceCards";
 
 type AiMentorRoleplayConfigurationFieldsProps = {
@@ -19,6 +23,7 @@ export const AiMentorRoleplayConfigurationFields = ({
   canEditStructure,
 }: AiMentorRoleplayConfigurationFieldsProps) => {
   const { t } = useTranslation();
+  const form = useFormContext<AiMentorConfigurationDraft>();
 
   const difficultyChoices: Choice<AiMentorRoleplayDifficulty>[] = [
     {
@@ -95,7 +100,18 @@ export const AiMentorRoleplayConfigurationFields = ({
         columns={3}
         disabled={!canEditStructure}
       />
-      <CoachingScenarioField canEditStructure={canEditStructure} />
+      <FormField
+        control={form.control}
+        name="coachingScenarioText"
+        render={({ field, fieldState }) => (
+          <CoachingScenarioField
+            canEditStructure={canEditStructure}
+            value={field.value}
+            errorMessage={fieldState.error?.message}
+            onChange={field.onChange}
+          />
+        )}
+      />
     </div>
   );
 };

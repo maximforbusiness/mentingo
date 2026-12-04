@@ -1,7 +1,11 @@
 import {
+  COACHING_CLIENT_AFFECT,
+  COACHING_COACH_MOVE,
   COACHING_DISCLOSURE_GATE,
+  COACHING_DISCLOSURE_GATE_ORDER,
   getCoachingGateRank,
   type CoachingClientScenario,
+  type CoachingDisclosurePolicy,
   type CoachingScenarioFact,
   type LocalizedText,
 } from "@repo/shared";
@@ -21,7 +25,11 @@ export type CoachingScenarioIssueKey =
   | "aiMentorConfiguration.errors.coaching.missingDeepFact"
   | "aiMentorConfiguration.errors.coaching.missingGuardedFact"
   | "aiMentorConfiguration.errors.coaching.innerMonologueLeak"
-  | "aiMentorConfiguration.errors.coaching.clientTextRequired";
+  | "aiMentorConfiguration.errors.coaching.clientTextRequired"
+  | "aiMentorConfiguration.errors.coaching.unknownGate"
+  | "aiMentorConfiguration.errors.coaching.unknownMove"
+  | "aiMentorConfiguration.errors.coaching.unknownAffect"
+  | "aiMentorConfiguration.errors.coaching.invalidTrust";
 
 const hasText = (text: LocalizedText | undefined): boolean =>
   Boolean(
@@ -39,6 +47,27 @@ const normalizedTexts = (text: LocalizedText | undefined): string[] =>
         .replace(/[.!?…]+$/, ""),
     )
     .filter(Boolean);
+
+const GATES = new Set<string>(COACHING_DISCLOSURE_GATE_ORDER);
+const MOVES = new Set<string>(Object.values(COACHING_COACH_MOVE));
+const AFFECTS = new Set<string>(Object.values(COACHING_CLIENT_AFFECT));
+
+const hasUnknownGate = (scenario: CoachingClientScenario): boolean =>
+  (scenario.facts ?? []).some((fact) => !GATES.has(fact.openAt)) ||
+  Boolean(
+    scenario.disclosurePolicy?.startGate && !GATES.has(scenario.disclosurePolicy.startGate),
+  ) ||
+  Object.keys(scenario.disclosurePolicy?.gates ?? {}).some((gate) => !GATES.has(gate));
+
+const hasUnknownMove = (policy: Partial<CoachingDisclosurePolicy> | undefined): boolean => {
+  if (!policy) return false;
+
+  const gateRules = Object.values(policy.gates ?? {});
+  const movesInGates = gateRules.flatMap((rule) => rule.advanceOn ?? []);
+  const movesInRegressions = (policy.regressions ?? []).flatMap((rule) => rule.on ?? []);
+
+  return [...movesInGates, ...movesInRegressions].some((move) => !MOVES.has(move));
+};
 
 /** Facts at or past `felt_safe` are the material the client only shares after real trust. */
 const isDeepFact = (fact: CoachingScenarioFact): boolean =>
@@ -73,6 +102,20 @@ export const findCoachingScenarioIssue = (
 
     if (!hasText(fact.text)) return "aiMentorConfiguration.errors.coaching.factTextRequired";
   }
+
+  if (hasUnknownGate(scenario)) return "aiMentorConfiguration.errors.coaching.unknownGate";
+  if (!AFFECTS.has(scenario.client?.affectStart))
+    return "aiMentorConfiguration.errors.coaching.unknownAffect";
+  if (
+    typeof scenario.client?.trustStart !== "number" ||
+    scenario.client.trustStart < 0 ||
+    scenario.client.trustStart > 1
+  )
+    return "aiMentorConfiguration.errors.coaching.invalidTrust";
+  if ((facts ?? []).some((fact) => (fact.guardOn ?? []).some((move) => !MOVES.has(move))))
+    return "aiMentorConfiguration.errors.coaching.unknownMove";
+  if (hasUnknownMove(scenario.disclosurePolicy))
+    return "aiMentorConfiguration.errors.coaching.unknownMove";
 
   if (!facts.some(isDeepFact)) return "aiMentorConfiguration.errors.coaching.missingDeepFact";
   if (!facts.some((fact) => fact.guardOn?.length))

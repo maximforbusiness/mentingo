@@ -115,3 +115,59 @@ describe("coaching scenario authoring checklist", () => {
     ).toBe("aiMentorConfiguration.errors.coaching.innerMonologueLeak");
   });
 });
+
+describe("coaching scenario enum validation", () => {
+  it("rejects a fact with a misspelled gate", () => {
+    const facts = scenario().facts.map((fact, index) =>
+      index === 2 ? { ...fact, openAt: "felt_safee" as never } : fact,
+    );
+
+    expect(findCoachingScenarioIssue(scenario({ facts }))).toBe(
+      "aiMentorConfiguration.errors.coaching.unknownGate",
+    );
+  });
+
+  it("rejects an unknown coach move in a guarded fact", () => {
+    const facts = scenario().facts.map((fact) =>
+      fact.guardOn ? { ...fact, guardOn: ["adviсe" as never] } : fact,
+    );
+
+    expect(findCoachingScenarioIssue(scenario({ facts }))).toBe(
+      "aiMentorConfiguration.errors.coaching.unknownMove",
+    );
+  });
+
+  it("rejects an unknown affect", () => {
+    const broken = scenario();
+
+    expect(
+      findCoachingScenarioIssue({
+        ...broken,
+        client: { ...broken.client, affectStart: "tired" as never },
+      }),
+    ).toBe("aiMentorConfiguration.errors.coaching.unknownAffect");
+  });
+
+  it("rejects trust outside 0..1", () => {
+    const broken = scenario();
+
+    expect(
+      findCoachingScenarioIssue({
+        ...broken,
+        client: { ...broken.client, trustStart: 1.5 },
+      }),
+    ).toBe("aiMentorConfiguration.errors.coaching.invalidTrust");
+  });
+
+  it("rejects an unknown gate inside the disclosure policy", () => {
+    expect(
+      findCoachingScenarioIssue(
+        scenario({
+          disclosurePolicy: {
+            gates: { nonsense: { advanceOn: ["reflect"], consecutiveTurns: 1 } } as never,
+          },
+        }),
+      ),
+    ).toBe("aiMentorConfiguration.errors.coaching.unknownGate");
+  });
+});

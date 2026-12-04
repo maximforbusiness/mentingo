@@ -29,6 +29,7 @@ export const createEmptyRoleplayConfiguration = (): AiMentorConfigurationDraft =
   factsAndConstraints: "",
   clientScenario: null,
   disclosurePolicy: null,
+  coachingScenarioText: "",
   openingInstruction: "",
   additionalInstructions: "",
 });
@@ -60,6 +61,7 @@ export const hasAiMentorModeSpecificContent = (
     configuration.learnerRole,
     configuration.characterGoal,
     configuration.factsAndConstraints,
+    configuration.coachingScenarioText,
   ].some(hasContent);
 };
 

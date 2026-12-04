@@ -126,6 +126,7 @@ describe("AiMentorConfigurationDialog", () => {
       factsAndConstraints: "",
       clientScenario: null,
       disclosurePolicy: null,
+      coachingScenarioText: "",
       openingInstruction: "",
       additionalInstructions: "",
     });
