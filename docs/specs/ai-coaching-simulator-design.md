@@ -489,7 +489,8 @@ How you process this situation: {{processingPolicy}}
       `CoachingDisclosurePolicy`, `CoachingClientState` в `packages/shared`.
 - [x] Добавить типы в `packages/shared/src/constants/coachingSimulator.ts` и
       `packages/shared/src/types/coachingSimulator.ts` (+ экспорт из `index.ts`).
-- [ ] Обновить бизнес-спеку `ai-mentor-lessons-business-spec.md` (AGENTS.md требует).
+- [x] Обновить бизнес-спеку `ai-mentor-lessons-business-spec.md` — добавлен пункт «(Designed, not yet
+      exposed)» с ссылкой на этот документ.
 - [ ] Согласовать архетипы с экспертом-коучем. **Эксперта пока нет** — решение: пишем черновик сами
       по R5 (негативный список → индикаторы → CVI-валидация), показываем функционал и рубрику, когда
       он появится.
@@ -502,18 +503,29 @@ How you process this situation: {{processingPolicy}}
 
 ### Ф1. Движок состояния (6 дней)
 
-- [ ] Миграции `0272` (поля сценария + `criterion_kind`) и `0273` (состояние треда) + схемы Drizzle + RLS по шаблону `withTenantIdIndex`.
-- [ ] `ClientStateService`: классификация хода, переходы, регрессы, асимметричный откат.
-- [ ] Классификатор хода: сначала правила (регэкспы/эвристики), затем модель
-      `OPENAI_MODELS.BASIC` с JSON-схемой; кэш на одинаковые реплики.
-- [ ] `ContextFilter`: какие факты попадают в промпт; юнит-тесты на все комбинации гейтов.
-- [ ] `PromptService`: новые переменные, `roleplay-prompt` v12.
-- [ ] `AiService.streamMessage`: интеграция до сборки промпта; запись состояния после ответа.
-- [ ] Legacy-режим при отсутствии `disclosure_policy`.
+- [x] Миграция `0272`: `client_scenario` + `disclosure_policy` и таблица `ai_mentor_client_states`
+      с tenant RLS (генерируется `drizzle-kit`, RLS дописывается вручную — как в `0271`).
+      `criterion_kind` перенесён в Ф3: мёртвая колонка до рубрики не нужна.
+- [x] `CoachingStateService` + `CoachingStateRepository`: чтение сценария (и lesson-, и practice-тред),
+      создание/возобновление состояния, классификация хода, переход, запись, идемпотентность по ключу
+      реплики.
+- [x] Классификатор хода **только на правилах** (en/ru/pl, безопасное для кириллицы сравнение целых
+      фраз). Модель `OPENAI_MODELS.BASIC` не подключена: сначала надо измерить правила на записях, иначе
+      ошибка классификации молча наказывает коуча. Оставлено как возможное расширение.
+- [x] `getVisibleFacts` / `getHiddenFacts` вместо отдельного `ContextFilter`: видимость — чистая
+      функция от гейта и `guardOn` текущего хода.
+- [x] `PromptService.buildPrompt`: блок состояния вставляется последним системным сообщением, а не
+      переменными в `roleplay-prompt` (он остался v11). Причина — системный промпт пишется один раз и
+      читается из БД, а состояние меняется каждый ход.
+- [x] Интеграция внутри `buildPrompt`, а не в `AiService.streamMessage`: правило работает одинаково для
+      текста, голоса и practice, и не трогает существующий поток. Состояние пишется **до** ответа модели,
+      чтобы гейт нельзя было обойти повторной отправкой.
+- [x] Legacy-режим: `client_scenario IS NULL` → `prepareTurn` возвращает `null`, поведение прежнее.
 
-**Приёмка:** эталонный диалог «коуч отлично отражает» доходит до layer 3; «коуч советует» — нет;
-состояние сохраняется и переживает перезапуск; старые сценарии не изменились (snapshot-тесты
-промптов).
+**Приёмка (частично):** юнит-тесты подтверждают, что «коуч отражает» ведёт к `felt_heard`, «коуч
+советует» откатывает и опускает affect, а закрытые факты не рендерятся в блок. Не проверено:
+эталонные диалоги на живой модели и переживание перезапуска на реальном сценарии — для этого нужен
+контент Ф2 и LLM-ключ.
 
 ### Ф2. Контент и админка (7 дней)
 
@@ -587,21 +599,28 @@ How you process this situation: {{processingPolicy}}
 
 ### Файлы, которые меняются
 
-| Область          | Файлы                                                                                                                                           |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Схема БД         | `apps/api/src/storage/schema/index.ts`, миграции `0272`–`0274`                                                                                  |
-| Состояние        | `apps/api/src/ai/services/client-state.service.ts` (новый), `.../client-state.repository.ts` (новый)                                            |
-| Фильтр контекста | `apps/api/src/ai/utils/facts-context.ts` (новый)                                                                                                |
-| Ход              | `apps/api/src/ai/services/ai.service.ts`                                                                                                        |
-| Промпт           | `packages/prompts/src/templates/roleplay-prompt.yaml`, `.../coaching-move-classifier.yaml` (новый), `generated-prompts.ts` (генерация скриптом) |
-| Судья            | `apps/api/src/ai/services/judge.service.ts`, схемы `apps/api/src/lesson/ai-judge-configuration/**`                                              |
-| Safety           | `apps/api/src/ai/services/safety-guard.service.ts` (новый), `.../ai.controller.ts`                                                              |
-| Админка          | `apps/web/app/modules/Admin/EditCourse/.../AiMentorConfiguration/**`, `.../AiJudge/**`                                                          |
-| Сиды             | `apps/api/src/seed/coaching/**` (новый)                                                                                                         |
-| Тесты            | `apps/api/src/ai/__tests__/coaching-*.spec.ts`, `pnpm test:ai:regression`                                                                       |
-| Локализация      | `apps/web/app/locales/{en,ru}/translation.json`                                                                                                 |
+Сделано (Ф0–Ф1):
 
----
+| Область     | Файлы                                                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Контракт    | `packages/shared/src/constants/coachingSimulator.ts`, `packages/shared/src/types/coachingSimulator.ts`, экспорт в `packages/shared/src/index.ts`             |
+| Схема БД    | `apps/api/src/storage/schema/index.ts`, `apps/api/src/storage/migrations/0272_coaching_client_state.sql` (+ `meta/0272_snapshot.json`, `meta/_journal.json`) |
+| Движок      | `apps/api/src/ai/coaching/coaching-state-machine.ts`, `coaching-state-block.ts`, `coaching-move-classifier.ts`                                               |
+| Оркестрация | `apps/api/src/ai/coaching/coaching-state.service.ts`, `coaching-state.repository.ts`, регистрация в `apps/api/src/ai/ai.module.ts`                           |
+| Промпт      | `packages/prompts/src/templates/coaching-state-block.yaml`, `packages/prompts/src/schemas/prompt.schema.ts` (генерация `generated-prompts.ts` — скриптом)    |
+| Интеграция  | `apps/api/src/ai/services/prompt.service.ts` (`buildPrompt`)                                                                                                 |
+| Тесты       | `apps/api/src/ai/coaching/__tests__/*.spec.ts` (40 тестов), `pnpm test:ai:regression`                                                                        |
+
+Останется (Ф2–Ф5):
+
+| Область     | Файлы                                                                                                           |
+| ----------- | --------------------------------------------------------------------------------------------------------------- |
+| Контент     | `apps/api/src/seed/coaching/**` (новый)                                                                         |
+| Админка     | `apps/web/app/modules/Admin/EditCourse/.../AiMentorConfiguration/**`                                            |
+| Судья       | `apps/api/src/ai/services/judge.service.ts`, `apps/api/src/lesson/ai-judge-configuration/**`, рубрика в Ф3      |
+| Safety      | `apps/api/src/ai/services/safety-guard.service.ts` (новый), миграция `0274` (таблица `ai_mentor_safety_events`) |
+| QA-харнесс  | `apps/api/src/ai/coaching/__tests__/*leak*`, `*drift*`, `*sycophancy*` + ночной прогон на живой модели          |
+| Локализация | `apps/web/app/locales/{en,ru}/translation.json`                                                                 |
 
 ## 6. Метрики успеха
 
