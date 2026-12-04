@@ -24,8 +24,8 @@ import { Label } from "~/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
 import { cn } from "~/lib/utils";
 import { useLanguageStore } from "~/modules/Dashboard/Settings/Language/LanguageStore";
-import { setPageTitle } from "~/utils/setPageTitle";
 import { getDateLocale } from "~/utils/getDateLocale";
+import { setPageTitle } from "~/utils/setPageTitle";
 
 import { REGISTER_PAGE_HANDLES } from "../../../e2e/data/auth/handles";
 

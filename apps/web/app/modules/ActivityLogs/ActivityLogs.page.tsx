@@ -40,8 +40,8 @@ import {
 } from "~/modules/ActivityLogs/activityLogs.filters";
 import { ActivityLogAccordionRow } from "~/modules/ActivityLogs/components/ActivityLogAccordionRow";
 import { ActivityLogDateFilter } from "~/modules/ActivityLogs/components/ActivityLogDateFilter";
-import { setPageTitle } from "~/utils/setPageTitle";
 import { getDateLocale } from "~/utils/getDateLocale";
+import { setPageTitle } from "~/utils/setPageTitle";
 
 import type { MetaFunction } from "@remix-run/react";
 
