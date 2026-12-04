@@ -27,6 +27,8 @@ export const createEmptyRoleplayConfiguration = (): AiMentorConfigurationDraft =
   characterGoal: "",
   difficulty: AI_MENTOR_ROLEPLAY_DIFFICULTY.REALISTIC,
   factsAndConstraints: "",
+  clientScenario: null,
+  disclosurePolicy: null,
   openingInstruction: "",
   additionalInstructions: "",
 });

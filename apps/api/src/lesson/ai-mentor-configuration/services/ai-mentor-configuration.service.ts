@@ -11,6 +11,7 @@ import {
   hasMissingAiMentorConfigurationTranslations,
   needsAiMentorConfiguration,
 } from "../utils/ai-mentor-configuration.helpers";
+import { findCoachingScenarioIssue } from "../utils/coaching-scenario-validation";
 
 import { AiMentorConfigurationGraphService } from "./ai-mentor-configuration-graph.service";
 
@@ -55,6 +56,7 @@ export class AiMentorConfigurationService {
     data: AiMentorConfigurationContent,
     currentUser: CurrentUserType,
   ): Promise<AiMentorConfigurationResponse> {
+    this.assertCoachingScenario(data);
     const context = await this.prepareStructuralWrite(lessonId, currentUser);
 
     await this.aiMentorConfigurationGraphService.replaceConfiguration(
@@ -114,6 +116,15 @@ export class AiMentorConfigurationService {
     );
 
     return this.buildResponse(context, language);
+  }
+
+  /** Rejects a coaching scenario that could not run: see the authoring checklist in the design doc. */
+  private assertCoachingScenario(data: AiMentorConfigurationContent) {
+    if (data.type !== AI_MENTOR_TYPE.ROLEPLAY || !data.clientScenario) return;
+
+    const issue = findCoachingScenarioIssue(data.clientScenario);
+
+    if (issue) throw new BadRequestException(issue);
   }
 
   private async prepareStructuralWrite(
@@ -199,6 +210,8 @@ export class AiMentorConfigurationService {
       characterGoal: getExactLocalizedText(roleplay.characterGoal, language) ?? "",
       difficulty: roleplay.difficulty,
       factsAndConstraints: getExactLocalizedText(roleplay.factsAndConstraints, language) ?? null,
+      clientScenario: roleplay.clientScenario ?? null,
+      disclosurePolicy: roleplay.disclosurePolicy ?? null,
     };
   }
 

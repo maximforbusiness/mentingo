@@ -124,6 +124,8 @@ describe("AiMentorConfigurationDialog", () => {
       characterGoal: "Understand the charge",
       difficulty: AI_MENTOR_ROLEPLAY_DIFFICULTY.REALISTIC,
       factsAndConstraints: "",
+      clientScenario: null,
+      disclosurePolicy: null,
       openingInstruction: "",
       additionalInstructions: "",
     });

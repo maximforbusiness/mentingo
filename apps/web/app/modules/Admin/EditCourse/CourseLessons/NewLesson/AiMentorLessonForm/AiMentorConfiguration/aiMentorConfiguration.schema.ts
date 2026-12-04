@@ -38,6 +38,9 @@ export const aiMentorConfigurationSchema = (t: TFunction) =>
       characterGoal: requiredText(t),
       difficulty: z.nativeEnum(AI_MENTOR_ROLEPLAY_DIFFICULTY),
       factsAndConstraints: optionalText,
+      // Nested coaching scenario: shaped and validated by CoachingScenarioField before it lands here.
+      clientScenario: z.any().nullable().optional(),
+      disclosurePolicy: z.any().nullable().optional(),
       openingInstruction: optionalText,
       additionalInstructions: optionalText,
     }),

@@ -6,6 +6,7 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { ConfigurationTextField } from "./fields/AiMentorConfigurationFieldInputs";
+import { CoachingScenarioField } from "./fields/CoachingScenarioField";
 import { ConfigurationChoiceCards } from "./fields/ConfigurationChoiceCards";
 
 import type { Choice } from "./fields/ConfigurationChoiceCards";
@@ -94,6 +95,7 @@ export const AiMentorRoleplayConfigurationFields = ({
         columns={3}
         disabled={!canEditStructure}
       />
+      <CoachingScenarioField canEditStructure={canEditStructure} />
     </div>
   );
 };

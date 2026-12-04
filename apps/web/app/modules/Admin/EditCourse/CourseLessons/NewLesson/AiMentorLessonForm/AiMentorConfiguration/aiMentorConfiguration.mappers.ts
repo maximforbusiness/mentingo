@@ -32,6 +32,8 @@ export const mapAiMentorConfigurationResponseToDraft = (
     characterGoal: response.characterGoal,
     difficulty: response.difficulty,
     factsAndConstraints: response.factsAndConstraints ?? "",
+    clientScenario: response.clientScenario ?? null,
+    disclosurePolicy: response.disclosurePolicy ?? null,
     openingInstruction: response.openingInstruction ?? "",
     additionalInstructions: response.additionalInstructions ?? "",
   };

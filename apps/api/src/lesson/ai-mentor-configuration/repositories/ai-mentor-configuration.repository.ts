@@ -195,6 +195,8 @@ export class AiMentorConfigurationRepository {
         characterGoal: buildJsonbField(language, data.characterGoal),
         difficulty: data.difficulty,
         factsAndConstraints: buildJsonbField(language, data.factsAndConstraints),
+        clientScenario: data.clientScenario ?? null,
+        disclosurePolicy: data.disclosurePolicy ?? null,
       })
       .returning();
 
@@ -284,6 +286,8 @@ export class AiMentorConfigurationRepository {
           language,
           data.factsAndConstraints,
         ),
+        clientScenario: data.clientScenario ?? null,
+        disclosurePolicy: data.disclosurePolicy ?? null,
       })
       .where(eq(aiMentorRoleplayConfigurations.configurationId, configurationId))
       .returning();

@@ -71,6 +71,8 @@ describe("AI Mentor configuration mappers", () => {
       characterGoal: "Understand the charge",
       difficulty: AI_MENTOR_ROLEPLAY_DIFFICULTY.CHALLENGING,
       factsAndConstraints: "The invoice is correct.",
+      clientScenario: null,
+      disclosurePolicy: null,
       openingInstruction: null,
       additionalInstructions: null,
     } satisfies AiMentorConfigurationResponse;
@@ -90,5 +92,6 @@ describe("AI Mentor configuration mappers", () => {
       additionalInstructions: null,
     });
     expect(translation).not.toHaveProperty("difficulty");
+    expect(translation).not.toHaveProperty("clientScenario");
   });
 });

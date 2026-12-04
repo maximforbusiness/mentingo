@@ -1,3 +1,5 @@
+import type { CoachingDisclosurePolicy } from "../types/coachingSimulator";
+
 /**
  * Disclosure gates for a roleplay client: how much the character is willing to reveal and when.
  *
@@ -95,7 +97,7 @@ export const COACHING_GATE_RULE_DEFAULTS = {
  *
  * Every scenario may override parts of this policy; absent fields fall back to these rules.
  */
-export const DEFAULT_COACHING_DISCLOSURE_POLICY = {
+export const DEFAULT_COACHING_DISCLOSURE_POLICY: CoachingDisclosurePolicy = {
   version: 1,
   startGate: COACHING_DISCLOSURE_GATE.OPENING,
   gates: {
@@ -146,7 +148,7 @@ export const DEFAULT_COACHING_DISCLOSURE_POLICY = {
       trustDelta: -0.05,
     },
   ],
-} as const;
+};
 
 /** Rank of a gate, 0-based. Unknown values sort below `opening`. */
 export const getCoachingGateRank = (gate: CoachingDisclosureGate): number =>

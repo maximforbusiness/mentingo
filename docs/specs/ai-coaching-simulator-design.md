@@ -680,21 +680,23 @@ How you process this situation: {{processingPolicy}}
 
 Сделано (Ф0 + ядро Ф1):
 
-| Что                                                    | Где                                                                                | Проверка                                                   |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Контракт гейтов, ходов, сценария, состояния            | `packages/shared/src/constants/coachingSimulator.ts`, `types/coachingSimulator.ts` | `tsc`                                                      |
-| Миграция `0272`: поля сценария, таблица состояния, RLS | `apps/api/src/storage/migrations/0272_coaching_client_state.sql`                   | применена локально, `\d ai_mentor_client_states`           |
-| Детерминированный движок гейтов и регрессов            | `apps/api/src/ai/coaching/coaching-state-machine.ts`                               | 15 тестов                                                  |
-| Классификатор хода на правилах (en/ru/pl)              | `apps/api/src/ai/coaching/coaching-move-classifier.ts`                             | 11 тестов                                                  |
-| Блок состояния и фильтр фактов                         | `apps/api/src/ai/coaching/coaching-state-block.ts`                                 | 6 + 3 leak-теста                                           |
-| Оркестрация хода и идемпотентность                     | `apps/api/src/ai/coaching/coaching-state.service.ts`                               | 4 теста                                                    |
-| Промпт-шаблон состояния                                | `packages/prompts/src/templates/coaching-state-block.yaml`                         | рендер в тестах                                            |
-| Вставка в промпт                                       | `apps/api/src/ai/services/prompt.service.ts` (`buildPrompt`)                       | e2e: блок есть в собранном промпте                         |
-| Контент трёх пилотов                                   | `apps/api/src/seed/coaching/coaching-seed-data.ts`, `coaching-seed.ts`             | 3 урока в 3 тенантах, видны учащемуся через API            |
-| Сквозная проверка на реальной БД                       | `apps/api/src/ai/__tests__/coaching-state.e2e-spec.ts`                             | 5 тестов: состояние, идемпотентность, регресс, RLS, промпт |
+| Что                                                    | Где                                                                                 | Проверка                                                   |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Контракт гейтов, ходов, сценария, состояния            | `packages/shared/src/constants/coachingSimulator.ts`, `types/coachingSimulator.ts`  | `tsc`                                                      |
+| Миграция `0272`: поля сценария, таблица состояния, RLS | `apps/api/src/storage/migrations/0272_coaching_client_state.sql`                    | применена локально, `\d ai_mentor_client_states`           |
+| Детерминированный движок гейтов и регрессов            | `apps/api/src/ai/coaching/coaching-state-machine.ts`                                | 15 тестов                                                  |
+| Классификатор хода на правилах (en/ru/pl)              | `apps/api/src/ai/coaching/coaching-move-classifier.ts`                              | 11 тестов                                                  |
+| Блок состояния и фильтр фактов                         | `apps/api/src/ai/coaching/coaching-state-block.ts`                                  | 6 + 3 leak-теста                                           |
+| Оркестрация хода и идемпотентность                     | `apps/api/src/ai/coaching/coaching-state.service.ts`                                | 4 теста                                                    |
+| Промпт-шаблон состояния                                | `packages/prompts/src/templates/coaching-state-block.yaml`                          | рендер в тестах                                            |
+| Вставка в промпт                                       | `apps/api/src/ai/services/prompt.service.ts` (`buildPrompt`)                        | e2e: блок есть в собранном промпте                         |
+| Контент трёх пилотов                                   | `apps/api/src/seed/coaching/coaching-seed-data.ts`, `coaching-seed.ts`              | 3 урока в 3 тенантах, видны учащемуся через API            |
+| Сквозная проверка на реальной БД                       | `apps/api/src/ai/__tests__/coaching-state.e2e-spec.ts`                              | 5 тестов: состояние, идемпотентность, регресс, RLS, промпт |
+| Поле сценария в админке                                | `AiMentorConfiguration/fields/CoachingScenarioField.tsx` (+ схема, мапперы, i18n)   | 4 теста компонента, PUT через реальный API                 |
+| Серверный чек-лист сценария                            | `apps/api/src/lesson/ai-mentor-configuration/utils/coaching-scenario-validation.ts` | 8 тестов валидации                                         |
 
-Не сделано: админ-поля и остальные 7 архетипов (Ф2), рубрика и `criterion_kind` (Ф3), safety (Ф4),
-QA-харнесс на живой модели (Ф5), пилот (Ф6). Прогон живого диалога по-прежнему невозможен: в
+Не сделано: остальные 7 архетипов и превью сценария в админке (Ф2), рубрика и `criterion_kind`
+(Ф3), safety (Ф4), QA-харнесс на живой модели (Ф5), пилот (Ф6). Прогон живого диалога по-прежнему невозможен: в
 окружении нет ключа провайдера, поэтому проверка «ход → строка состояния → блок в промпте» сделана
 на реальной базе с подменённым RAG, без вызова модели.
 

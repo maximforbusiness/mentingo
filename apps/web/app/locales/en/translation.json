@@ -3801,6 +3801,16 @@
           "validation": {
             "required": "This field is required.",
             "configurationRequired": "Configure AI Mentor behavior before saving the lesson."
+          },
+          "coachingScenario": {
+            "label": "Coaching scenario",
+            "description": "Optional. Defines how much the client reveals and when. Without it the roleplay uses the prompt-only behaviour.",
+            "placeholder": "Paste the scenario JSON, or insert the example and edit it.",
+            "insertExample": "Insert example",
+            "clear": "Clear",
+            "invalidJson": "This is not valid JSON.",
+            "invalidShape": "The scenario does not match the expected shape. Compare it with the example.",
+            "factsSummary": "{{count}} facts, deepest gate: {{gate}}"
           }
         },
         "aiMentorGeneration": {
@@ -9248,7 +9258,16 @@
       "configurationNotFound": "The AI Mentor configuration was not found.",
       "invalidLessonType": "AI Mentor configuration is available only for AI Mentor lessons.",
       "invalidGraph": "The AI Mentor configuration is invalid.",
-      "typeMismatch": "The configured type does not match this lesson"
+      "typeMismatch": "The configured type does not match this lesson",
+      "coaching": {
+        "clientTextRequired": "Describe the client's opening, how they process information and their private interpretation.",
+        "factCount": "A client needs 3 to 5 facts.",
+        "factTextRequired": "Every fact needs text in at least one language.",
+        "duplicateFactId": "Fact identifiers must be unique and non-empty.",
+        "missingDeepFact": "Add at least one fact that opens only at the felt_safe gate or later.",
+        "missingGuardedFact": "Add at least one fact guarded against a coach move, so the client can withhold it.",
+        "innerMonologueLeak": "The private interpretation must not repeat the text of a fact."
+      }
     }
   },
   "assistant": {

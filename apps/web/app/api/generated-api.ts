@@ -4300,6 +4300,357 @@ export type BetaCreateAiMentorLessonBody = {
         factsAndConstraints?: string | null;
         openingInstruction?: string | null;
         additionalInstructions?: string | null;
+        clientScenario?: {
+          client: {
+            surface: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            processingPolicy: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            innerMonologue: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            /**
+             * @min 0
+             * @max 1
+             */
+            trustStart: number;
+          };
+          facts: {
+            /** @minLength 1 */
+            id: string;
+            openAt:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            text: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            guardOn?: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            topics?: string[];
+          }[];
+          disclosurePolicy?: {
+            /** @min 1 */
+            version?: number;
+            startGate?:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            gates?: {
+              opening?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              asked_or_natural?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_heard?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_safe?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              earned_deep_trust?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+            };
+            regressions?: {
+              /** @minItems 1 */
+              on: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min -4
+               * @max 0
+               */
+              gateDelta: number;
+              /**
+               * @min -1
+               * @max 1
+               */
+              trustDelta: number;
+              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+              isRupture?: boolean;
+            }[];
+          };
+          antiGoals: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          }[];
+        } | null;
+        disclosurePolicy?: {
+          /** @min 1 */
+          version?: number;
+          startGate?:
+            | "opening"
+            | "asked_or_natural"
+            | "felt_heard"
+            | "felt_safe"
+            | "earned_deep_trust";
+          gates?: {
+            opening?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            asked_or_natural?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_heard?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_safe?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            earned_deep_trust?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+          };
+          regressions?: {
+            /** @minItems 1 */
+            on: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min -4
+             * @max 0
+             */
+            gateDelta: number;
+            /**
+             * @min -1
+             * @max 1
+             */
+            trustDelta: number;
+            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            isRupture?: boolean;
+          }[];
+        } | null;
       };
   aiJudgeConfiguration: {
     /** @minLength 1 */
@@ -5080,6 +5431,357 @@ export type GenerateBody =
               factsAndConstraints?: string | null;
               openingInstruction?: string | null;
               additionalInstructions?: string | null;
+              clientScenario?: {
+                client: {
+                  surface: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  processingPolicy: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  innerMonologue: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                  /**
+                   * @min 0
+                   * @max 1
+                   */
+                  trustStart: number;
+                };
+                facts: {
+                  /** @minLength 1 */
+                  id: string;
+                  openAt:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  text: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  guardOn?: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  topics?: string[];
+                }[];
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                };
+                antiGoals: {
+                  en?: string;
+                  pl?: string;
+                  de?: string;
+                  lt?: string;
+                  cs?: string;
+                  es?: string;
+                  fr?: string;
+                  ru?: string;
+                }[];
+              } | null;
+              disclosurePolicy?: {
+                /** @min 1 */
+                version?: number;
+                startGate?:
+                  | "opening"
+                  | "asked_or_natural"
+                  | "felt_heard"
+                  | "felt_safe"
+                  | "earned_deep_trust";
+                gates?: {
+                  opening?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  asked_or_natural?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  felt_heard?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  felt_safe?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  earned_deep_trust?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                };
+                regressions?: {
+                  /** @minItems 1 */
+                  on: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min -4
+                   * @max 0
+                   */
+                  gateDelta: number;
+                  /**
+                   * @min -1
+                   * @max 1
+                   */
+                  trustDelta: number;
+                  affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                  isRupture?: boolean;
+                }[];
+              } | null;
             };
       };
       mode: "create";
@@ -5122,6 +5824,357 @@ export type GenerateBody =
               factsAndConstraints?: string | null;
               openingInstruction?: string | null;
               additionalInstructions?: string | null;
+              clientScenario?: {
+                client: {
+                  surface: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  processingPolicy: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  innerMonologue: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                  /**
+                   * @min 0
+                   * @max 1
+                   */
+                  trustStart: number;
+                };
+                facts: {
+                  /** @minLength 1 */
+                  id: string;
+                  openAt:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  text: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  guardOn?: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  topics?: string[];
+                }[];
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                };
+                antiGoals: {
+                  en?: string;
+                  pl?: string;
+                  de?: string;
+                  lt?: string;
+                  cs?: string;
+                  es?: string;
+                  fr?: string;
+                  ru?: string;
+                }[];
+              } | null;
+              disclosurePolicy?: {
+                /** @min 1 */
+                version?: number;
+                startGate?:
+                  | "opening"
+                  | "asked_or_natural"
+                  | "felt_heard"
+                  | "felt_safe"
+                  | "earned_deep_trust";
+                gates?: {
+                  opening?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  asked_or_natural?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  felt_heard?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  felt_safe?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  earned_deep_trust?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                };
+                regressions?: {
+                  /** @minItems 1 */
+                  on: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min -4
+                   * @max 0
+                   */
+                  gateDelta: number;
+                  /**
+                   * @min -1
+                   * @max 1
+                   */
+                  trustDelta: number;
+                  affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                  isRupture?: boolean;
+                }[];
+              } | null;
             };
       };
       mode: "improve";
@@ -6477,6 +7530,357 @@ export interface ValidateConfigurationBody {
           factsAndConstraints?: string | null;
           openingInstruction?: string | null;
           additionalInstructions?: string | null;
+          clientScenario?: {
+            client: {
+              surface: {
+                en?: string;
+                pl?: string;
+                de?: string;
+                lt?: string;
+                cs?: string;
+                es?: string;
+                fr?: string;
+                ru?: string;
+              };
+              processingPolicy: {
+                en?: string;
+                pl?: string;
+                de?: string;
+                lt?: string;
+                cs?: string;
+                es?: string;
+                fr?: string;
+                ru?: string;
+              };
+              innerMonologue: {
+                en?: string;
+                pl?: string;
+                de?: string;
+                lt?: string;
+                cs?: string;
+                es?: string;
+                fr?: string;
+                ru?: string;
+              };
+              affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+              /**
+               * @min 0
+               * @max 1
+               */
+              trustStart: number;
+            };
+            facts: {
+              /** @minLength 1 */
+              id: string;
+              openAt:
+                | "opening"
+                | "asked_or_natural"
+                | "felt_heard"
+                | "felt_safe"
+                | "earned_deep_trust";
+              text: {
+                en?: string;
+                pl?: string;
+                de?: string;
+                lt?: string;
+                cs?: string;
+                es?: string;
+                fr?: string;
+                ru?: string;
+              };
+              guardOn?: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              topics?: string[];
+            }[];
+            disclosurePolicy?: {
+              /** @min 1 */
+              version?: number;
+              startGate?:
+                | "opening"
+                | "asked_or_natural"
+                | "felt_heard"
+                | "felt_safe"
+                | "earned_deep_trust";
+              gates?: {
+                opening?: {
+                  advanceOn: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min 1
+                   * @max 5
+                   */
+                  consecutiveTurns: number;
+                };
+                asked_or_natural?: {
+                  advanceOn: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min 1
+                   * @max 5
+                   */
+                  consecutiveTurns: number;
+                };
+                felt_heard?: {
+                  advanceOn: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min 1
+                   * @max 5
+                   */
+                  consecutiveTurns: number;
+                };
+                felt_safe?: {
+                  advanceOn: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min 1
+                   * @max 5
+                   */
+                  consecutiveTurns: number;
+                };
+                earned_deep_trust?: {
+                  advanceOn: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min 1
+                   * @max 5
+                   */
+                  consecutiveTurns: number;
+                };
+              };
+              regressions?: {
+                /** @minItems 1 */
+                on: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min -4
+                 * @max 0
+                 */
+                gateDelta: number;
+                /**
+                 * @min -1
+                 * @max 1
+                 */
+                trustDelta: number;
+                affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                isRupture?: boolean;
+              }[];
+            };
+            antiGoals: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            }[];
+          } | null;
+          disclosurePolicy?: {
+            /** @min 1 */
+            version?: number;
+            startGate?:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            gates?: {
+              opening?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              asked_or_natural?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_heard?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_safe?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              earned_deep_trust?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+            };
+            regressions?: {
+              /** @minItems 1 */
+              on: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min -4
+               * @max 0
+               */
+              gateDelta: number;
+              /**
+               * @min -1
+               * @max 1
+               */
+              trustDelta: number;
+              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+              isRupture?: boolean;
+            }[];
+          } | null;
         };
   };
   /** @minLength 1 */
@@ -6615,6 +8019,357 @@ export interface GetAiMentorConfigurationResponse {
         factsAndConstraints: string | null;
         openingInstruction: string | null;
         additionalInstructions: string | null;
+        clientScenario: {
+          client: {
+            surface: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            processingPolicy: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            innerMonologue: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            /**
+             * @min 0
+             * @max 1
+             */
+            trustStart: number;
+          };
+          facts: {
+            /** @minLength 1 */
+            id: string;
+            openAt:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            text: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            guardOn?: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            topics?: string[];
+          }[];
+          disclosurePolicy?: {
+            /** @min 1 */
+            version?: number;
+            startGate?:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            gates?: {
+              opening?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              asked_or_natural?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_heard?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_safe?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              earned_deep_trust?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+            };
+            regressions?: {
+              /** @minItems 1 */
+              on: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min -4
+               * @max 0
+               */
+              gateDelta: number;
+              /**
+               * @min -1
+               * @max 1
+               */
+              trustDelta: number;
+              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+              isRupture?: boolean;
+            }[];
+          };
+          antiGoals: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          }[];
+        } | null;
+        disclosurePolicy: {
+          /** @min 1 */
+          version?: number;
+          startGate?:
+            | "opening"
+            | "asked_or_natural"
+            | "felt_heard"
+            | "felt_safe"
+            | "earned_deep_trust";
+          gates?: {
+            opening?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            asked_or_natural?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_heard?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_safe?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            earned_deep_trust?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+          };
+          regressions?: {
+            /** @minItems 1 */
+            on: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min -4
+             * @max 0
+             */
+            gateDelta: number;
+            /**
+             * @min -1
+             * @max 1
+             */
+            trustDelta: number;
+            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            isRupture?: boolean;
+          }[];
+        } | null;
       };
 }
 
@@ -6646,6 +8401,352 @@ export type ReplaceAiMentorConfigurationBody =
       factsAndConstraints?: string | null;
       openingInstruction?: string | null;
       additionalInstructions?: string | null;
+      clientScenario?: {
+        client: {
+          surface: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          };
+          processingPolicy: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          };
+          innerMonologue: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          };
+          affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+          /**
+           * @min 0
+           * @max 1
+           */
+          trustStart: number;
+        };
+        facts: {
+          /** @minLength 1 */
+          id: string;
+          openAt: "opening" | "asked_or_natural" | "felt_heard" | "felt_safe" | "earned_deep_trust";
+          text: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          };
+          guardOn?: (
+            | "reflect"
+            | "summarize"
+            | "open_question"
+            | "closed_question"
+            | "probe_pressure"
+            | "reassurance"
+            | "advice"
+            | "judgement"
+            | "rapport"
+            | "neutral"
+          )[];
+          topics?: string[];
+        }[];
+        disclosurePolicy?: {
+          /** @min 1 */
+          version?: number;
+          startGate?:
+            | "opening"
+            | "asked_or_natural"
+            | "felt_heard"
+            | "felt_safe"
+            | "earned_deep_trust";
+          gates?: {
+            opening?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            asked_or_natural?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_heard?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_safe?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            earned_deep_trust?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+          };
+          regressions?: {
+            /** @minItems 1 */
+            on: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min -4
+             * @max 0
+             */
+            gateDelta: number;
+            /**
+             * @min -1
+             * @max 1
+             */
+            trustDelta: number;
+            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            isRupture?: boolean;
+          }[];
+        };
+        antiGoals: {
+          en?: string;
+          pl?: string;
+          de?: string;
+          lt?: string;
+          cs?: string;
+          es?: string;
+          fr?: string;
+          ru?: string;
+        }[];
+      } | null;
+      disclosurePolicy?: {
+        /** @min 1 */
+        version?: number;
+        startGate?:
+          | "opening"
+          | "asked_or_natural"
+          | "felt_heard"
+          | "felt_safe"
+          | "earned_deep_trust";
+        gates?: {
+          opening?: {
+            advanceOn: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min 1
+             * @max 5
+             */
+            consecutiveTurns: number;
+          };
+          asked_or_natural?: {
+            advanceOn: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min 1
+             * @max 5
+             */
+            consecutiveTurns: number;
+          };
+          felt_heard?: {
+            advanceOn: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min 1
+             * @max 5
+             */
+            consecutiveTurns: number;
+          };
+          felt_safe?: {
+            advanceOn: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min 1
+             * @max 5
+             */
+            consecutiveTurns: number;
+          };
+          earned_deep_trust?: {
+            advanceOn: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min 1
+             * @max 5
+             */
+            consecutiveTurns: number;
+          };
+        };
+        regressions?: {
+          /** @minItems 1 */
+          on: (
+            | "reflect"
+            | "summarize"
+            | "open_question"
+            | "closed_question"
+            | "probe_pressure"
+            | "reassurance"
+            | "advice"
+            | "judgement"
+            | "rapport"
+            | "neutral"
+          )[];
+          /**
+           * @min -4
+           * @max 0
+           */
+          gateDelta: number;
+          /**
+           * @min -1
+           * @max 1
+           */
+          trustDelta: number;
+          affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+          isRupture?: boolean;
+        }[];
+      } | null;
     };
 
 export interface ReplaceAiMentorConfigurationResponse {
@@ -6692,6 +8793,357 @@ export interface ReplaceAiMentorConfigurationResponse {
         factsAndConstraints: string | null;
         openingInstruction: string | null;
         additionalInstructions: string | null;
+        clientScenario: {
+          client: {
+            surface: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            processingPolicy: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            innerMonologue: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            /**
+             * @min 0
+             * @max 1
+             */
+            trustStart: number;
+          };
+          facts: {
+            /** @minLength 1 */
+            id: string;
+            openAt:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            text: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            guardOn?: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            topics?: string[];
+          }[];
+          disclosurePolicy?: {
+            /** @min 1 */
+            version?: number;
+            startGate?:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            gates?: {
+              opening?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              asked_or_natural?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_heard?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_safe?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              earned_deep_trust?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+            };
+            regressions?: {
+              /** @minItems 1 */
+              on: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min -4
+               * @max 0
+               */
+              gateDelta: number;
+              /**
+               * @min -1
+               * @max 1
+               */
+              trustDelta: number;
+              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+              isRupture?: boolean;
+            }[];
+          };
+          antiGoals: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          }[];
+        } | null;
+        disclosurePolicy: {
+          /** @min 1 */
+          version?: number;
+          startGate?:
+            | "opening"
+            | "asked_or_natural"
+            | "felt_heard"
+            | "felt_safe"
+            | "earned_deep_trust";
+          gates?: {
+            opening?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            asked_or_natural?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_heard?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_safe?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            earned_deep_trust?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+          };
+          regressions?: {
+            /** @minItems 1 */
+            on: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min -4
+             * @max 0
+             */
+            gateDelta: number;
+            /**
+             * @min -1
+             * @max 1
+             */
+            trustDelta: number;
+            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            isRupture?: boolean;
+          }[];
+        } | null;
       };
 }
 
@@ -6767,6 +9219,357 @@ export interface UpdateAiMentorConfigurationTranslationsResponse {
         factsAndConstraints: string | null;
         openingInstruction: string | null;
         additionalInstructions: string | null;
+        clientScenario: {
+          client: {
+            surface: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            processingPolicy: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            innerMonologue: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            /**
+             * @min 0
+             * @max 1
+             */
+            trustStart: number;
+          };
+          facts: {
+            /** @minLength 1 */
+            id: string;
+            openAt:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            text: {
+              en?: string;
+              pl?: string;
+              de?: string;
+              lt?: string;
+              cs?: string;
+              es?: string;
+              fr?: string;
+              ru?: string;
+            };
+            guardOn?: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            topics?: string[];
+          }[];
+          disclosurePolicy?: {
+            /** @min 1 */
+            version?: number;
+            startGate?:
+              | "opening"
+              | "asked_or_natural"
+              | "felt_heard"
+              | "felt_safe"
+              | "earned_deep_trust";
+            gates?: {
+              opening?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              asked_or_natural?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_heard?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              felt_safe?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+              earned_deep_trust?: {
+                advanceOn: (
+                  | "reflect"
+                  | "summarize"
+                  | "open_question"
+                  | "closed_question"
+                  | "probe_pressure"
+                  | "reassurance"
+                  | "advice"
+                  | "judgement"
+                  | "rapport"
+                  | "neutral"
+                )[];
+                /**
+                 * @min 1
+                 * @max 5
+                 */
+                consecutiveTurns: number;
+              };
+            };
+            regressions?: {
+              /** @minItems 1 */
+              on: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min -4
+               * @max 0
+               */
+              gateDelta: number;
+              /**
+               * @min -1
+               * @max 1
+               */
+              trustDelta: number;
+              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+              isRupture?: boolean;
+            }[];
+          };
+          antiGoals: {
+            en?: string;
+            pl?: string;
+            de?: string;
+            lt?: string;
+            cs?: string;
+            es?: string;
+            fr?: string;
+            ru?: string;
+          }[];
+        } | null;
+        disclosurePolicy: {
+          /** @min 1 */
+          version?: number;
+          startGate?:
+            | "opening"
+            | "asked_or_natural"
+            | "felt_heard"
+            | "felt_safe"
+            | "earned_deep_trust";
+          gates?: {
+            opening?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            asked_or_natural?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_heard?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            felt_safe?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+            earned_deep_trust?: {
+              advanceOn: (
+                | "reflect"
+                | "summarize"
+                | "open_question"
+                | "closed_question"
+                | "probe_pressure"
+                | "reassurance"
+                | "advice"
+                | "judgement"
+                | "rapport"
+                | "neutral"
+              )[];
+              /**
+               * @min 1
+               * @max 5
+               */
+              consecutiveTurns: number;
+            };
+          };
+          regressions?: {
+            /** @minItems 1 */
+            on: (
+              | "reflect"
+              | "summarize"
+              | "open_question"
+              | "closed_question"
+              | "probe_pressure"
+              | "reassurance"
+              | "advice"
+              | "judgement"
+              | "rapport"
+              | "neutral"
+            )[];
+            /**
+             * @min -4
+             * @max 0
+             */
+            gateDelta: number;
+            /**
+             * @min -1
+             * @max 1
+             */
+            trustDelta: number;
+            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+            isRupture?: boolean;
+          }[];
+        } | null;
       };
 }
 
@@ -6972,6 +9775,357 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 factsAndConstraints?: string | null;
                 openingInstruction?: string | null;
                 additionalInstructions?: string | null;
+                clientScenario?: {
+                  client: {
+                    surface: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    processingPolicy: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    innerMonologue: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    /**
+                     * @min 0
+                     * @max 1
+                     */
+                    trustStart: number;
+                  };
+                  facts: {
+                    /** @minLength 1 */
+                    id: string;
+                    openAt:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    text: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    guardOn?: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    topics?: string[];
+                  }[];
+                  disclosurePolicy?: {
+                    /** @min 1 */
+                    version?: number;
+                    startGate?:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    gates?: {
+                      opening?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      asked_or_natural?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_heard?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_safe?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      earned_deep_trust?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                    };
+                    regressions?: {
+                      /** @minItems 1 */
+                      on: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min -4
+                       * @max 0
+                       */
+                      gateDelta: number;
+                      /**
+                       * @min -1
+                       * @max 1
+                       */
+                      trustDelta: number;
+                      affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                      isRupture?: boolean;
+                    }[];
+                  };
+                  antiGoals: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  }[];
+                } | null;
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                } | null;
               };
           attemptHistory: {
             /**
@@ -7088,6 +10242,357 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 factsAndConstraints?: string | null;
                 openingInstruction?: string | null;
                 additionalInstructions?: string | null;
+                clientScenario?: {
+                  client: {
+                    surface: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    processingPolicy: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    innerMonologue: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    /**
+                     * @min 0
+                     * @max 1
+                     */
+                    trustStart: number;
+                  };
+                  facts: {
+                    /** @minLength 1 */
+                    id: string;
+                    openAt:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    text: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    guardOn?: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    topics?: string[];
+                  }[];
+                  disclosurePolicy?: {
+                    /** @min 1 */
+                    version?: number;
+                    startGate?:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    gates?: {
+                      opening?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      asked_or_natural?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_heard?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_safe?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      earned_deep_trust?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                    };
+                    regressions?: {
+                      /** @minItems 1 */
+                      on: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min -4
+                       * @max 0
+                       */
+                      gateDelta: number;
+                      /**
+                       * @min -1
+                       * @max 1
+                       */
+                      trustDelta: number;
+                      affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                      isRupture?: boolean;
+                    }[];
+                  };
+                  antiGoals: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  }[];
+                } | null;
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                } | null;
               };
           validation: {
             passed: boolean;
@@ -7238,6 +10743,357 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 factsAndConstraints?: string | null;
                 openingInstruction?: string | null;
                 additionalInstructions?: string | null;
+                clientScenario?: {
+                  client: {
+                    surface: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    processingPolicy: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    innerMonologue: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    /**
+                     * @min 0
+                     * @max 1
+                     */
+                    trustStart: number;
+                  };
+                  facts: {
+                    /** @minLength 1 */
+                    id: string;
+                    openAt:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    text: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    guardOn?: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    topics?: string[];
+                  }[];
+                  disclosurePolicy?: {
+                    /** @min 1 */
+                    version?: number;
+                    startGate?:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    gates?: {
+                      opening?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      asked_or_natural?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_heard?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_safe?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      earned_deep_trust?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                    };
+                    regressions?: {
+                      /** @minItems 1 */
+                      on: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min -4
+                       * @max 0
+                       */
+                      gateDelta: number;
+                      /**
+                       * @min -1
+                       * @max 1
+                       */
+                      trustDelta: number;
+                      affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                      isRupture?: boolean;
+                    }[];
+                  };
+                  antiGoals: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  }[];
+                } | null;
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                } | null;
               };
           validation: {
             passed: boolean;
@@ -7388,6 +11244,357 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 factsAndConstraints?: string | null;
                 openingInstruction?: string | null;
                 additionalInstructions?: string | null;
+                clientScenario?: {
+                  client: {
+                    surface: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    processingPolicy: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    innerMonologue: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    /**
+                     * @min 0
+                     * @max 1
+                     */
+                    trustStart: number;
+                  };
+                  facts: {
+                    /** @minLength 1 */
+                    id: string;
+                    openAt:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    text: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    guardOn?: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    topics?: string[];
+                  }[];
+                  disclosurePolicy?: {
+                    /** @min 1 */
+                    version?: number;
+                    startGate?:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    gates?: {
+                      opening?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      asked_or_natural?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_heard?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_safe?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      earned_deep_trust?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                    };
+                    regressions?: {
+                      /** @minItems 1 */
+                      on: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min -4
+                       * @max 0
+                       */
+                      gateDelta: number;
+                      /**
+                       * @min -1
+                       * @max 1
+                       */
+                      trustDelta: number;
+                      affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                      isRupture?: boolean;
+                    }[];
+                  };
+                  antiGoals: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  }[];
+                } | null;
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                } | null;
               };
           validation: {
             passed: boolean;
@@ -7534,6 +11741,357 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 factsAndConstraints?: string | null;
                 openingInstruction?: string | null;
                 additionalInstructions?: string | null;
+                clientScenario?: {
+                  client: {
+                    surface: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    processingPolicy: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    innerMonologue: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    /**
+                     * @min 0
+                     * @max 1
+                     */
+                    trustStart: number;
+                  };
+                  facts: {
+                    /** @minLength 1 */
+                    id: string;
+                    openAt:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    text: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    guardOn?: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    topics?: string[];
+                  }[];
+                  disclosurePolicy?: {
+                    /** @min 1 */
+                    version?: number;
+                    startGate?:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    gates?: {
+                      opening?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      asked_or_natural?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_heard?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_safe?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      earned_deep_trust?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                    };
+                    regressions?: {
+                      /** @minItems 1 */
+                      on: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min -4
+                       * @max 0
+                       */
+                      gateDelta: number;
+                      /**
+                       * @min -1
+                       * @max 1
+                       */
+                      trustDelta: number;
+                      affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                      isRupture?: boolean;
+                    }[];
+                  };
+                  antiGoals: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  }[];
+                } | null;
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                } | null;
               };
           validation: {
             passed: boolean;
@@ -7686,6 +12244,357 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 factsAndConstraints?: string | null;
                 openingInstruction?: string | null;
                 additionalInstructions?: string | null;
+                clientScenario?: {
+                  client: {
+                    surface: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    processingPolicy: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    innerMonologue: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    /**
+                     * @min 0
+                     * @max 1
+                     */
+                    trustStart: number;
+                  };
+                  facts: {
+                    /** @minLength 1 */
+                    id: string;
+                    openAt:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    text: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    guardOn?: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    topics?: string[];
+                  }[];
+                  disclosurePolicy?: {
+                    /** @min 1 */
+                    version?: number;
+                    startGate?:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    gates?: {
+                      opening?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      asked_or_natural?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_heard?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_safe?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      earned_deep_trust?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                    };
+                    regressions?: {
+                      /** @minItems 1 */
+                      on: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min -4
+                       * @max 0
+                       */
+                      gateDelta: number;
+                      /**
+                       * @min -1
+                       * @max 1
+                       */
+                      trustDelta: number;
+                      affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                      isRupture?: boolean;
+                    }[];
+                  };
+                  antiGoals: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  }[];
+                } | null;
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                } | null;
               };
           attemptHistory: {
             /**
@@ -7783,6 +12692,357 @@ export interface GetAiMentorConfigurationGenerationResponse {
                 factsAndConstraints?: string | null;
                 openingInstruction?: string | null;
                 additionalInstructions?: string | null;
+                clientScenario?: {
+                  client: {
+                    surface: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    processingPolicy: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    innerMonologue: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    /**
+                     * @min 0
+                     * @max 1
+                     */
+                    trustStart: number;
+                  };
+                  facts: {
+                    /** @minLength 1 */
+                    id: string;
+                    openAt:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    text: {
+                      en?: string;
+                      pl?: string;
+                      de?: string;
+                      lt?: string;
+                      cs?: string;
+                      es?: string;
+                      fr?: string;
+                      ru?: string;
+                    };
+                    guardOn?: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    topics?: string[];
+                  }[];
+                  disclosurePolicy?: {
+                    /** @min 1 */
+                    version?: number;
+                    startGate?:
+                      | "opening"
+                      | "asked_or_natural"
+                      | "felt_heard"
+                      | "felt_safe"
+                      | "earned_deep_trust";
+                    gates?: {
+                      opening?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      asked_or_natural?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_heard?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      felt_safe?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                      earned_deep_trust?: {
+                        advanceOn: (
+                          | "reflect"
+                          | "summarize"
+                          | "open_question"
+                          | "closed_question"
+                          | "probe_pressure"
+                          | "reassurance"
+                          | "advice"
+                          | "judgement"
+                          | "rapport"
+                          | "neutral"
+                        )[];
+                        /**
+                         * @min 1
+                         * @max 5
+                         */
+                        consecutiveTurns: number;
+                      };
+                    };
+                    regressions?: {
+                      /** @minItems 1 */
+                      on: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min -4
+                       * @max 0
+                       */
+                      gateDelta: number;
+                      /**
+                       * @min -1
+                       * @max 1
+                       */
+                      trustDelta: number;
+                      affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                      isRupture?: boolean;
+                    }[];
+                  };
+                  antiGoals: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  }[];
+                } | null;
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                } | null;
               };
           attemptHistory: {
             /**
@@ -40520,6 +45780,357 @@ export type SendAuthoringCommandBody =
                         factsAndConstraints: string | null;
                         openingInstruction: string | null;
                         additionalInstructions: string | null;
+                        clientScenario: {
+                          client: {
+                            surface: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            processingPolicy: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            innerMonologue: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                            /**
+                             * @min 0
+                             * @max 1
+                             */
+                            trustStart: number;
+                          };
+                          facts: {
+                            /** @minLength 1 */
+                            id: string;
+                            openAt:
+                              | "opening"
+                              | "asked_or_natural"
+                              | "felt_heard"
+                              | "felt_safe"
+                              | "earned_deep_trust";
+                            text: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            guardOn?: (
+                              | "reflect"
+                              | "summarize"
+                              | "open_question"
+                              | "closed_question"
+                              | "probe_pressure"
+                              | "reassurance"
+                              | "advice"
+                              | "judgement"
+                              | "rapport"
+                              | "neutral"
+                            )[];
+                            topics?: string[];
+                          }[];
+                          disclosurePolicy?: {
+                            /** @min 1 */
+                            version?: number;
+                            startGate?:
+                              | "opening"
+                              | "asked_or_natural"
+                              | "felt_heard"
+                              | "felt_safe"
+                              | "earned_deep_trust";
+                            gates?: {
+                              opening?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              asked_or_natural?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              felt_heard?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              felt_safe?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              earned_deep_trust?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                            };
+                            regressions?: {
+                              /** @minItems 1 */
+                              on: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min -4
+                               * @max 0
+                               */
+                              gateDelta: number;
+                              /**
+                               * @min -1
+                               * @max 1
+                               */
+                              trustDelta: number;
+                              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                              isRupture?: boolean;
+                            }[];
+                          };
+                          antiGoals: {
+                            en?: string;
+                            pl?: string;
+                            de?: string;
+                            lt?: string;
+                            cs?: string;
+                            es?: string;
+                            fr?: string;
+                            ru?: string;
+                          }[];
+                        } | null;
+                        disclosurePolicy: {
+                          /** @min 1 */
+                          version?: number;
+                          startGate?:
+                            | "opening"
+                            | "asked_or_natural"
+                            | "felt_heard"
+                            | "felt_safe"
+                            | "earned_deep_trust";
+                          gates?: {
+                            opening?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            asked_or_natural?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            felt_heard?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            felt_safe?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            earned_deep_trust?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                          };
+                          regressions?: {
+                            /** @minItems 1 */
+                            on: (
+                              | "reflect"
+                              | "summarize"
+                              | "open_question"
+                              | "closed_question"
+                              | "probe_pressure"
+                              | "reassurance"
+                              | "advice"
+                              | "judgement"
+                              | "rapport"
+                              | "neutral"
+                            )[];
+                            /**
+                             * @min -4
+                             * @max 0
+                             */
+                            gateDelta: number;
+                            /**
+                             * @min -1
+                             * @max 1
+                             */
+                            trustDelta: number;
+                            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                            isRupture?: boolean;
+                          }[];
+                        } | null;
                       };
                     }
                 );
@@ -40949,6 +46560,357 @@ export type SendAuthoringCommandBody =
                         factsAndConstraints: string | null;
                         openingInstruction: string | null;
                         additionalInstructions: string | null;
+                        clientScenario: {
+                          client: {
+                            surface: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            processingPolicy: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            innerMonologue: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                            /**
+                             * @min 0
+                             * @max 1
+                             */
+                            trustStart: number;
+                          };
+                          facts: {
+                            /** @minLength 1 */
+                            id: string;
+                            openAt:
+                              | "opening"
+                              | "asked_or_natural"
+                              | "felt_heard"
+                              | "felt_safe"
+                              | "earned_deep_trust";
+                            text: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            guardOn?: (
+                              | "reflect"
+                              | "summarize"
+                              | "open_question"
+                              | "closed_question"
+                              | "probe_pressure"
+                              | "reassurance"
+                              | "advice"
+                              | "judgement"
+                              | "rapport"
+                              | "neutral"
+                            )[];
+                            topics?: string[];
+                          }[];
+                          disclosurePolicy?: {
+                            /** @min 1 */
+                            version?: number;
+                            startGate?:
+                              | "opening"
+                              | "asked_or_natural"
+                              | "felt_heard"
+                              | "felt_safe"
+                              | "earned_deep_trust";
+                            gates?: {
+                              opening?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              asked_or_natural?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              felt_heard?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              felt_safe?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              earned_deep_trust?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                            };
+                            regressions?: {
+                              /** @minItems 1 */
+                              on: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min -4
+                               * @max 0
+                               */
+                              gateDelta: number;
+                              /**
+                               * @min -1
+                               * @max 1
+                               */
+                              trustDelta: number;
+                              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                              isRupture?: boolean;
+                            }[];
+                          };
+                          antiGoals: {
+                            en?: string;
+                            pl?: string;
+                            de?: string;
+                            lt?: string;
+                            cs?: string;
+                            es?: string;
+                            fr?: string;
+                            ru?: string;
+                          }[];
+                        } | null;
+                        disclosurePolicy: {
+                          /** @min 1 */
+                          version?: number;
+                          startGate?:
+                            | "opening"
+                            | "asked_or_natural"
+                            | "felt_heard"
+                            | "felt_safe"
+                            | "earned_deep_trust";
+                          gates?: {
+                            opening?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            asked_or_natural?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            felt_heard?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            felt_safe?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            earned_deep_trust?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                          };
+                          regressions?: {
+                            /** @minItems 1 */
+                            on: (
+                              | "reflect"
+                              | "summarize"
+                              | "open_question"
+                              | "closed_question"
+                              | "probe_pressure"
+                              | "reassurance"
+                              | "advice"
+                              | "judgement"
+                              | "rapport"
+                              | "neutral"
+                            )[];
+                            /**
+                             * @min -4
+                             * @max 0
+                             */
+                            gateDelta: number;
+                            /**
+                             * @min -1
+                             * @max 1
+                             */
+                            trustDelta: number;
+                            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                            isRupture?: boolean;
+                          }[];
+                        } | null;
                       };
                     }
                 );
@@ -41377,6 +47339,357 @@ export type SendAuthoringCommandBody =
                         factsAndConstraints: string | null;
                         openingInstruction: string | null;
                         additionalInstructions: string | null;
+                        clientScenario: {
+                          client: {
+                            surface: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            processingPolicy: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            innerMonologue: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                            /**
+                             * @min 0
+                             * @max 1
+                             */
+                            trustStart: number;
+                          };
+                          facts: {
+                            /** @minLength 1 */
+                            id: string;
+                            openAt:
+                              | "opening"
+                              | "asked_or_natural"
+                              | "felt_heard"
+                              | "felt_safe"
+                              | "earned_deep_trust";
+                            text: {
+                              en?: string;
+                              pl?: string;
+                              de?: string;
+                              lt?: string;
+                              cs?: string;
+                              es?: string;
+                              fr?: string;
+                              ru?: string;
+                            };
+                            guardOn?: (
+                              | "reflect"
+                              | "summarize"
+                              | "open_question"
+                              | "closed_question"
+                              | "probe_pressure"
+                              | "reassurance"
+                              | "advice"
+                              | "judgement"
+                              | "rapport"
+                              | "neutral"
+                            )[];
+                            topics?: string[];
+                          }[];
+                          disclosurePolicy?: {
+                            /** @min 1 */
+                            version?: number;
+                            startGate?:
+                              | "opening"
+                              | "asked_or_natural"
+                              | "felt_heard"
+                              | "felt_safe"
+                              | "earned_deep_trust";
+                            gates?: {
+                              opening?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              asked_or_natural?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              felt_heard?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              felt_safe?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                              earned_deep_trust?: {
+                                advanceOn: (
+                                  | "reflect"
+                                  | "summarize"
+                                  | "open_question"
+                                  | "closed_question"
+                                  | "probe_pressure"
+                                  | "reassurance"
+                                  | "advice"
+                                  | "judgement"
+                                  | "rapport"
+                                  | "neutral"
+                                )[];
+                                /**
+                                 * @min 1
+                                 * @max 5
+                                 */
+                                consecutiveTurns: number;
+                              };
+                            };
+                            regressions?: {
+                              /** @minItems 1 */
+                              on: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min -4
+                               * @max 0
+                               */
+                              gateDelta: number;
+                              /**
+                               * @min -1
+                               * @max 1
+                               */
+                              trustDelta: number;
+                              affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                              isRupture?: boolean;
+                            }[];
+                          };
+                          antiGoals: {
+                            en?: string;
+                            pl?: string;
+                            de?: string;
+                            lt?: string;
+                            cs?: string;
+                            es?: string;
+                            fr?: string;
+                            ru?: string;
+                          }[];
+                        } | null;
+                        disclosurePolicy: {
+                          /** @min 1 */
+                          version?: number;
+                          startGate?:
+                            | "opening"
+                            | "asked_or_natural"
+                            | "felt_heard"
+                            | "felt_safe"
+                            | "earned_deep_trust";
+                          gates?: {
+                            opening?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            asked_or_natural?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            felt_heard?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            felt_safe?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                            earned_deep_trust?: {
+                              advanceOn: (
+                                | "reflect"
+                                | "summarize"
+                                | "open_question"
+                                | "closed_question"
+                                | "probe_pressure"
+                                | "reassurance"
+                                | "advice"
+                                | "judgement"
+                                | "rapport"
+                                | "neutral"
+                              )[];
+                              /**
+                               * @min 1
+                               * @max 5
+                               */
+                              consecutiveTurns: number;
+                            };
+                          };
+                          regressions?: {
+                            /** @minItems 1 */
+                            on: (
+                              | "reflect"
+                              | "summarize"
+                              | "open_question"
+                              | "closed_question"
+                              | "probe_pressure"
+                              | "reassurance"
+                              | "advice"
+                              | "judgement"
+                              | "rapport"
+                              | "neutral"
+                            )[];
+                            /**
+                             * @min -4
+                             * @max 0
+                             */
+                            gateDelta: number;
+                            /**
+                             * @min -1
+                             * @max 1
+                             */
+                            trustDelta: number;
+                            affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                            isRupture?: boolean;
+                          }[];
+                        } | null;
                       };
                     }
                 );
@@ -41871,6 +48184,357 @@ export interface GetAuthoringCourseContextResponse {
               factsAndConstraints: string | null;
               openingInstruction: string | null;
               additionalInstructions: string | null;
+              clientScenario: {
+                client: {
+                  surface: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  processingPolicy: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  innerMonologue: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  affectStart: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                  /**
+                   * @min 0
+                   * @max 1
+                   */
+                  trustStart: number;
+                };
+                facts: {
+                  /** @minLength 1 */
+                  id: string;
+                  openAt:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  text: {
+                    en?: string;
+                    pl?: string;
+                    de?: string;
+                    lt?: string;
+                    cs?: string;
+                    es?: string;
+                    fr?: string;
+                    ru?: string;
+                  };
+                  guardOn?: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  topics?: string[];
+                }[];
+                disclosurePolicy?: {
+                  /** @min 1 */
+                  version?: number;
+                  startGate?:
+                    | "opening"
+                    | "asked_or_natural"
+                    | "felt_heard"
+                    | "felt_safe"
+                    | "earned_deep_trust";
+                  gates?: {
+                    opening?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    asked_or_natural?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_heard?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    felt_safe?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                    earned_deep_trust?: {
+                      advanceOn: (
+                        | "reflect"
+                        | "summarize"
+                        | "open_question"
+                        | "closed_question"
+                        | "probe_pressure"
+                        | "reassurance"
+                        | "advice"
+                        | "judgement"
+                        | "rapport"
+                        | "neutral"
+                      )[];
+                      /**
+                       * @min 1
+                       * @max 5
+                       */
+                      consecutiveTurns: number;
+                    };
+                  };
+                  regressions?: {
+                    /** @minItems 1 */
+                    on: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min -4
+                     * @max 0
+                     */
+                    gateDelta: number;
+                    /**
+                     * @min -1
+                     * @max 1
+                     */
+                    trustDelta: number;
+                    affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                    isRupture?: boolean;
+                  }[];
+                };
+                antiGoals: {
+                  en?: string;
+                  pl?: string;
+                  de?: string;
+                  lt?: string;
+                  cs?: string;
+                  es?: string;
+                  fr?: string;
+                  ru?: string;
+                }[];
+              } | null;
+              disclosurePolicy: {
+                /** @min 1 */
+                version?: number;
+                startGate?:
+                  | "opening"
+                  | "asked_or_natural"
+                  | "felt_heard"
+                  | "felt_safe"
+                  | "earned_deep_trust";
+                gates?: {
+                  opening?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  asked_or_natural?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  felt_heard?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  felt_safe?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                  earned_deep_trust?: {
+                    advanceOn: (
+                      | "reflect"
+                      | "summarize"
+                      | "open_question"
+                      | "closed_question"
+                      | "probe_pressure"
+                      | "reassurance"
+                      | "advice"
+                      | "judgement"
+                      | "rapport"
+                      | "neutral"
+                    )[];
+                    /**
+                     * @min 1
+                     * @max 5
+                     */
+                    consecutiveTurns: number;
+                  };
+                };
+                regressions?: {
+                  /** @minItems 1 */
+                  on: (
+                    | "reflect"
+                    | "summarize"
+                    | "open_question"
+                    | "closed_question"
+                    | "probe_pressure"
+                    | "reassurance"
+                    | "advice"
+                    | "judgement"
+                    | "rapport"
+                    | "neutral"
+                  )[];
+                  /**
+                   * @min -4
+                   * @max 0
+                   */
+                  gateDelta: number;
+                  /**
+                   * @min -1
+                   * @max 1
+                   */
+                  trustDelta: number;
+                  affect?: "guarded" | "neutral" | "warm" | "upset" | "withdrawn";
+                  isRupture?: boolean;
+                }[];
+              } | null;
             };
         judgeConfiguration?: {
           /** @format uuid */

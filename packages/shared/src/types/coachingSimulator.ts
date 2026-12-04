@@ -33,14 +33,14 @@ export type CoachingScenarioClient = {
 
 /** Rule that allows the client to enter the gate it is declared under. */
 export type CoachingGateRule = {
-  advanceOn: readonly CoachingCoachMove[];
+  advanceOn: CoachingCoachMove[];
   /** Advancing turns in a row required before the gate opens. */
   consecutiveTurns: number;
 };
 
 /** How the client reacts when the coach makes a specific move. */
 export type CoachingRegressionRule = {
-  on: readonly CoachingCoachMove[];
+  on: CoachingCoachMove[];
   /** Negative values move the client back; 0 keeps the gate but may still cost trust. */
   gateDelta: number;
   trustDelta: number;
@@ -50,18 +50,18 @@ export type CoachingRegressionRule = {
 };
 
 export type CoachingDisclosurePolicy = {
-  version: number;
+  version?: number;
   startGate: CoachingDisclosureGate;
   gates: Partial<Record<CoachingDisclosureGate, CoachingGateRule>>;
-  regressions: readonly CoachingRegressionRule[];
+  regressions: CoachingRegressionRule[];
 };
 
 /** Authoring artifact for one client, stored on the roleplay configuration. */
 export type CoachingClientScenario = {
   client: CoachingScenarioClient;
   facts: CoachingScenarioFact[];
-  /** Partial override of `DEFAULT_COACHING_DISCLOSURE_POLICY`. */
-  disclosurePolicy: Partial<CoachingDisclosurePolicy>;
+  /** Partial override of `DEFAULT_COACHING_DISCLOSURE_POLICY`; absent means the defaults. */
+  disclosurePolicy?: Partial<CoachingDisclosurePolicy>;
   /** Behaviours the coach must avoid; used by the judge and by scenario validation. */
   antiGoals: LocalizedText[];
 };

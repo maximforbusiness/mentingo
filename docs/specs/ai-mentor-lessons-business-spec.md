@@ -38,7 +38,7 @@ AI-assisted authoring prepares reviewable Mentor behavior and completion-conditi
 - Show AI mentor result rows and read-only conversation previews in course statistics.
 - Support microphone entry and voice mentor actions when the relevant voice configuration is available.
 - Review the latest 12 conversation messages in voice mode, including earlier chat messages on entry, in a compact scroll area below the mentor orb.
-- (Designed, not yet exposed) Run a coaching-practice Roleplay whose client reveals information only as the coach earns it: the client's willingness gate, affect and trust are stored per conversation, and facts above the current gate are withheld from the model entirely. Design, architecture and plan: [`ai-coaching-simulator-design.md`](./ai-coaching-simulator-design.md). The engine and schema exist; no lesson carries a coaching scenario yet, so learner-visible behaviour is unchanged.
+- Run a coaching-practice Roleplay whose client reveals information only as the coach earns it: the client's willingness gate, affect and trust are stored per conversation, and facts above the current gate are withheld from the model entirely. Creators author the scenario in the Roleplay configuration dialog (JSON field with an insertable example, checked by the server against the authoring checklist); three pilot scenarios ship with `pnpm db:seed:coaching`. Design, architecture and plan: [`ai-coaching-simulator-design.md`](./ai-coaching-simulator-design.md). Learner-visible behaviour changes only for lessons that carry a scenario.
 
 ## End-User Value
 
