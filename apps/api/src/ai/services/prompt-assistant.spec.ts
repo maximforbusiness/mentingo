@@ -3,6 +3,7 @@ import { promptTemplates } from "@repo/prompts";
 
 import { PromptService } from "./prompt.service";
 
+import type { CoachingStateService } from "src/ai/coaching/coaching-state.service";
 import type { AiRepository } from "src/ai/repositories/ai.repository";
 import type { MessageService } from "src/ai/services/message.service";
 import type { RagService } from "src/ai/services/rag.service";
@@ -23,6 +24,9 @@ describe("Assistant managed prompts", () => {
       {} as TokenService,
       {} as RagService,
       {} as EnvService,
+      {
+        prepareTurn: jest.fn().mockResolvedValue(null),
+      } as unknown as CoachingStateService,
     );
     service.onModuleInit();
     const client = new LangfuseClient({

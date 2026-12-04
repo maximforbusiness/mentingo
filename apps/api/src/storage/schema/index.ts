@@ -35,6 +35,9 @@ import {
   CERTIFICATE_STATUSES,
   SUPPORTED_LANGUAGES,
   SUPPORT_SESSION_STATUSES,
+  type CoachingClientScenario,
+  type CoachingClientState,
+  type CoachingDisclosurePolicy,
   ANNOUNCEMENT_EMAIL_TEMPLATES,
   ANNOUNCEMENT_SOURCE_TYPES,
   ANNOUNCEMENT_STATUSES,
@@ -1065,6 +1068,10 @@ export const aiMentorRoleplayConfigurations = pgTable(
       .$type<AiMentorRoleplayDifficulty>()
       .notNull(),
     factsAndConstraints: jsonb("facts_and_constraints").$type<LocalizedText>(),
+    /** Authoring artifact for coaching practice: client persona, facts and what opens them. */
+    clientScenario: jsonb("client_scenario").$type<CoachingClientScenario>(),
+    /** Gate and regression rules; absent means the legacy prompt-only behaviour. */
+    disclosurePolicy: jsonb("disclosure_policy").$type<CoachingDisclosurePolicy>(),
     tenantId,
   },
   withTenantIdIndex("ai_mentor_roleplay_configurations"),
@@ -1136,6 +1143,26 @@ export const aiMentorPracticeSessions = pgTable(
       table.practiceDate,
     ),
     statusIdx: index("ai_mentor_practice_sessions_status_idx").on(table.tenantId, table.status),
+  })),
+);
+
+export const aiMentorClientStates = pgTable(
+  "ai_mentor_client_states",
+  {
+    ...id,
+    ...timestamps,
+    threadId: uuid("thread_id")
+      .notNull()
+      .references(() => aiMentorThreads.id, { onDelete: "cascade" }),
+    state: jsonb("state").$type<CoachingClientState>().notNull(),
+    /** Cached copy of the gate and affect for reporting without unpacking the state. */
+    gate: varchar("gate", { length: 32 }).notNull(),
+    affect: varchar("affect", { length: 32 }).notNull(),
+    turnIndex: integer("turn_index").notNull().default(0),
+    tenantId,
+  },
+  withTenantIdIndex("ai_mentor_client_states", (table) => ({
+    threadUniqueIdx: uniqueIndex("ai_mentor_client_states_thread_unique_idx").on(table.threadId),
   })),
 );
 

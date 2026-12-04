@@ -9,6 +9,7 @@ import { eq } from "drizzle-orm";
 import Handlebars from "handlebars";
 import { match } from "ts-pattern";
 
+import { CoachingStateService } from "src/ai/coaching/coaching-state.service";
 import { AiRepository } from "src/ai/repositories/ai.repository";
 import { MessageService } from "src/ai/services/message.service";
 import { RagService } from "src/ai/services/rag.service";
@@ -36,6 +37,7 @@ export class PromptService implements OnModuleInit {
     private readonly tokenService: TokenService,
     private readonly ragService: RagService,
     private readonly envService: EnvService,
+    private readonly coachingStateService: CoachingStateService,
   ) {}
 
   onModuleInit() {
@@ -169,6 +171,17 @@ export class PromptService implements OnModuleInit {
       });
     }
 
+    const coachingStateBlock = await this.buildCoachingStateBlock(threadId, content, tempMessageId);
+
+    if (coachingStateBlock) {
+      metaMessages.push({
+        id: "",
+        role: MESSAGE_ROLE.SYSTEM,
+        userName: null,
+        content: coachingStateBlock,
+      });
+    }
+
     history.unshift(...metaMessages);
 
     const { lessonId } = await this.aiRepository.findLessonIdByThreadId(threadId);
@@ -195,6 +208,29 @@ export class PromptService implements OnModuleInit {
       Object.values(LUMA_VOICE_TIMING_PRECISION).find((precision) => precision === value) ??
       LUMA_VOICE_TIMING_PRECISION.UNKNOWN
     );
+  }
+
+  /**
+   * Renders the disclosure state of a coaching client for the current turn.
+   *
+   * The block is appended as the last system message so the current gate and the facts the character
+   * may use sit closest to the learner's turn. Threads without a coaching scenario get nothing, which
+   * keeps every other roleplay and teacher lesson on the existing prompt path.
+   */
+  private async buildCoachingStateBlock(
+    threadId: UUIDType,
+    content: string,
+    tempMessageId?: string,
+  ) {
+    const preparation = await this.coachingStateService.prepareTurn({
+      threadId,
+      learnerMessage: content,
+      turnKey: tempMessageId,
+    });
+
+    if (!preparation) return null;
+
+    return this.loadPrompt("coachingStateBlock", preparation.variables);
   }
 
   async setSystemPrompt(data: ThreadOwnershipBody, mentorType?: AiMentorType) {

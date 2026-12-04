@@ -1905,6 +1905,13 @@
       "when": 1796224713745,
       "tag": "0271_live_creator_tenant_isolation",
       "breakpoints": true
+    },
+    {
+      "idx": 272,
+      "version": "7",
+      "when": 1796350619641,
+      "tag": "0272_coaching_client_state",
+      "breakpoints": true
     }
   ]
 }

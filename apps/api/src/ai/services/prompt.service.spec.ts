@@ -8,6 +8,7 @@ import {
 import { PromptService } from "src/ai/services/prompt.service";
 import { MESSAGE_ROLE } from "src/ai/utils/ai.type";
 
+import type { CoachingStateService } from "src/ai/coaching/coaching-state.service";
 import type { AiRepository } from "src/ai/repositories/ai.repository";
 import type { MessageService } from "src/ai/services/message.service";
 import type { RagService } from "src/ai/services/rag.service";
@@ -60,12 +61,16 @@ describe("PromptService learner-name personalization", () => {
     const envService = {
       getLumaConfigured: jest.fn().mockResolvedValue({ voiceTtsProvider: "cartesia" }),
     };
+    const coachingStateService = {
+      prepareTurn: jest.fn().mockResolvedValue(null),
+    };
     const service = new PromptService(
       aiRepository as unknown as AiRepository,
       messageService as unknown as MessageService,
       tokenService as unknown as TokenService,
       ragService as unknown as RagService,
       envService as unknown as EnvService,
+      coachingStateService as unknown as CoachingStateService,
     );
 
     service.onModuleInit();

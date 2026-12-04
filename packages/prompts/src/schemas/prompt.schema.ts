@@ -88,6 +88,16 @@ export const learnerNameAddonSchema = Type.Object({
   language: Type.String({ minLength: 1 }),
 });
 
+export const coachingStateBlockSchema = Type.Object({
+  affect: Type.String({ minLength: 1 }),
+  gate: Type.String({ minLength: 1 }),
+  depthLayer: Type.String({ minLength: 1 }),
+  allowedFacts: Type.String(),
+  withheldTopics: Type.String(),
+  innerMonologue: Type.String(),
+  processingPolicy: Type.String(),
+});
+
 export const aiJudgeConfigurationGeneratorBaseSchema = Type.Object(
   {
     language: Type.String({ minLength: 1 }),
@@ -147,6 +157,7 @@ export const PROMPT_MAP = {
   voiceMentorInterruptionPolicy: voiceMentorInterruptionPolicySchema,
   voiceMentorInterruptionEvent: voiceMentorInterruptionEventSchema,
   learnerNameAddon: learnerNameAddonSchema,
+  coachingStateBlock: coachingStateBlockSchema,
   aiJudgeConfigurationGeneratorBase: aiJudgeConfigurationGeneratorBaseSchema,
   aiJudgeConfigurationGeneratorCreate: aiJudgeConfigurationGeneratorModeSchema,
   aiJudgeConfigurationGeneratorImprove: aiJudgeConfigurationGeneratorModeSchema,

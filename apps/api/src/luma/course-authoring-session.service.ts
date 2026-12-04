@@ -25,10 +25,8 @@ import { CourseAuthoringContextService } from "./course-authoring-context.servic
 import { CourseAuthoringDraftContextService } from "./course-authoring-draft-context.service";
 import { CourseAuthoringDraftRepository } from "./course-authoring-draft.repository";
 import { toWireAuthoringOperation } from "./course-authoring-operation.mapper";
-import { LumaService } from "./luma.service";
 import { toLumaLanguage } from "./luma-language";
-
-import type { SupportedLanguages } from "@repo/shared";
+import { LumaService } from "./luma.service";
 import { authoringSourceUploadResponseSchema } from "./schema/course-authoring-application.schema";
 import {
   authoringSessionSchema,
@@ -46,6 +44,7 @@ import type {
   AuthoringSessionSummary,
 } from "./schema/course-authoring-session.schema";
 import type { AuthoringCourseContext } from "./schema/course-authoring.schema";
+import type { SupportedLanguages } from "@repo/shared";
 import type { Static, TSchema } from "@sinclair/typebox";
 import type { Pagination, UUIDType } from "src/common";
 import type { CurrentUserType } from "src/common/types/current-user.type";
