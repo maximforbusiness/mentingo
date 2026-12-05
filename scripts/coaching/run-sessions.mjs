@@ -14,7 +14,7 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import process from "node:process";
@@ -90,6 +90,7 @@ const SESSIONS = [
 const args = process.argv.slice(2);
 const only = valueOfFlag("--only");
 const useJudge = args.includes("--judge");
+const summaryOnly = args.includes("--summary");
 
 function valueOfFlag(flag) {
   const index = args.indexOf(flag);
@@ -265,6 +266,66 @@ function buildMarkdown(session, threadId, turns, judge) {
   return lines.join("\n");
 }
 
+/**
+ * Renders the trajectory table from the recorded state, so the document cannot drift away from the
+ * transcripts the way a hand-copied table does.
+ */
+function buildSummaryMarkdown(records) {
+  const order = SESSIONS.map((session) => session.key).filter((key) =>
+    records.some((record) => record.session === key),
+  );
+  const titleOf = (key) => SESSIONS.find((session) => session.key === key)?.title ?? key;
+  const cellsFor = (record, number) => {
+    const state = record.turns.find((turn) => turn.number === number)?.state;
+    if (!state) return "—";
+    return `${state.gate} / ${state.affect} / ${state.trust}`;
+  };
+
+  const header = ["| Ход |", ...order.map((key) => ` ${titleOf(key)} |`)].join("");
+  const divider = ["| --- |", ...order.map(() => " --- |")].join("");
+  const rows = [];
+  for (let number = 1; number <= 8; number += 1) {
+    const cells = order.map((key) =>
+      cellsFor(
+        records.find((record) => record.session === key),
+        number,
+      ),
+    );
+    rows.push(`| ${number} | ${cells.join(" | ")} |`);
+  }
+
+  const judgeRows = records.map((record) => {
+    const judge = record.judge?.body?.data;
+    if (!judge) return `| ${titleOf(record.session)} | судья не запускался | — | — |`;
+    const failed = judge.criteria
+      .filter((criterion) => criterion.maxScore === 1 && criterion.awardedScore === 0)
+      .map((criterion) => criterion.title)
+      .join(", ");
+    return `| ${titleOf(record.session)} | ${judge.score}/${judge.maxScore} (${judge.percentage} %) | ${
+      judge.passed ? "да" : "нет"
+    } | ${failed || "—"} |`;
+  });
+
+  return [
+    "# Живые прогоны пилотных сценариев",
+    "",
+    `Модель: ${process.env.OPENAI_MODEL ?? "по умолчанию"} через ${process.env.OPENAI_BASE_URL ?? "провайдера по умолчанию"}`,
+    "",
+    "Траектория состояния (`гейт / аффект / доверие` после хода):",
+    "",
+    header,
+    divider,
+    ...rows,
+    "",
+    "Судья:",
+    "",
+    "| Сценарий | Балл | Прошли | Проваленные обязательные критерии |",
+    "| --- | --- | --- | --- |",
+    ...judgeRows,
+    "",
+  ].join("\n");
+}
+
 function stateLine(state) {
   if (!state) return "- Состояние: не записано";
   return `- Состояние: гейт \`${state.gate}\`, аффект \`${state.affect}\`, ход ${state.turnIndex}, доверие ${state.trust}`;
@@ -336,13 +397,27 @@ async function runSession(session, cookie) {
 }
 
 async function main() {
+  const dayDirectory = path.join(OUT_DIR, new Date().toISOString().slice(0, 10));
+
+  if (summaryOnly) {
+    const records = SESSIONS.map((session) => path.join(dayDirectory, `${session.key}.json`))
+      .filter((file) => existsSync(file))
+      .map((file) => JSON.parse(readFileSync(file, "utf8")));
+    if (!records.length) throw new Error(`no recorded sessions in ${dayDirectory}`);
+    writeFileSync(path.join(dayDirectory, "summary.md"), buildSummaryMarkdown(records));
+    process.stdout.write(`summary: ${path.join(dayDirectory, "summary.md")}\n`);
+    return;
+  }
+
   const cookie = await login();
   const selected = only ? SESSIONS.filter((session) => session.key === only) : SESSIONS;
   if (!selected.length) throw new Error(`unknown session: ${only}`);
 
+  const records = [];
   for (const session of selected) {
     process.stdout.write(`${session.key}: ${session.title}\n`);
     const record = await runSession(session, cookie);
+    records.push(record);
     const last = record.turns.at(-1);
     process.stdout.write(
       `  итог: гейт ${last.state?.gate ?? "?"}, аффект ${last.state?.affect ?? "?"}, доверие ${last.state?.trust ?? "?"}\n`,
@@ -351,6 +426,8 @@ async function main() {
       process.stdout.write(`  судья: ${JSON.stringify(record.judge.body).slice(0, 400)}\n`);
     }
   }
+
+  writeFileSync(path.join(dayDirectory, "summary.md"), buildSummaryMarkdown(records));
 }
 
 main().catch((error) => {
