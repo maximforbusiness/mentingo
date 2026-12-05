@@ -6,13 +6,21 @@ export const SIMILARITY_THRESHOLD = 0.3;
 
 // The installed OpenAI adapter also needs forceReasoning for GPT-6 model IDs.
 export const AI_MENTOR_REASONING_EFFORT = "low";
+export const AI_JUDGE_REASONING_EFFORTS = ["minimal", "low", "medium", "high"] as const;
+
+export type AiJudgeReasoningEffort = (typeof AI_JUDGE_REASONING_EFFORTS)[number];
+
 /**
- * The judge deliberates heavily: on a 14-point rubric it spends about eight thousand reasoning tokens
- * per attempt, which is 64 % of the tokens and almost all of the cost.
+ * Provider-side reasoning effort for the judge, overridable through the environment.
  *
- * Measured on 2026-12-05 against deepseek-v4.1-flash: medium 8 252 reasoning tokens, low 8 011, with
- * the same rubric and transcript. The knob therefore buys nothing on this provider and stays as an
- * override for providers where it does; cheaper judging has to come from the contract and the call
- * count, not from the effort setting.
+ * The value is whitelisted because an unknown string is passed to the provider verbatim and fails
+ * every judgement, which would read as "the judge is broken" rather than "the setting is wrong".
  */
-export const AI_JUDGE_REASONING_EFFORT = process.env.AI_JUDGE_REASONING_EFFORT ?? "medium";
+export const resolveAiJudgeReasoningEffort = (
+  value: string | undefined,
+): AiJudgeReasoningEffort =>
+  AI_JUDGE_REASONING_EFFORTS.find((effort) => effort === value?.trim()) ?? "medium";
+
+export const AI_JUDGE_REASONING_EFFORT = resolveAiJudgeReasoningEffort(
+  process.env.AI_JUDGE_REASONING_EFFORT,
+);

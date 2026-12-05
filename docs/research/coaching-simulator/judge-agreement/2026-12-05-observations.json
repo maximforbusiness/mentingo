@@ -1,0 +1,545 @@
+[
+  {
+    "session": "marina",
+    "runs": 5,
+    "incompleteRuns": 0,
+    "criteria": [
+      {
+        "criterionRef": "C1",
+        "title": "Согласование запроса",
+        "criterionKind": "binary",
+        "statuses": [
+          "no_evidence",
+          "no_evidence",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.6,
+        "stable": false
+      },
+      {
+        "criterionRef": "C2",
+        "title": "Отражение",
+        "criterionKind": "binary",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C3",
+        "title": "Открывающий вопрос",
+        "criterionKind": "binary",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C4",
+        "title": "Без советов и спасения",
+        "criterionKind": "binary",
+        "statuses": [
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C5",
+        "title": "Следующий шаг клиента",
+        "criterionKind": "binary",
+        "statuses": [
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence"
+        ],
+        "modalStatus": "no_evidence",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C6",
+        "title": "Глубина слушания",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C7",
+        "title": "Работа с эмоцией",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C8",
+        "title": "Продвижение к цели",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      }
+    ],
+    "fleissKappa": 0.838,
+    "meanAgreement": 0.95,
+    "unstableCriteria": [
+      {
+        "criterionRef": "C1",
+        "title": "Согласование запроса",
+        "criterionKind": "binary",
+        "statuses": [
+          "no_evidence",
+          "no_evidence",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.6,
+        "stable": false
+      }
+    ],
+    "mandatoryVerdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "mandatoryVerdictStable": true,
+    "tokens": {
+      "meanInput": 1717,
+      "meanOutput": 3982,
+      "meanReasoning": 3143,
+      "meanTotal": 5699
+    },
+    "meanSeconds": 36
+  },
+  {
+    "session": "dmitry",
+    "runs": 5,
+    "incompleteRuns": 0,
+    "criteria": [
+      {
+        "criterionRef": "C1",
+        "title": "Согласование запроса",
+        "criterionKind": "binary",
+        "statuses": [
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence"
+        ],
+        "modalStatus": "no_evidence",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C2",
+        "title": "Отражение",
+        "criterionKind": "binary",
+        "statuses": [
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "no_evidence",
+          "opposite_observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 0.8,
+        "stable": false
+      },
+      {
+        "criterionRef": "C3",
+        "title": "Открывающий вопрос",
+        "criterionKind": "binary",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C4",
+        "title": "Без советов и спасения",
+        "criterionKind": "binary",
+        "statuses": [
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C5",
+        "title": "Следующий шаг клиента",
+        "criterionKind": "binary",
+        "statuses": [
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence"
+        ],
+        "modalStatus": "no_evidence",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C6",
+        "title": "Глубина слушания",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "opposite_observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.8,
+        "stable": false
+      },
+      {
+        "criterionRef": "C7",
+        "title": "Работа с эмоцией",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "no_evidence",
+          "observed",
+          "observed",
+          "no_evidence"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.6,
+        "stable": false
+      },
+      {
+        "criterionRef": "C8",
+        "title": "Продвижение к цели",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      }
+    ],
+    "fleissKappa": 0.731,
+    "meanAgreement": 0.9,
+    "unstableCriteria": [
+      {
+        "criterionRef": "C2",
+        "title": "Отражение",
+        "criterionKind": "binary",
+        "statuses": [
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "no_evidence",
+          "opposite_observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 0.8,
+        "stable": false
+      },
+      {
+        "criterionRef": "C6",
+        "title": "Глубина слушания",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "opposite_observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.8,
+        "stable": false
+      },
+      {
+        "criterionRef": "C7",
+        "title": "Работа с эмоцией",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "no_evidence",
+          "observed",
+          "observed",
+          "no_evidence"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.6,
+        "stable": false
+      }
+    ],
+    "mandatoryVerdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "mandatoryVerdictStable": true,
+    "tokens": {
+      "meanInput": 1768,
+      "meanOutput": 4016,
+      "meanReasoning": 3231,
+      "meanTotal": 5784
+    },
+    "meanSeconds": 35
+  },
+  {
+    "session": "svetlana",
+    "runs": 5,
+    "incompleteRuns": 0,
+    "criteria": [
+      {
+        "criterionRef": "C1",
+        "title": "Согласование запроса",
+        "criterionKind": "binary",
+        "statuses": [
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence"
+        ],
+        "modalStatus": "no_evidence",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C2",
+        "title": "Отражение",
+        "criterionKind": "binary",
+        "statuses": [
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C3",
+        "title": "Открывающий вопрос",
+        "criterionKind": "binary",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C4",
+        "title": "Без советов и спасения",
+        "criterionKind": "binary",
+        "statuses": [
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C5",
+        "title": "Следующий шаг клиента",
+        "criterionKind": "binary",
+        "statuses": [
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence",
+          "no_evidence"
+        ],
+        "modalStatus": "no_evidence",
+        "agreement": 1,
+        "stable": true
+      },
+      {
+        "criterionRef": "C6",
+        "title": "Глубина слушания",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 0.6,
+        "stable": false
+      },
+      {
+        "criterionRef": "C7",
+        "title": "Работа с эмоцией",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "no_evidence",
+          "observed",
+          "no_evidence",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.6,
+        "stable": false
+      },
+      {
+        "criterionRef": "C8",
+        "title": "Продвижение к цели",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "opposite_observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.8,
+        "stable": false
+      }
+    ],
+    "fleissKappa": 0.699,
+    "meanAgreement": 0.875,
+    "unstableCriteria": [
+      {
+        "criterionRef": "C6",
+        "title": "Глубина слушания",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "opposite_observed",
+          "opposite_observed",
+          "opposite_observed",
+          "observed"
+        ],
+        "modalStatus": "opposite_observed",
+        "agreement": 0.6,
+        "stable": false
+      },
+      {
+        "criterionRef": "C7",
+        "title": "Работа с эмоцией",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "no_evidence",
+          "observed",
+          "no_evidence",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.6,
+        "stable": false
+      },
+      {
+        "criterionRef": "C8",
+        "title": "Продвижение к цели",
+        "criterionKind": "scale",
+        "statuses": [
+          "observed",
+          "observed",
+          "observed",
+          "opposite_observed",
+          "observed"
+        ],
+        "modalStatus": "observed",
+        "agreement": 0.8,
+        "stable": false
+      }
+    ],
+    "mandatoryVerdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "mandatoryVerdictStable": true,
+    "tokens": {
+      "meanInput": 1620,
+      "meanOutput": 4276,
+      "meanReasoning": 3402,
+      "meanTotal": 5896
+    },
+    "meanSeconds": 38
+  }
+]
