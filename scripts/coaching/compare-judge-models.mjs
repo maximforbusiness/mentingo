@@ -306,7 +306,7 @@ async function judgeModel(model, sessions, threadsBySession) {
   };
 }
 
-function renderMarkdown(report, baseline) {
+function renderMarkdown(report, baseline, dataFile = `${report.date}.json`) {
   const lines = [
     `# Сравнение моделей-оценщиков (${report.date})${report.tag ? ` — ${report.tag}` : ""}`,
     "",
@@ -388,15 +388,15 @@ function renderMarkdown(report, baseline) {
     }
     // Runs matter: a kappa over two raters is not the same measurement as one over five, and averaging
     // them without saying so turns a broken model into a competitive one.
-    lines.push("| Стенограмма | прогонов | κ | согласие | нестабильных |");
-    lines.push("| --- | --- | --- | --- | --- |");
+    lines.push("| Стенограмма | прогонов | κ | согласие | нестабильных | ср. балл |");
+    lines.push("| --- | --- | --- | --- | --- | --- |");
     for (const session of result.sessions) {
       if (session.insufficientRuns) {
-        lines.push(`| ${session.session} | ${session.runs} | — | — | — |`);
+        lines.push(`| ${session.session} | ${session.runs} | — | — | — | — |`);
         continue;
       }
       lines.push(
-        `| ${session.session} | ${session.runs} | ${session.fleissKappa ?? "—"} | ${session.meanAgreement} | ${session.unstableCriteria} |`,
+        `| ${session.session} | ${session.runs} | ${session.fleissKappa ?? "—"} | ${session.meanAgreement} | ${session.unstableCriteria} | ${session.meanTotal ?? "—"} |`,
       );
     }
     lines.push("");
@@ -413,7 +413,7 @@ function renderMarkdown(report, baseline) {
     "  провал прогона, а не отдельная категория в κ: κ считается только по прогонам, прошедшим проверку",
     "  формы, и не выводится, если число рейтеров у критериев разошлось.",
     "",
-    `Отчёт сгенерирован \`scripts/coaching/compare-judge-models.mjs\`, машиночитаемые данные — \`${report.date}.json\`.`,
+    `Отчёт сгенерирован \`scripts/coaching/compare-judge-models.mjs\`, машиночитаемые данные — \`${dataFile}\`.`,
   );
 
   return lines.join("\n");
@@ -470,7 +470,7 @@ function recomputeFromReport(file) {
 
   writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
   const markdown = file.replace(/\.json$/, ".md");
-  writeFileSync(markdown, `${renderMarkdown(report)}\n`);
+  writeFileSync(markdown, `${renderMarkdown(report, undefined, path.basename(file))}\n`);
   process.stdout.write(`пересчитано: ${file}\nперерисовано: ${markdown}\n`);
 
   for (const result of report.results) {
