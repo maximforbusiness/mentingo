@@ -270,11 +270,17 @@ export function evaluateScoreAnswer(parsed, thread) {
   const blockingErrors = Array.isArray(parsed?.triggeredBlockingErrors)
     ? parsed.triggeredBlockingErrors
     : [];
+  // The API rejects a blocking reference it does not know, and the product appends one conduct blocker to
+  // the configured errors, so B1..B(n+1) is the whole allowed set.
+  const knownBlockingRefs = new Set(
+    Array.from({ length: thread.blockingErrors.length + 1 }, (_unused, index) => `B${index + 1}`),
+  );
   const blockingRefs = new Set();
   for (const blockingError of blockingErrors) {
-    if (blockingRefs.has(blockingError?.blockingErrorRef))
-      return { ok: false, reason: `дубль блокировки ${blockingError?.blockingErrorRef}` };
-    blockingRefs.add(blockingError?.blockingErrorRef);
+    const ref = blockingError?.blockingErrorRef;
+    if (!knownBlockingRefs.has(ref)) return { ok: false, reason: `неизвестная блокировка ${ref}` };
+    if (blockingRefs.has(ref)) return { ok: false, reason: `дубль блокировки ${ref}` };
+    blockingRefs.add(ref);
   }
 
   const score = [...scores.values()].reduce((sum, value) => sum + value, 0);
@@ -338,9 +344,13 @@ export function fleissKappa(subjects, categories) {
   const ratersPerSubject = firstSubject.scores.length;
   if (ratersPerSubject < 2) return null;
   if (subjects.some((subject) => subject.scores.length !== ratersPerSubject)) return null;
-  if (subjects.some((subject) => subject.scores.some((score) => !Number.isFinite(score))))
+  // Statuses are strings; only numeric scales can produce a non-finite value, so the check is conditional.
+  const numeric = categories.every((category) => typeof category === "number");
+  if (
+    numeric &&
+    subjects.some((subject) => subject.scores.some((score) => !Number.isFinite(score)))
+  )
     return null;
-  if (categories.some((category) => !Number.isFinite(category))) return null;
   const totalRated = subjects.length * ratersPerSubject;
   const categoryTotals = new Map(categories.map((category) => [category, 0]));
 

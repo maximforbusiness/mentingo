@@ -15,7 +15,7 @@
  *   node scripts/coaching/compare-judge-models.mjs --models pzp-gpt-6.2-sol --runs 5 --contract observations
  */
 
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 
@@ -49,6 +49,7 @@ const contract = flag("--contract", "score");
 const promptSource = flag("--prompt", contract === "score" ? "production" : "observations");
 const effort = flag("--effort", "medium");
 const onlySession = flag("--session");
+const fromReport = flag("--from-report");
 const SESSIONS_DIR =
   process.env.COACHING_OUT_DIR ?? "docs/research/coaching-simulator/sessions/2026-12-05";
 const OUT_DIR = process.env.COACHING_MODELS_DIR ?? "docs/research/coaching-simulator/judge-models";
@@ -387,7 +388,72 @@ function renderMarkdown(report, baseline) {
   return lines.join("\n");
 }
 
+/**
+ * Recomputes metrics from an already written report and rewrites it. The saved answers carry every status
+ * or score per criterion, so a correction to the agreement maths must never cost another paid run.
+ */
+function recomputeFromReport(file) {
+  const report = JSON.parse(readFileSync(file, "utf8"));
+
+  for (const result of report.results) {
+    result.sessions = result.sessions.map((session) => {
+      if (session.insufficientRuns) return session;
+
+      const runs = session.runs;
+      const criteria = session.criteria.map((criterion) => {
+        const values = criterion.scores;
+        const counts = new Map();
+        for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+        const [modalValue, modalCount] = [...counts.entries()].sort(
+          (left, right) => right[1] - left[1],
+        )[0] ?? [null, 0];
+
+        return {
+          ...criterion,
+          modalScore: modalValue,
+          agreement: runs > 0 ? modalCount / runs : 0,
+          distinctScores: counts.size,
+        };
+      });
+
+      const categories = [...new Set(criteria.flatMap((criterion) => criterion.scores))].sort();
+      const kappa = fleissKappa(criteria, categories);
+
+      return {
+        ...session,
+        criteria,
+        unstableCriteria: criteria.filter((criterion) => criterion.distinctScores > 1).length,
+        fleissKappa: kappa === null ? null : round(kappa),
+        meanAgreement: round(mean(criteria.map((criterion) => criterion.agreement))),
+      };
+    });
+
+    const kappas = result.sessions
+      .filter((session) => !session.insufficientRuns && session.fleissKappa !== null)
+      .map((session) => session.fleissKappa);
+
+    result.meanKappa = kappas.length ? round(mean(kappas)) : null;
+    result.minKappa = kappas.length ? Math.min(...kappas) : null;
+  }
+
+  writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
+  const markdown = file.replace(/\.json$/, ".md");
+  writeFileSync(markdown, `${renderMarkdown(report)}\n`);
+  process.stdout.write(`пересчитано: ${file}\nперерисовано: ${markdown}\n`);
+
+  for (const result of report.results) {
+    process.stdout.write(
+      `${result.model}: κ=${result.meanKappa ?? "—"} (min ${result.minKappa ?? "—"})\n`,
+    );
+  }
+}
+
 async function main() {
+  if (fromReport) {
+    recomputeFromReport(fromReport);
+    return;
+  }
+
   if (has("--probe")) {
     await probe();
     return;
