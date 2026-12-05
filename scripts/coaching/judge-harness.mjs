@@ -191,18 +191,35 @@ export async function requestJudge({
         throw new Error(`provider ${response.status}: ${message}`);
       }
 
-      const parsed = JSON.parse(body.choices[0].message.content);
+      // A model that answers with prose or XML instead of JSON is a broken judge, not a flaky connection:
+      // retrying it three times only multiplies the bill.
+      let parsed;
+      let parseError = null;
+      try {
+        parsed = JSON.parse(body.choices[0].message.content);
+      } catch (error) {
+        parsed = null;
+        parseError = `ответ не JSON: ${body.choices[0].message.content.slice(0, 80)}`;
+      }
+
       const usage = body.usage ?? {};
 
       return {
         model,
         parsed,
+        parseError,
         seconds: Math.round((Date.now() - startedAt) / 1000),
         usage: {
           input: usage.prompt_tokens ?? 0,
           output: usage.completion_tokens ?? 0,
           reasoning: usage.completion_tokens_details?.reasoning_tokens ?? 0,
           total: usage.total_tokens ?? 0,
+          // The proxy reports the price of the request itself: `list_cost` is what the call would cost at
+          // list price, `billing_source` says whose money paid for it (a subscription allowance or the
+          // account balance). Guessing a tariff by hand was both wrong and unnecessary.
+          cost: usage.opencode?.list_cost ?? null,
+          allowance: usage.opencode?.allowance ?? null,
+          billingSource: usage.opencode?.billing_source ?? null,
         },
       };
     } catch (error) {

@@ -50,6 +50,7 @@ const promptSource = flag("--prompt", contract === "score" ? "production" : "obs
 const effort = flag("--effort", "medium");
 const onlySession = flag("--session");
 const fromReport = flag("--from-report");
+const tag = flag("--tag");
 const SESSIONS_DIR =
   process.env.COACHING_OUT_DIR ?? "docs/research/coaching-simulator/sessions/2026-12-05";
 const OUT_DIR = process.env.COACHING_MODELS_DIR ?? "docs/research/coaching-simulator/judge-models";
@@ -179,8 +180,9 @@ async function judgeModel(model, sessions, threadsBySession) {
             contract,
             effort,
           });
-          const evaluation =
-            contract === "score"
+          const evaluation = response.parseError
+            ? { ok: false, reason: response.parseError }
+            : contract === "score"
               ? evaluateScoreAnswer(response.parsed, thread)
               : evaluateObservationAnswer(response.parsed, thread);
 
@@ -289,6 +291,14 @@ async function judgeModel(model, sessions, threadsBySession) {
       ? Math.round(mean(usable.map((result) => result.usage.reasoning)))
       : null,
     meanSystemChars: usable.length ? Math.round(mean(usable.map((r) => r.systemChars))) : null,
+    meanCost: usable.length
+      ? round(mean(usable.map((result) => result.usage.cost ?? 0)), 5)
+      : null,
+    totalCost: round(
+      results.reduce((sum, result) => sum + (result.usage?.cost ?? 0), 0),
+      5,
+    ),
+    billingSources: [...new Set(usable.map((result) => result.usage.billingSource).filter(Boolean))],
     meanKappa: kappas.length ? round(mean(kappas)) : null,
     minKappa: kappas.length ? Math.min(...kappas) : null,
     sessions: perSession,
@@ -298,7 +308,7 @@ async function judgeModel(model, sessions, threadsBySession) {
 
 function renderMarkdown(report, baseline) {
   const lines = [
-    `# Сравнение моделей-оценщиков (${report.date})`,
+    `# Сравнение моделей-оценщиков (${report.date})${report.tag ? ` — ${report.tag}` : ""}`,
     "",
     `Контракт: \`${report.contract}\`, промпт: \`${report.prompt}\`, прогонов на стенограмму: ${report.runs},`,
     `\`reasoning_effort\`: \`${report.effort}\`, стенограммы: ${report.sessions.join(", ")}.`,
@@ -306,8 +316,8 @@ function renderMarkdown(report, baseline) {
     "",
     "## Сводка",
     "",
-    "| Модель | средний κ | минимум κ | согласие | нестабильных | провалов | из них нарушили контракт | сек/вызов | токенов | reasoning |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| Модель | средний κ | минимум κ | согласие | нестабильных | провалов | нарушили контракт | сек/вызов | токенов | $ за вызов | $ всего |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   ];
 
   const rows = [...report.results].sort(
@@ -317,18 +327,20 @@ function renderMarkdown(report, baseline) {
     const usable = result.sessions.filter((session) => !session.insufficientRuns);
     if (!usable.length) {
       lines.push(
-        `| \`${result.model}\` | — | — | — | — | ${result.failed}/${result.runs * report.sessions.length} | ${result.contractViolations} | — | — | — |`,
+        `| \`${result.model}\` | — | — | — | — | ${result.failed}/${result.runs * report.sessions.length} | ${result.contractViolations} | — | — | — | ${result.totalCost ?? "—"} |`,
       );
       continue;
     }
     const agreement = round(mean(usable.map((session) => session.meanAgreement)));
     const unstable = usable.reduce((sum, session) => sum + session.unstableCriteria, 0);
+    const priceCell = (value) =>
+      result.totalCost > 0 ? value : "—";
     lines.push(
       `| \`${result.model}\` | ${result.meanKappa ?? "—"} | ${result.minKappa ?? "—"} | ${agreement} | ${unstable} | ${
         result.failed
       } | ${result.contractViolations} | ${result.meanSeconds ?? "—"} | ${result.meanTokens ?? "—"} | ${
-        result.meanReasoningTokens ?? "—"
-      } |`,
+        result.meanCost === null ? "—" : priceCell(result.meanCost)
+      } | ${priceCell(result.totalCost ?? 0)} |`,
     );
   }
 
@@ -349,6 +361,23 @@ function renderMarkdown(report, baseline) {
         lines.push(`  - ${count}× ${reason.replaceAll("\n", " ").slice(0, 200)}`);
       }
     }
+  }
+
+  const paid = report.results.filter((result) => (result.totalCost ?? 0) > 0);
+  const total = report.results.reduce((sum, result) => sum + (result.totalCost ?? 0), 0);
+  if (paid.length) {
+    lines.push(
+      "",
+      `Итого по прогону: **$${total.toFixed(4)}** (цены берутся из ответа провайдера, поле ` +
+        "`usage.opencode.list_cost`; `billing_source` указывает, чьи деньги списаны).",
+    );
+  } else {
+    lines.push(
+      "",
+      "Цену этих вызовов провайдер не сообщает: в ответе нет `usage.opencode.list_cost`, поэтому столбцы",
+      "стоимости пустые. Расход по этому маршруту виден только в балансе аккаунта у провайдера —",
+      "«0» здесь означал бы «бесплатно», а это неправда.",
+    );
   }
 
   lines.push("", "## По стенограммам", "");
@@ -490,12 +519,13 @@ async function main() {
     prompt: promptSource,
     effort,
     runs,
+    tag: tag ?? null,
     sessions: sessions.map((session) => session.key),
     results,
   };
 
   mkdirSync(OUT_DIR, { recursive: true });
-  const suffix = contract === "score" ? "" : `-${contract}`;
+  const suffix = `${contract === "score" ? "" : `-${contract}`}${tag ? `-${tag}` : ""}`;
   writeFileSync(`${OUT_DIR}/${date}${suffix}.json`, `${JSON.stringify(report, null, 2)}\n`);
   writeFileSync(`${OUT_DIR}/${date}${suffix}.md`, `${renderMarkdown(report)}\n`);
   process.stdout.write(`\nотчёт: ${OUT_DIR}/${date}${suffix}.md\n`);
