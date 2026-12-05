@@ -115,6 +115,11 @@ const responseAiJudgeBlockingErrorSchema = Type.Object({
   learnerSafeFeedback: Type.String(),
 });
 
+const responseAiJudgeFailedMandatoryCriterionSchema = Type.Object({
+  criterionId: UUIDSchema,
+  title: Type.String(),
+});
+
 export const responseAiJudgeJudgementSchema = Type.Object({
   passed: Type.Boolean(),
   minScore: Type.Integer(),
@@ -123,6 +128,7 @@ export const responseAiJudgeJudgementSchema = Type.Object({
   percentage: Type.Integer(),
   criteria: Type.Array(responseAiJudgeCriterionSchema),
   blockingErrors: Type.Array(responseAiJudgeBlockingErrorSchema),
+  failedMandatoryCriteria: Type.Array(responseAiJudgeFailedMandatoryCriterionSchema),
 });
 
 export const threadOwnershipSchema = Type.Object({
@@ -138,6 +144,7 @@ export const responseJudgeSchema = Type.Object({
   percentage: Type.Integer(),
   criteria: Type.Array(responseAiJudgeCriterionSchema),
   blockingErrors: Type.Array(responseAiJudgeBlockingErrorSchema),
+  failedMandatoryCriteria: Type.Array(responseAiJudgeFailedMandatoryCriterionSchema),
 });
 
 export const streamChatSchema = Type.Object({

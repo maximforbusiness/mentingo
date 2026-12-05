@@ -77,6 +77,13 @@ export type EvaluatedAiJudgeResult = {
   passed: boolean;
   criteria: EvaluatedAiJudgeCriterion[];
   blockingErrors: EvaluatedAiJudgeBlockingError[];
+  /** Mandatory criteria that were not met; a non-empty list fails the attempt on its own. */
+  failedMandatoryCriteria: EvaluatedAiJudgeFailedMandatoryCriterion[];
+};
+
+export type EvaluatedAiJudgeFailedMandatoryCriterion = {
+  criterionId: string;
+  title: string;
 };
 
 export type AiJudgePublicResult = EvaluatedAiJudgeResult;

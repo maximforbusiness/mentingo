@@ -29,6 +29,7 @@ const practiceSession = (blockingErrorId: string | null) => ({
         learnerSafeFeedback: "You insulted the client.",
       },
     ],
+    failedMandatoryCriteria: [],
   },
   status: Object.values(AI_MENTOR_PRACTICE_STATUSES)[0],
   errorCode: null,

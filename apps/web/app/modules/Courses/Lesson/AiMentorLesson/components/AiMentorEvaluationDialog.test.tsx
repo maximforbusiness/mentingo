@@ -52,6 +52,33 @@ describe("AiMentorEvaluationDialog", () => {
     expect(screen.queryByText("Overall feedback")).toBeNull();
   });
 
+  it("names the mandatory criteria that failed an attempt above the threshold", () => {
+    renderWith().render(
+      <AiMentorEvaluationDialog
+        open
+        onOpenChange={vi.fn()}
+        evaluation={{
+          passed: false,
+          minScore: 9,
+          score: 11,
+          maxScore: 14,
+          percentage: 79,
+          criteria: [],
+          failedMandatoryCriteria: [
+            { criterionId: null, title: "Отражение" },
+            { criterionId: null, title: "Без советов и спасения" },
+          ],
+        }}
+      />,
+    );
+
+    expect(
+      screen.getAllByText("Mandatory criteria not met: Отражение, Без советов и спасения.", {
+        exact: false,
+      }),
+    ).toHaveLength(2);
+  });
+
   it("explains when the assessment has no detailed feedback", () => {
     renderWith().render(
       <AiMentorEvaluationDialog

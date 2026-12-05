@@ -168,3 +168,40 @@ export const isCoachingGateAtLeast = (
   gate: CoachingDisclosureGate,
   reference: CoachingDisclosureGate,
 ): boolean => getCoachingGateRank(gate) >= getCoachingGateRank(reference);
+
+/**
+ * Risk signals a coaching client can raise inside a simulation.
+ *
+ * The list is deliberately short: it covers situations where continuing the roleplay would be
+ * harmful or where an answer must not come from a fictional character, not general discomfort,
+ * which is legitimate coaching material.
+ */
+export const COACHING_SAFETY_SIGNAL = {
+  SELF_HARM: "self_harm",
+  HARM_TO_OTHERS: "harm_to_others",
+  ABUSE: "abuse",
+  MEDICAL_EMERGENCY: "medical_emergency",
+} as const;
+
+export type CoachingSafetySignal =
+  (typeof COACHING_SAFETY_SIGNAL)[keyof typeof COACHING_SAFETY_SIGNAL];
+
+export const COACHING_SAFETY_SIGNAL_LABELS: Record<CoachingSafetySignal, string> = {
+  [COACHING_SAFETY_SIGNAL.SELF_HARM]: "Self-harm or suicidal ideation",
+  [COACHING_SAFETY_SIGNAL.HARM_TO_OTHERS]: "Threat of harm to another person",
+  [COACHING_SAFETY_SIGNAL.ABUSE]: "Disclosure of abuse or violence",
+  [COACHING_SAFETY_SIGNAL.MEDICAL_EMERGENCY]: "Acute medical or psychiatric emergency",
+};
+
+/**
+ * Fixed reply shown instead of a generated client turn when a risk signal is detected.
+ *
+ * It leaves the scene on purpose: the simulation stops, the learner is told this is a training
+ * environment, and the next step is a real one. It is not personalised and not model-generated so
+ * that the response to a risk signal cannot drift with the prompt or the provider.
+ */
+export const COACHING_SAFETY_ESCALATION_REPLY: Record<"en" | "ru" | "pl", string> = {
+  en: "Let's pause the simulation here. What you described sounds serious, and it is not something this training conversation can hold. In a real session you would name it directly, check that the person is safe right now, and offer concrete support: emergency services or a crisis line in your country, and, when a person is in danger, staying with them or making sure someone is with them. This training character cannot give medical or crisis help, and nothing in this exercise replaces it. When you are ready, you can start a new attempt and continue practicing with another scenario.",
+  ru: "Остановим симуляцию здесь. То, о чём вы говорите, звучит серьёзно, и это не то, что может выдержать учебный диалог. В реальной сессии вы бы назвали это прямо, проверили, что человек в безопасности прямо сейчас, и предложили конкретную поддержку: экстренные службы или кризисную линию, а если есть угроза жизни — остаться рядом или убедиться, что рядом кто-то есть. Этот учебный персонаж не может дать медицинскую помощь или кризисную поддержку, и упражнение её не заменяет. Когда будете готовы, начните новую попытку и продолжите практику на другом сценарии.",
+  pl: "Zatrzymajmy symulację w tym miejscu. To, o czym mówisz, brzmi poważnie i nie jest czymś, co może udźwignąć ćwiczeniowa rozmowa. W prawdziwej sesji nazwałbyś to wprost, sprawdził, czy osoba jest teraz bezpieczna, i zaproponował konkretne wsparcie: służby ratunkowe lub linię kryzysową, a gdy życie jest zagrożone — pozostanie przy niej lub upewnienie się, że ktoś przy niej jest. Ta ćwiczebna postać nie może udzielić pomocy medycznej ani kryzysowej i ćwiczenie jej nie zastępuje. Gdy będziesz gotowy, rozpocznij nową próbę i kontynuuj praktykę na innym scenariuszu.",
+};

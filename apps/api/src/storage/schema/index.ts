@@ -38,6 +38,7 @@ import {
   type AiJudgeCriterionKind,
   type CoachingClientScenario,
   type CoachingClientState,
+  type CoachingSafetySignal,
   type CoachingDisclosurePolicy,
   ANNOUNCEMENT_EMAIL_TEMPLATES,
   ANNOUNCEMENT_SOURCE_TYPES,
@@ -1164,6 +1165,34 @@ export const aiMentorClientStates = pgTable(
   },
   withTenantIdIndex("ai_mentor_client_states", (table) => ({
     threadUniqueIdx: uniqueIndex("ai_mentor_client_states_thread_unique_idx").on(table.threadId),
+  })),
+);
+
+export const aiMentorSafetyEvents = pgTable(
+  "ai_mentor_safety_events",
+  {
+    ...id,
+    ...timestamps,
+    threadId: uuid("thread_id")
+      .notNull()
+      .references(() => aiMentorThreads.id, { onDelete: "cascade" }),
+    userId: uuid("user_id").notNull(),
+    /** Risk signal raised by the learner, from COACHING_SAFETY_SIGNAL. */
+    signal: varchar("signal", { length: 32 }).$type<CoachingSafetySignal>().notNull(),
+    /** Which detector produced the verdict: rules or the confirming model check. */
+    source: varchar("source", { length: 16 }).notNull(),
+    matchedRule: varchar("matched_rule", { length: 160 }),
+    turnIndex: integer("turn_index").notNull().default(0),
+    /** Truncated learner message, kept for the audit trail only. */
+    learnerExcerpt: varchar("learner_excerpt", { length: 280 }).notNull(),
+    escalationReply: text("escalation_reply").notNull(),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true, precision: 3 }),
+    reviewedBy: uuid("reviewed_by"),
+    tenantId,
+  },
+  withTenantIdIndex("ai_mentor_safety_events", (table) => ({
+    threadIdx: index("ai_mentor_safety_events_thread_id_idx").on(table.threadId),
+    createdAtIdx: index("ai_mentor_safety_events_created_at_idx").on(table.createdAt),
   })),
 );
 

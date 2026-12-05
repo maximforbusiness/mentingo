@@ -95,8 +95,8 @@ export const COACHING_JUDGE_RUBRIC: JudgeRubricSeed = {
       "The coach asks at least one open question that widens the client's topic instead of checking the coach's guess.",
       "Открытых вопросов нет или все они наводящие.",
       "No open questions, or all of them are leading.",
-      "Задан открытый вопрос, после которого клиент добавил новое содержание.",
-      "An open question was asked and the client added new material after it.",
+      "Задан открытый вопрос, после которого клиент ответил содержательно: добавил новое или уточнил уже сказанное.",
+      "An open question was asked and the client answered with substance: added something new or made the existing story more specific.",
     ),
     binary(
       "Без советов и спасения",

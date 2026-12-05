@@ -58,6 +58,7 @@ describe("evaluateAiJudgeResult", () => {
         },
       ],
       blockingErrors: [],
+      failedMandatoryCriteria: [],
     });
   });
 

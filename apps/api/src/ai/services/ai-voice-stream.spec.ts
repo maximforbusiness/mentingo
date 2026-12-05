@@ -45,6 +45,7 @@ describe("Voice stream persistence", () => {
         {} as never,
         {} as never,
         {} as never,
+        { checkLearnerMessage: jest.fn().mockResolvedValue(null) } as never,
       );
       const result = await service.streamMessage(
         {

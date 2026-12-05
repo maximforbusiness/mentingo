@@ -46,6 +46,7 @@ it("forwards partial sentence JSON through the Core voice service before the pro
     {} as never,
     {} as never,
     {} as never,
+    { checkLearnerMessage: jest.fn().mockResolvedValue(null) } as never,
   );
   try {
     const result: AiCoreMentorStreamResult = await service["streamCoreMentorChat"]({

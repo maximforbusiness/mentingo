@@ -99,6 +99,7 @@ describe("JudgeService blocking-error verification", () => {
     expect(result.data).toMatchObject({
       passed: true,
       blockingErrors: [],
+      failedMandatoryCriteria: [],
     });
     expect(result.rubric).toEqual(rubric);
     expect(persist).not.toHaveBeenCalled();
@@ -210,6 +211,7 @@ describe("JudgeService blocking-error verification", () => {
       percentage: 100,
       passed: false,
       criteria: [],
+      failedMandatoryCriteria: [],
       blockingErrors: [
         {
           blockingErrorId: MENTOR_CONDUCT_BLOCKING_ERROR.id,

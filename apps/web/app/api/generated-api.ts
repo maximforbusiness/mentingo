@@ -4672,6 +4672,7 @@ export type BetaCreateAiMentorLessonBody = {
        * @max 5
        */
       maxScore: number;
+      criterionKind?: "binary" | "scale";
       /** @minItems 1 */
       scoreGuidance: {
         /** @format uuid */
@@ -4682,7 +4683,6 @@ export type BetaCreateAiMentorLessonBody = {
         description: string;
         example?: string | null;
       }[];
-      criterionKind?: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -5220,6 +5220,7 @@ export interface GetConfigurationResponse {
        * @max 5
        */
       maxScore: number;
+      criterionKind: "binary" | "scale";
       scoreGuidance: {
         /** @format uuid */
         id: string;
@@ -5228,7 +5229,6 @@ export interface GetConfigurationResponse {
         description: string;
         example: string | null;
       }[];
-      criterionKind: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -5261,6 +5261,7 @@ export interface ReplaceConfigurationBody {
      * @max 5
      */
     maxScore: number;
+    criterionKind?: "binary" | "scale";
     /** @minItems 1 */
     scoreGuidance: {
       /** @format uuid */
@@ -5271,7 +5272,6 @@ export interface ReplaceConfigurationBody {
       description: string;
       example?: string | null;
     }[];
-    criterionKind?: "binary" | "scale";
   }[];
   blockingErrors: {
     /** @format uuid */
@@ -5306,6 +5306,7 @@ export interface ReplaceConfigurationResponse {
        * @max 5
        */
       maxScore: number;
+      criterionKind: "binary" | "scale";
       scoreGuidance: {
         /** @format uuid */
         id: string;
@@ -5314,7 +5315,6 @@ export interface ReplaceConfigurationResponse {
         description: string;
         example: string | null;
       }[];
-      criterionKind: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -5378,6 +5378,7 @@ export interface UpdateTranslationsResponse {
        * @max 5
        */
       maxScore: number;
+      criterionKind: "binary" | "scale";
       scoreGuidance: {
         /** @format uuid */
         id: string;
@@ -5386,7 +5387,6 @@ export interface UpdateTranslationsResponse {
         description: string;
         example: string | null;
       }[];
-      criterionKind: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -6207,6 +6207,7 @@ export type GenerateBody =
            * @max 5
            */
           maxScore: number;
+          criterionKind?: "binary" | "scale";
           /** @minItems 1 */
           scoreGuidance: {
             /** @format uuid */
@@ -6217,7 +6218,6 @@ export type GenerateBody =
             description: string;
             example?: string | null;
           }[];
-          criterionKind?: "binary" | "scale";
         }[];
         blockingErrors: {
           /** @format uuid */
@@ -6395,6 +6395,7 @@ export interface GetGenerationResponse {
                * @max 5
                */
               maxScore: number;
+              criterionKind?: "binary" | "scale";
               /** @minItems 1 */
               scoreGuidance: {
                 /** @format uuid */
@@ -6405,7 +6406,6 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
-              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -6534,6 +6534,7 @@ export interface GetGenerationResponse {
                * @max 5
                */
               maxScore: number;
+              criterionKind?: "binary" | "scale";
               /** @minItems 1 */
               scoreGuidance: {
                 /** @format uuid */
@@ -6544,7 +6545,6 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
-              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -6720,6 +6720,7 @@ export interface GetGenerationResponse {
                * @max 5
                */
               maxScore: number;
+              criterionKind?: "binary" | "scale";
               /** @minItems 1 */
               scoreGuidance: {
                 /** @format uuid */
@@ -6730,7 +6731,6 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
-              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -6906,6 +6906,7 @@ export interface GetGenerationResponse {
                * @max 5
                */
               maxScore: number;
+              criterionKind?: "binary" | "scale";
               /** @minItems 1 */
               scoreGuidance: {
                 /** @format uuid */
@@ -6916,7 +6917,6 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
-              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7088,6 +7088,7 @@ export interface GetGenerationResponse {
                * @max 5
                */
               maxScore: number;
+              criterionKind?: "binary" | "scale";
               /** @minItems 1 */
               scoreGuidance: {
                 /** @format uuid */
@@ -7098,7 +7099,6 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
-              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7276,6 +7276,7 @@ export interface GetGenerationResponse {
                * @max 5
                */
               maxScore: number;
+              criterionKind?: "binary" | "scale";
               /** @minItems 1 */
               scoreGuidance: {
                 /** @format uuid */
@@ -7286,7 +7287,6 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
-              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7396,6 +7396,7 @@ export interface GetGenerationResponse {
                * @max 5
                */
               maxScore: number;
+              criterionKind?: "binary" | "scale";
               /** @minItems 1 */
               scoreGuidance: {
                 /** @format uuid */
@@ -7406,7 +7407,6 @@ export interface GetGenerationResponse {
                 description: string;
                 example?: string | null;
               }[];
-              criterionKind?: "binary" | "scale";
             }[];
             blockingErrors: {
               /** @format uuid */
@@ -7918,6 +7918,7 @@ export interface ValidateConfigurationBody {
        * @max 5
        */
       maxScore: number;
+      criterionKind?: "binary" | "scale";
       /** @minItems 1 */
       scoreGuidance: {
         /** @format uuid */
@@ -7928,7 +7929,6 @@ export interface ValidateConfigurationBody {
         description: string;
         example?: string | null;
       }[];
-      criterionKind?: "binary" | "scale";
     }[];
     blockingErrors: {
       /** @format uuid */
@@ -13428,6 +13428,11 @@ export interface GetTodayPracticeResponse {
         description: string;
         learnerSafeFeedback: string;
       }[];
+      failedMandatoryCriteria: {
+        /** @format uuid */
+        criterionId: string;
+        title: string;
+      }[];
     } | null;
     status: "queued" | "processing" | "ready" | "failed";
     errorCode: string | null;
@@ -13474,6 +13479,11 @@ export interface CreatePracticeResponse {
         description: string;
         learnerSafeFeedback: string;
       }[];
+      failedMandatoryCriteria: {
+        /** @format uuid */
+        criterionId: string;
+        title: string;
+      }[];
     } | null;
     status: "queued" | "processing" | "ready" | "failed";
     errorCode: string | null;
@@ -13510,6 +13520,11 @@ export interface GetPracticeResponse {
         blockingErrorId: string | null;
         description: string;
         learnerSafeFeedback: string;
+      }[];
+      failedMandatoryCriteria: {
+        /** @format uuid */
+        criterionId: string;
+        title: string;
       }[];
     } | null;
     status: "queued" | "processing" | "ready" | "failed";
@@ -13548,6 +13563,11 @@ export interface RetryPracticeResponse {
         description: string;
         learnerSafeFeedback: string;
       }[];
+      failedMandatoryCriteria: {
+        /** @format uuid */
+        criterionId: string;
+        title: string;
+      }[];
     } | null;
     status: "queued" | "processing" | "ready" | "failed";
     errorCode: string | null;
@@ -13584,6 +13604,11 @@ export interface ReplayPracticeResponse {
         blockingErrorId: string | null;
         description: string;
         learnerSafeFeedback: string;
+      }[];
+      failedMandatoryCriteria: {
+        /** @format uuid */
+        criterionId: string;
+        title: string;
       }[];
     } | null;
     status: "queued" | "processing" | "ready" | "failed";
@@ -13661,6 +13686,11 @@ export interface JudgeThreadResponse {
       blockingErrorId: string | null;
       description: string;
       learnerSafeFeedback: string;
+    }[];
+    failedMandatoryCriteria: {
+      /** @format uuid */
+      criterionId: string;
+      title: string;
     }[];
   };
 }
@@ -45711,6 +45741,7 @@ export type SendAuthoringCommandBody =
                            * @max 5
                            */
                           maxScore: number;
+                          criterionKind?: "binary" | "scale";
                           scoreGuidance: {
                             /** @min 0 */
                             score: number;
@@ -45720,7 +45751,6 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
-                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -45771,6 +45801,7 @@ export type SendAuthoringCommandBody =
                            * @max 5
                            */
                           maxScore: number;
+                          criterionKind?: "binary" | "scale";
                           scoreGuidance: {
                             /** @min 0 */
                             score: number;
@@ -45780,7 +45811,6 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
-                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -46493,6 +46523,7 @@ export type SendAuthoringCommandBody =
                            * @max 5
                            */
                           maxScore: number;
+                          criterionKind?: "binary" | "scale";
                           scoreGuidance: {
                             /** @min 0 */
                             score: number;
@@ -46502,7 +46533,6 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
-                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -46553,6 +46583,7 @@ export type SendAuthoringCommandBody =
                            * @max 5
                            */
                           maxScore: number;
+                          criterionKind?: "binary" | "scale";
                           scoreGuidance: {
                             /** @min 0 */
                             score: number;
@@ -46562,7 +46593,6 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
-                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -47274,6 +47304,7 @@ export type SendAuthoringCommandBody =
                            * @max 5
                            */
                           maxScore: number;
+                          criterionKind?: "binary" | "scale";
                           scoreGuidance: {
                             /** @min 0 */
                             score: number;
@@ -47283,7 +47314,6 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
-                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -47334,6 +47364,7 @@ export type SendAuthoringCommandBody =
                            * @max 5
                            */
                           maxScore: number;
+                          criterionKind?: "binary" | "scale";
                           scoreGuidance: {
                             /** @min 0 */
                             score: number;
@@ -47343,7 +47374,6 @@ export type SendAuthoringCommandBody =
                           }[];
                           /** @pattern ^C[1-9]\d*$ */
                           ref: string;
-                          criterionKind?: "binary" | "scale";
                         }[];
                         blockingErrors: {
                           description: string;
@@ -48592,6 +48622,7 @@ export interface GetAuthoringCourseContextResponse {
              * @max 5
              */
             maxScore: number;
+            criterionKind: "binary" | "scale";
             scoreGuidance: {
               /** @format uuid */
               id: string;
@@ -48600,7 +48631,6 @@ export interface GetAuthoringCourseContextResponse {
               description: string;
               example: string | null;
             }[];
-            criterionKind: "binary" | "scale";
           }[];
           blockingErrors: {
             /** @format uuid */

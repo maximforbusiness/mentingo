@@ -4999,7 +4999,8 @@
           "summary": "{{percentage}}% · порог прохождения {{requiredScore}}/{{maxScore}} баллов",
           "percentage": "{{percentage}}%",
           "tipTitle": "Рекомендация AI Mentor",
-          "tipNote": "На основе того, что вы сказали в этом диалоге"
+          "tipNote": "На основе того, что вы сказали в этом диалоге",
+          "failedMandatoryCriteria": "Обязательные критерии не выполнены: {{criteria}}."
         },
         "voiceOverlay": {
           "options": "Варианты",

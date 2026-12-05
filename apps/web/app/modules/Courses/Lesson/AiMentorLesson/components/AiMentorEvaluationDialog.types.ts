@@ -26,4 +26,9 @@ export type AiMentorEvaluation = {
     description: string;
     learnerSafeFeedback: string;
   }>;
+  /** Mandatory criteria that were not met; the attempt fails on them alone. */
+  failedMandatoryCriteria?: Array<{
+    criterionId: string | null;
+    title: string;
+  }>;
 };

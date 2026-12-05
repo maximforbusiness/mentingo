@@ -5,6 +5,8 @@ import { AiPracticeQueueService } from "src/ai/ai-practice.queue.service";
 import { AiPracticeWorker } from "src/ai/ai-practice.worker";
 import { AiRuntimeModule } from "src/ai/ai-runtime.module";
 import { AiController } from "src/ai/ai.controller";
+import { CoachingSafetyRepository } from "src/ai/coaching/coaching-safety.repository";
+import { CoachingSafetyService } from "src/ai/coaching/coaching-safety.service";
 import { CoachingStateRepository } from "src/ai/coaching/coaching-state.repository";
 import { CoachingStateService } from "src/ai/coaching/coaching-state.service";
 import { AiJudgeConfigurationGenerationWorkflowService } from "src/ai/judge-configuration-generation/services/ai-judge-configuration-generation-workflow.service";
@@ -51,6 +53,8 @@ import { StudentLessonProgressModule } from "src/studentLessonProgress/studentLe
     ChatService,
     CoachingStateRepository,
     CoachingStateService,
+    CoachingSafetyRepository,
+    CoachingSafetyService,
     AiService,
     AiRepository,
     TokenService,

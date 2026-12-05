@@ -84,6 +84,7 @@ describe("Core Mentor model settings", () => {
         {} as never,
         {} as never,
         {} as never,
+        { checkLearnerMessage: jest.fn().mockResolvedValue(null) } as never,
       );
       await service["streamCoreMentorChat"]({
         data: { threadId: "thread", content: "Question" } as never,
@@ -143,6 +144,7 @@ describe("Core Mentor model settings", () => {
         {} as never,
         {} as never,
         {} as never,
+        { checkLearnerMessage: jest.fn().mockResolvedValue(null) } as never,
       );
       const response = await service["streamCoreMentorChat"]({
         data: { threadId: "thread", content: "Sorry.", abortSignal: abort.signal } as never,

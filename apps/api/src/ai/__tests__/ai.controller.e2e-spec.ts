@@ -116,6 +116,7 @@ describe("AiController (e2e)", () => {
       passingThresholdPercent: 70,
       criteria: [],
       blockingErrors: [],
+      failedMandatoryCriteria: [],
     };
     const result = {
       minScore: 1,
@@ -125,6 +126,7 @@ describe("AiController (e2e)", () => {
       passed: true,
       criteria: [],
       blockingErrors: [],
+      failedMandatoryCriteria: [],
     };
     const lateResult = { ...result, score: 0, percentage: 0, passed: false };
     const persist = (value = result) =>
@@ -407,6 +409,7 @@ describe("AiController (e2e)", () => {
           percentage: 0,
           passed: false,
           criteria: [],
+          failedMandatoryCriteria: [],
           blockingErrors: [
             {
               blockingErrorId: MENTOR_CONDUCT_BLOCKING_ERROR.id,

@@ -48,6 +48,7 @@ function fixture(preview = true, enrolled = false) {
     judgeService,
     summaryService: { summarizeThreadOnTokenThreshold: jest.fn() },
     promptService: { buildPrompt: jest.fn(async () => []) },
+    coachingSafetyService: { checkLearnerMessage: jest.fn(async () => null) },
     db: { transaction: (fn: (trx: unknown) => Promise<unknown>) => fn({}) },
     outboxPublisher,
   }) as AiService;

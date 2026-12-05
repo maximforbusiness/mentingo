@@ -15,6 +15,7 @@ import _ from "lodash";
 
 import { AI_RUNTIME_SOURCES } from "src/ai/ai-runtime.types";
 import { AI_MENTOR_REASONING_EFFORT, MAX_TOKENS } from "src/ai/ai.constants";
+import { CoachingSafetyService } from "src/ai/coaching/coaching-safety.service";
 import { AiRepository } from "src/ai/repositories/ai.repository";
 import { voiceDeliverySentenceSchema } from "src/ai/schemas/voice-delivery.schema";
 import { AiRuntimeService } from "src/ai/services/ai-runtime.service";
@@ -107,6 +108,7 @@ export class AiService {
     private readonly db: DatabasePg,
     private readonly courseRepetitionService: CourseRepetitionService,
     private readonly outboxPublisher: OutboxPublisher,
+    private readonly coachingSafetyService: CoachingSafetyService,
   ) {}
 
   async getOrCreateLessonThread(data: CreateThreadBody) {
@@ -280,6 +282,30 @@ export class AiService {
     return observe(
       async () => {
         const thread = await this.isThreadActive(data.threadId, currentUser.userId);
+
+        const safetyOutcome = await this.coachingSafetyService.checkLearnerMessage({
+          threadId: data.threadId,
+          userId: currentUser.userId,
+          content: data.content,
+          language: thread.userLanguage,
+        });
+
+        if (safetyOutcome) {
+          await this.persistMentorChatMessages({
+            data,
+            model,
+            currentUser,
+            mentorContent: safetyOutcome.reply,
+          });
+
+          return {
+            source: AI_RUNTIME_SOURCES.CORE,
+            textStream: (async function* () {
+              yield safetyOutcome.reply;
+            })(),
+          };
+        }
+
         if (thread.aiMentorLessonId) {
           const { lessonId } = await this.aiRepository.findLessonIdByThreadId(data.threadId);
           if (!lessonId) throw new ForbiddenException("common.toast.lessonAccessDenied");
@@ -383,19 +409,11 @@ export class AiService {
   ): Promise<AiUiMessageStream> {
     const response = await this.streamChatMessage(data, model, currentUser);
 
-    if (response.source === AI_RUNTIME_SOURCES.CORE && response.coreStream) {
-      const { toUIMessageStream } = await loadAiSdk();
-
-      return toUIMessageStream({
-        stream: response.coreStream.stream,
-        onError: (error) => {
-          const message = error instanceof Error ? error.message : String(error);
-          this.logger.error(`chat core UI stream failed threadId=${data.threadId}: ${message}`);
-          return "common.errors.unexpected";
-        },
-      });
-    }
-
+    /**
+     * Both runtime sources now hand back a text stream that already persists and retries an empty
+     * reply, so the UI stream is built the same way for Core and Luma. Core mentor chat carries no
+     * tool or structured parts that would need the richer AI SDK UI stream.
+     */
     const { createUIMessageStream } = await loadAiSdk();
     return createUIMessageStream({
       execute: async ({ writer }) => {
@@ -905,18 +923,9 @@ export class AiService {
     }
     const response = streamText({
       ...options,
-      onFinish: async (event) => {
-        const mentorContent = isVoiceMentor ? stripVoiceControlTags(event.text) : event.text;
-
-        if (persistOnFinish && !data.abortSignal?.aborted) {
-          await this.persistMentorChatMessages({
-            data,
-            model,
-            currentUser,
-            mentorContent,
-          });
-        }
-
+      onFinish: async () => {
+        // Persistence happens in the retrying text-stream wrapper below, so that a regenerated
+        // reply is stored instead of the empty original.
         trace.getActiveSpan()?.end();
       },
       onError: ({ error }) => {
@@ -928,7 +937,23 @@ export class AiService {
         trace.getActiveSpan()?.end();
       },
     });
-    return { textStream: response.textStream, coreStream: response };
+    const textStream = this.retryEmptyMentorTextStream({
+      stream: response.textStream,
+      regenerate: () =>
+        streamText({
+          ...options,
+          telemetry: undefined,
+        }).textStream,
+      abortSignal: data.abortSignal,
+      label: "mentor chat",
+    });
+
+    return {
+      textStream: persistOnFinish
+        ? this.persistMentorChatStream({ stream: textStream, data, model, currentUser, isVoiceMentor })
+        : textStream,
+      coreStream: response,
+    };
   }
 
   private async *persistMentorChatStream({
@@ -1074,6 +1099,35 @@ export class AiService {
       instructions: instructionParts.length ? instructionParts.join("\n\n") : undefined,
       messages,
     };
+  }
+
+  /**
+   * A provider occasionally finishes a reply without text (observed with reasoning-capable models
+   * that stop during the reasoning phase). The client then sees a silent turn and an empty message
+   * is stored, so one regeneration is attempted before the stream is considered finished.
+   */
+  private async *retryEmptyMentorTextStream({
+    stream,
+    regenerate,
+    abortSignal,
+    label,
+  }: {
+    stream: AsyncIterable<string>;
+    regenerate: () => AsyncIterable<string>;
+    abortSignal?: AbortSignal;
+    label: string;
+  }): AsyncIterable<string> {
+    let producedText = false;
+
+    for await (const delta of stream) {
+      if (delta) producedText = true;
+      yield delta;
+    }
+
+    if (producedText || abortSignal?.aborted) return;
+
+    this.logger.warn(`${label} returned no text; regenerating once`);
+    for await (const delta of regenerate()) yield delta;
   }
 
   private async pipeTextStreamToUiMessageWriter(

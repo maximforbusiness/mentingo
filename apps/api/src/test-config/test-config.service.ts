@@ -42,6 +42,7 @@ export class TestConfigService {
         score: 8,
         criteria: [],
         blockingErrors: [],
+      failedMandatoryCriteria: [],
       },
       id: lessonId,
       language,

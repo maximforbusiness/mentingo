@@ -5001,7 +5001,8 @@
           "summary": "{{percentage}}% · passing threshold {{requiredScore}}/{{maxScore}} pts",
           "percentage": "{{percentage}}%",
           "tipTitle": "Suggestion from the AI Mentor",
-          "tipNote": "Based on what you said in this conversation"
+          "tipNote": "Based on what you said in this conversation",
+          "failedMandatoryCriteria": "Mandatory criteria not met: {{criteria}}."
         },
         "voiceOverlay": {
           "headerEyebrow": "Voice UI",

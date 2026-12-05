@@ -99,5 +99,9 @@ export const evaluateAiJudgeResult = (
     passed,
     criteria,
     blockingErrors,
+    failedMandatoryCriteria: failedMandatoryCriteria.map((criterion) => ({
+      criterionId: criterion.criterionId,
+      title: criterion.title,
+    })),
   };
 };

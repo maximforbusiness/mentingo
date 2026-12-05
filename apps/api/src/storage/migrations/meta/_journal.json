@@ -1919,6 +1919,13 @@
       "when": 1796409572263,
       "tag": "0273_judge_criterion_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 274,
+      "version": "7",
+      "when": 1796443364917,
+      "tag": "0274_coaching_safety_events",
+      "breakpoints": true
     }
   ]
 }

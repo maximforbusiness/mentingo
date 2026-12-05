@@ -54,13 +54,25 @@ export function AiMentorEvaluationDialog({
       };
     }
 
+    // A failed attempt can still be above the score threshold; naming the mandatory criteria that
+    // were missed is what explains the verdict, so it belongs in the description itself.
+    const failedMandatoryCriteria = evaluation.failedMandatoryCriteria ?? [];
+    const failedDescription = failedMandatoryCriteria.length
+      ? `${t(`${EVALUATION_KEY}.failedDescription`)} ${t(
+          `${EVALUATION_KEY}.failedMandatoryCriteria`,
+          {
+            criteria: failedMandatoryCriteria.map((criterion) => criterion.title).join(", "),
+          },
+        )}`
+      : t(`${EVALUATION_KEY}.failedDescription`);
+
     return {
       ...shared,
       title: t(`${EVALUATION_KEY}.title`),
       passedTitle: t(`${EVALUATION_KEY}.passedTitle`),
       failedTitle: t(`${EVALUATION_KEY}.failedTitle`),
       passedDescription: t(`${EVALUATION_KEY}.passedDescription`),
-      failedDescription: t(`${EVALUATION_KEY}.failedDescription`),
+      failedDescription,
       summary: ({ percentage, requiredScore, maxScore }) =>
         requiredScore === null
           ? t(`${EVALUATION_KEY}.percentage`, { percentage })
@@ -68,7 +80,7 @@ export function AiMentorEvaluationDialog({
       criteriaTitle: t(`${EVALUATION_KEY}.criteriaTitle`),
       criticalErrorsTitle: t(`${EVALUATION_KEY}.criticalErrorsTitle`),
     };
-  }, [isPractice, t]);
+  }, [isPractice, t, evaluation.failedMandatoryCriteria]);
 
   // Practice feedback has no pass/fail outcome, so it always uses the calm status style.
   const displayedEvaluation = useMemo(
