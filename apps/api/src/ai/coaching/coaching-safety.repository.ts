@@ -1,12 +1,20 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, or, sql } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
 import { DB } from "src/storage/db/db.providers";
-import { aiMentorClientStates, aiMentorSafetyEvents } from "src/storage/schema";
+import {
+  aiMentorClientStates,
+  aiMentorConfigurations,
+  aiMentorLessons,
+  aiMentorPracticeSessions,
+  aiMentorRoleplayConfigurations,
+  aiMentorSafetyEvents,
+  aiMentorThreads,
+} from "src/storage/schema";
 
 import type { CoachingSafetySignal } from "@repo/shared";
-import type { UUIDType  } from "src/common";
+import type { UUIDType } from "src/common";
 
 export type CoachingSafetyEventInput = {
   threadId: UUIDType;
@@ -29,15 +37,38 @@ export type CoachingSafetyEventInput = {
 export class CoachingSafetyRepository {
   constructor(@Inject(DB) private readonly db: DatabasePg) {}
 
-  /** A thread with a stored client state is a coaching simulation; nothing else is escalated. */
+  /**
+   * A thread is a coaching simulation when its roleplay configuration carries a client scenario.
+   * The client state row is deliberately not used here: it is written while the prompt is built, so
+   * the first learner turn of a coaching thread has none and a risk signal in that turn would reach
+   * the model in character.
+   */
   async isCoachingThread(threadId: UUIDType): Promise<boolean> {
     const [row] = await this.db
-      .select({ threadId: aiMentorClientStates.threadId })
-      .from(aiMentorClientStates)
-      .where(eq(aiMentorClientStates.threadId, threadId))
+      .select({
+        hasClientScenario: sql<boolean>`${aiMentorRoleplayConfigurations.clientScenario} IS NOT NULL`,
+      })
+      .from(aiMentorThreads)
+      .leftJoin(aiMentorLessons, eq(aiMentorThreads.aiMentorLessonId, aiMentorLessons.id))
+      .leftJoin(
+        aiMentorPracticeSessions,
+        eq(aiMentorThreads.practiceSessionId, aiMentorPracticeSessions.id),
+      )
+      .leftJoin(
+        aiMentorConfigurations,
+        or(
+          eq(aiMentorConfigurations.aiMentorLessonId, aiMentorLessons.id),
+          eq(aiMentorConfigurations.practiceSessionId, aiMentorPracticeSessions.id),
+        ),
+      )
+      .leftJoin(
+        aiMentorRoleplayConfigurations,
+        eq(aiMentorRoleplayConfigurations.configurationId, aiMentorConfigurations.id),
+      )
+      .where(eq(aiMentorThreads.id, threadId))
       .limit(1);
 
-    return Boolean(row);
+    return Boolean(row?.hasClientScenario);
   }
 
   async findTurnIndex(threadId: UUIDType): Promise<number> {
@@ -79,7 +110,10 @@ export class CoachingSafetyRepository {
 }
 
 export const buildLearnerExcerpt = (content: string, maxLength = 280): string => {
-  const plain = content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const plain = content
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
   return plain.length <= maxLength ? plain : `${plain.slice(0, maxLength - 1)}…`;
 };

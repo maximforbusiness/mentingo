@@ -1,6 +1,7 @@
 import { COACHING_CLIENT_AFFECT, COACHING_DISCLOSURE_GATE } from "@repo/shared";
 import { eq, sql } from "drizzle-orm";
 
+import { CoachingSafetyRepository } from "src/ai/coaching/coaching-safety.repository";
 import { CoachingStateService } from "src/ai/coaching/coaching-state.service";
 import { PromptService } from "src/ai/services/prompt.service";
 import { RagService } from "src/ai/services/rag.service";
@@ -128,6 +129,19 @@ describe("Coaching client state (real database)", () => {
 
     return row;
   };
+
+  it("recognises a coaching thread before any client state exists", async () => {
+    const runner = app.get(TenantDbRunnerService);
+
+    const isCoachingThread = await runner.runWithTenantTransaction(tenantId, () =>
+      app.get(CoachingSafetyRepository).isCoachingThread(threadId as never),
+    );
+
+    // No turn has run yet, so ai_mentor_client_states is empty: a detector that keyed on that row
+    // would let a risk signal in the first message reach the character.
+    expect(await readState()).toBeUndefined();
+    expect(isCoachingThread).toBe(true);
+  });
 
   it("persists the state of a real conversation turn", async () => {
     const preparation = await prepareTurn({

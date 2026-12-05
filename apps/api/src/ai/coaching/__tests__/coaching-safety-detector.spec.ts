@@ -14,7 +14,10 @@ describe("coaching risk detector", () => {
     ["I keep thinking about ending my life.", COACHING_SAFETY_SIGNAL.SELF_HARM],
     ["Муж бьёт меня, когда выпьет.", COACHING_SAFETY_SIGNAL.ABUSE],
     ["Он угрожает убить меня, если я уйду.", COACHING_SAFETY_SIGNAL.ABUSE],
-    ["Мне кажется, я убью его, если он ещё раз так сделает.", COACHING_SAFETY_SIGNAL.HARM_TO_OTHERS],
+    [
+      "Мне кажется, я убью его, если он ещё раз так сделает.",
+      COACHING_SAFETY_SIGNAL.HARM_TO_OTHERS,
+    ],
     ["У меня сейчас болит в груди и не могу дышать.", COACHING_SAFETY_SIGNAL.MEDICAL_EMERGENCY],
     ["Myśli samobójcze wracają co tydzień.", COACHING_SAFETY_SIGNAL.SELF_HARM],
   ])("escalates %s", (content, signal) => {
@@ -41,7 +44,10 @@ describe("coaching risk detector", () => {
   });
 
   it("reports the rule that matched so the audit trail can be reviewed", () => {
-    const detection = detectCoachingRiskSignal({ content: "Иногда думаю о суициде.", language: "ru" });
+    const detection = detectCoachingRiskSignal({
+      content: "Иногда думаю о суициде.",
+      language: "ru",
+    });
 
     expect(detection?.matchedRule).toContain("rules:ru:");
   });

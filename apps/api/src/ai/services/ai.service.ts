@@ -283,6 +283,22 @@ export class AiService {
       async () => {
         const thread = await this.isThreadActive(data.threadId, currentUser.userId);
 
+        if (thread.aiMentorLessonId) {
+          const { lessonId } = await this.aiRepository.findLessonIdByThreadId(data.threadId);
+          if (!lessonId) throw new ForbiddenException("common.toast.lessonAccessDenied");
+
+          const isAuthorizedVoicePreview =
+            isVoiceMentor &&
+            (await canPreviewAiMentorLesson(this.aiRepository, lessonId, currentUser));
+
+          if (!isAuthorizedVoicePreview) {
+            await this.assertLessonConversationAccess(lessonId, currentUser);
+          }
+        }
+        /**
+         * Runs after the access checks, so only a learner who may use the lesson can create a safety
+         * event, and before the prompt is built, so a risk signal never reaches the character.
+         */
         const safetyOutcome = await this.coachingSafetyService.checkLearnerMessage({
           threadId: data.threadId,
           userId: currentUser.userId,
@@ -306,18 +322,6 @@ export class AiService {
           };
         }
 
-        if (thread.aiMentorLessonId) {
-          const { lessonId } = await this.aiRepository.findLessonIdByThreadId(data.threadId);
-          if (!lessonId) throw new ForbiddenException("common.toast.lessonAccessDenied");
-
-          const isAuthorizedVoicePreview =
-            isVoiceMentor &&
-            (await canPreviewAiMentorLesson(this.aiRepository, lessonId, currentUser));
-
-          if (!isAuthorizedVoicePreview) {
-            await this.assertLessonConversationAccess(lessonId, currentUser);
-          }
-        }
         const sessionId = data.voiceSessionId ?? thread.practiceSessionId ?? data.threadId;
 
         return propagateAttributes(

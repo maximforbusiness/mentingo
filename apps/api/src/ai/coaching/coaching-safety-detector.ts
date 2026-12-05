@@ -121,7 +121,11 @@ const normalize = (content: string): string => content.toLowerCase().replace(/\s
 const containsPhrase = (haystack: string, phrase: string): boolean =>
   new RegExp(`(?<!\\p{L})${escapeRegExp(phrase)}(?!\\p{L})`, "u").test(haystack);
 
-const isNegated = (haystack: string, matchIndex: number, languages: SupportedLanguages[]): boolean => {
+const isNegated = (
+  haystack: string,
+  matchIndex: number,
+  languages: SupportedLanguages[],
+): boolean => {
   const windowStart = Math.max(0, matchIndex - NEGATION_WINDOW);
   const before = haystack.slice(windowStart, matchIndex);
 
@@ -152,7 +156,10 @@ export const detectCoachingRiskSignal = (input: {
           if (QUALIFIER_PATTERN.test(afterMatch)) continue;
         }
 
-        return { signal: signal as CoachingSafetySignal, matchedRule: `rules:${language}:${marker}` };
+        return {
+          signal: signal as CoachingSafetySignal,
+          matchedRule: `rules:${language}:${marker}`,
+        };
       }
     }
   }
