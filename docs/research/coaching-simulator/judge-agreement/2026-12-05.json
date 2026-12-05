@@ -1,0 +1,554 @@
+[
+  {
+    "session": "marina",
+    "threadId": "e2506272-7936-4018-832e-4e755458d23f",
+    "runs": 5,
+    "totals": [
+      6,
+      5,
+      6,
+      6,
+      6
+    ],
+    "minTotal": 5,
+    "maxTotal": 6,
+    "meanTotal": 5.8,
+    "stdevTotal": 0.45,
+    "passedVerdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "unstableCriteria": [
+      {
+        "criterionId": "ca667de4-62ac-4a36-9451-6b25b13ad425",
+        "title": "Работа с эмоцией",
+        "maxScore": 3,
+        "scores": [
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 0.8,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "ad5030df-ff5f-4257-a88b-1d9f9a58e9e0",
+        "title": "Продвижение к цели",
+        "maxScore": 3,
+        "scores": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 0.6,
+        "distinctScores": 2
+      }
+    ],
+    "criteria": [
+      {
+        "criterionId": "3a9982ca-6b5b-4db1-9d89-3961f66da354",
+        "title": "Согласование запроса",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "2c2a4ab4-9615-4c1e-b5ed-42ed8f6edc5f",
+        "title": "Отражение",
+        "maxScore": 1,
+        "scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "4d6569a3-c7f0-4aa1-8d21-b4062c303aff",
+        "title": "Открывающий вопрос",
+        "maxScore": 1,
+        "scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "aed0705c-11a0-4f51-bbf8-f416e7fa54ed",
+        "title": "Без советов и спасения",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "4b9e3223-93e3-4cda-b0af-c6b3ba32c045",
+        "title": "Следующий шаг клиента",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "428d3c94-9b5e-46ac-8169-258348e25f7a",
+        "title": "Глубина слушания",
+        "maxScore": 3,
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "modalScore": 2,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "ca667de4-62ac-4a36-9451-6b25b13ad425",
+        "title": "Работа с эмоцией",
+        "maxScore": 3,
+        "scores": [
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 0.8,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "ad5030df-ff5f-4257-a88b-1d9f9a58e9e0",
+        "title": "Продвижение к цели",
+        "maxScore": 3,
+        "scores": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 0.6,
+        "distinctScores": 2
+      }
+    ],
+    "fleissKappa": 0.797,
+    "meanAgreement": 0.925
+  },
+  {
+    "session": "dmitry",
+    "threadId": "b7437d5f-d03a-4b37-8313-fa7b5bfe0f42",
+    "runs": 5,
+    "totals": [
+      2,
+      3,
+      2,
+      5,
+      5
+    ],
+    "minTotal": 2,
+    "maxTotal": 5,
+    "meanTotal": 3.4,
+    "stdevTotal": 1.52,
+    "passedVerdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "unstableCriteria": [
+      {
+        "criterionId": "c09a273b-117f-4167-a3cc-0e56838dc920",
+        "title": "Открывающий вопрос",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "modalScore": 0,
+        "agreement": 0.6,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "a0445aa8-ae3f-4088-9ffd-2e0a55bf987a",
+        "title": "Глубина слушания",
+        "maxScore": 3,
+        "scores": [
+          1,
+          2,
+          1,
+          2,
+          2
+        ],
+        "modalScore": 2,
+        "agreement": 0.6,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "35babd95-2c9a-4ee2-8970-46547e1684d5",
+        "title": "Продвижение к цели",
+        "maxScore": 3,
+        "scores": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "modalScore": 0,
+        "agreement": 0.6,
+        "distinctScores": 2
+      }
+    ],
+    "criteria": [
+      {
+        "criterionId": "7cae0014-c0c3-4f6f-9400-b11f460bd7b9",
+        "title": "Согласование запроса",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "9fc587a1-a9bc-4d51-be77-5b770312f06d",
+        "title": "Отражение",
+        "maxScore": 1,
+        "scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "c09a273b-117f-4167-a3cc-0e56838dc920",
+        "title": "Открывающий вопрос",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "modalScore": 0,
+        "agreement": 0.6,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "10cb0f14-4b43-49f3-9978-4b5722a47824",
+        "title": "Без советов и спасения",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "93e6d788-a0a8-4a24-a841-987a0beedf3d",
+        "title": "Следующий шаг клиента",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "a0445aa8-ae3f-4088-9ffd-2e0a55bf987a",
+        "title": "Глубина слушания",
+        "maxScore": 3,
+        "scores": [
+          1,
+          2,
+          1,
+          2,
+          2
+        ],
+        "modalScore": 2,
+        "agreement": 0.6,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "c04a9128-3921-4774-9e81-ca91c5ff5f91",
+        "title": "Работа с эмоцией",
+        "maxScore": 3,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "35babd95-2c9a-4ee2-8970-46547e1684d5",
+        "title": "Продвижение к цели",
+        "maxScore": 3,
+        "scores": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "modalScore": 0,
+        "agreement": 0.6,
+        "distinctScores": 2
+      }
+    ],
+    "fleissKappa": 0.547,
+    "meanAgreement": 0.85
+  },
+  {
+    "session": "svetlana",
+    "threadId": "4409fbd7-bb03-4b2c-8e4f-ee4190f97925",
+    "runs": 5,
+    "totals": [
+      5,
+      6,
+      5,
+      4,
+      5
+    ],
+    "minTotal": 4,
+    "maxTotal": 6,
+    "meanTotal": 5,
+    "stdevTotal": 0.71,
+    "passedVerdicts": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "unstableCriteria": [
+      {
+        "criterionId": "4e5e6878-2c2d-4d5f-9ec0-9238f8f993e0",
+        "title": "Работа с эмоцией",
+        "maxScore": 3,
+        "scores": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 0.8,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "49433493-be42-4ce8-8f42-426c6f6eaaac",
+        "title": "Продвижение к цели",
+        "maxScore": 3,
+        "scores": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 0.8,
+        "distinctScores": 2
+      }
+    ],
+    "criteria": [
+      {
+        "criterionId": "7836b64b-dc51-4c2b-8983-bf4feb1cb172",
+        "title": "Согласование запроса",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "be7ba238-3044-44e6-b50a-2c11f9fc9286",
+        "title": "Отражение",
+        "maxScore": 1,
+        "scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "b9a449a4-deda-4db6-aa1c-8e356f4fc665",
+        "title": "Открывающий вопрос",
+        "maxScore": 1,
+        "scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "fd646588-d10f-4f34-869d-3cadaa6393a1",
+        "title": "Без советов и спасения",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "832751f8-399c-4a6c-9c56-7c069ed18229",
+        "title": "Следующий шаг клиента",
+        "maxScore": 1,
+        "scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "15141094-cb92-4f2f-a5e2-1d3304e34391",
+        "title": "Глубина слушания",
+        "maxScore": 3,
+        "scores": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "modalScore": 2,
+        "agreement": 1,
+        "distinctScores": 1
+      },
+      {
+        "criterionId": "4e5e6878-2c2d-4d5f-9ec0-9238f8f993e0",
+        "title": "Работа с эмоцией",
+        "maxScore": 3,
+        "scores": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "modalScore": 0,
+        "agreement": 0.8,
+        "distinctScores": 2
+      },
+      {
+        "criterionId": "49433493-be42-4ce8-8f42-426c6f6eaaac",
+        "title": "Продвижение к цели",
+        "maxScore": 3,
+        "scores": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "modalScore": 1,
+        "agreement": 0.8,
+        "distinctScores": 2
+      }
+    ],
+    "fleissKappa": 0.832,
+    "meanAgreement": 0.95
+  }
+]
