@@ -462,7 +462,8 @@
           ]
         }
       ],
-      "failures": []
+      "failures": [],
+      "meanKappaSessions": 3
     },
     {
       "model": "deepseek-v4-pro",
@@ -916,7 +917,8 @@
           ]
         }
       ],
-      "failures": []
+      "failures": [],
+      "meanKappaSessions": 3
     },
     {
       "model": "gpt-6.2-sol",
@@ -1362,7 +1364,8 @@
       ],
       "failures": [
         "критериев 7 вместо 8"
-      ]
+      ],
+      "meanKappaSessions": 3
     }
   ]
 }

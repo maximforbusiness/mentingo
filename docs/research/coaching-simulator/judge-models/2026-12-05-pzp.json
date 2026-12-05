@@ -421,7 +421,8 @@
         "ответ не JSON: \n<invoke name=\"structured_output\">\n<parameter name=\"criterionResults\">[{\"criteri",
         "ответ не JSON: {\n  \"criterionResults\": [\n    {\n      \"criterionRef\": \"C1\",\n      \"awardedScore\"",
         "ответ не JSON: ```json\n{\n  \"criterionResults\": [\n    {\n      \"criterionRef\": \"C1\",\n      \"award"
-      ]
+      ],
+      "meanKappaSessions": 3
     },
     {
       "model": "pzp-gpt-6.2-sol",
@@ -878,7 +879,8 @@
           ]
         }
       ],
-      "failures": []
+      "failures": [],
+      "meanKappaSessions": 3
     },
     {
       "model": "pzp-gpt-6.2-astra",
@@ -1335,7 +1337,8 @@
           ]
         }
       ],
-      "failures": []
+      "failures": [],
+      "meanKappaSessions": 3
     },
     {
       "model": "pzp-grok-4.7",
@@ -1792,7 +1795,8 @@
           ]
         }
       ],
-      "failures": []
+      "failures": [],
+      "meanKappaSessions": 3
     },
     {
       "model": "pzp-gpt-6.1-terra",
@@ -2249,7 +2253,8 @@
           ]
         }
       ],
-      "failures": []
+      "failures": [],
+      "meanKappaSessions": 3
     },
     {
       "model": "pzp-gpt-6-luna",
@@ -2706,7 +2711,8 @@
           ]
         }
       ],
-      "failures": []
+      "failures": [],
+      "meanKappaSessions": 3
     }
   ],
   "tag": "pzp"

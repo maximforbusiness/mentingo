@@ -386,15 +386,17 @@ function renderMarkdown(report, baseline) {
     if (baseline && result.model !== baseline.model) {
       lines.push(`Сравнение с \`${baseline.model}\` (та же метрика, другие прогоны).`, "");
     }
-    lines.push("| Стенограмма | κ | согласие | нестабильных |");
-    lines.push("| --- | --- | --- | --- |");
+    // Runs matter: a kappa over two raters is not the same measurement as one over five, and averaging
+    // them without saying so turns a broken model into a competitive one.
+    lines.push("| Стенограмма | прогонов | κ | согласие | нестабильных |");
+    lines.push("| --- | --- | --- | --- | --- |");
     for (const session of result.sessions) {
       if (session.insufficientRuns) {
-        lines.push(`| ${session.session} | — (прогонов: ${session.runs}) | — | — |`);
+        lines.push(`| ${session.session} | ${session.runs} | — | — | — |`);
         continue;
       }
       lines.push(
-        `| ${session.session} | ${session.fleissKappa ?? "—"} | ${session.meanAgreement} | ${session.unstableCriteria} |`,
+        `| ${session.session} | ${session.runs} | ${session.fleissKappa ?? "—"} | ${session.meanAgreement} | ${session.unstableCriteria} |`,
       );
     }
     lines.push("");
@@ -462,6 +464,7 @@ function recomputeFromReport(file) {
       .map((session) => session.fleissKappa);
 
     result.meanKappa = kappas.length ? round(mean(kappas)) : null;
+    result.meanKappaSessions = kappas.length;
     result.minKappa = kappas.length ? Math.min(...kappas) : null;
   }
 
