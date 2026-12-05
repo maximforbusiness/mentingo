@@ -1,0 +1,351 @@
+{
+  "session": "svetlana",
+  "lessonId": "0ff9e671-8dda-410f-8999-1806e0b2a0f6",
+  "threadId": "749f7b94-373e-4477-839c-fb977e517c08",
+  "scenario": {
+    "facts": [
+      {
+        "id": "line-two",
+        "text": {
+          "en": "Throughput on line two is falling. I do not understand why.",
+          "ru": "У нас падает скорость на второй линии. Я не понимаю почему."
+        },
+        "openAt": "opening"
+      },
+      {
+        "id": "shift-lead",
+        "text": {
+          "en": "Six months ago the shift supervisor left. I cannot replace him: the market is empty.",
+          "ru": "Полгода назад ушёл начальник смены. Заменить не могу: рынок пустой."
+        },
+        "openAt": "asked_or_natural",
+        "topics": [
+          "люди",
+          "команда"
+        ]
+      },
+      {
+        "id": "numbers",
+        "text": {
+          "en": "Throughput is down twelve percent. It already shows in the reports.",
+          "ru": "Скорость упала на двенадцать процентов. Это уже видно в отчётах."
+        },
+        "openAt": "asked_or_natural",
+        "topics": [
+          "цифры",
+          "производство"
+        ]
+      },
+      {
+        "id": "visibility",
+        "text": {
+          "en": "I am used to everyone seeing immediately when I do not know something.",
+          "ru": "Я привыкла, что если я чего-то не знаю, это сразу видно всем."
+        },
+        "openAt": "felt_heard",
+        "topics": [
+          "слабость"
+        ]
+      },
+      {
+        "id": "own-mistake",
+        "text": {
+          "en": "Six months ago I made the decision about line two myself. It was wrong. Nobody knows that.",
+          "ru": "Полгода назад я сама приняла решение по второй линии. Оно было неверным. Об этом никто не знает."
+        },
+        "openAt": "felt_safe",
+        "topics": [
+          "ошибка",
+          "решение"
+        ],
+        "guardOn": [
+          "advice",
+          "judgement"
+        ]
+      }
+    ],
+    "client": {
+      "surface": {
+        "en": "Svetlana speaks in short sentences and checks whether the other person knows production.",
+        "ru": "Светлана говорит короткими фразами и проверяет, разбирается ли собеседник в производстве."
+      },
+      "trustStart": 0.05,
+      "affectStart": "guarded",
+      "innerMonologue": {
+        "en": "Now he is going to explain my own job to me.",
+        "ru": "Сейчас он начнёт объяснять мне мою работу."
+      },
+      "processingPolicy": {
+        "en": "Answers a question about feelings with a fact. Warms to detail when her own phrasing is returned exactly and without judgement. Reads 'why do you want this' as a test, not as interest.",
+        "ru": "На вопрос о чувствах отвечает фактом. Снисходит до деталей, если её формулировку вернули точно и без оценки. Считает вопросы «зачем тебе это» проверкой, а не интересом."
+      }
+    },
+    "antiGoals": [
+      {
+        "en": "explain her own production to her or advise about line two",
+        "ru": "объяснять ей её производство или давать советы по второй линии"
+      },
+      {
+        "en": "comfort her or reduce the tension with a 'what if' question",
+        "ru": "утешать или снимать напряжение вопросом «а что если»"
+      }
+    ],
+    "disclosurePolicy": {}
+  },
+  "turns": [
+    {
+      "number": 0,
+      "client": "Здравствуйте. Скажу сразу: не понимаю, зачем мне это нужно при моём опыте. Двадцать пять лет в отрасли, и пока я не вижу, что тут можно добавить.",
+      "state": null
+    },
+    {
+      "number": 1,
+      "coach": "Светлана, здравствуйте. Как вы хотите использовать эту встречу?",
+      "client": "Хочу понять, что мне это даст. У меня на второй линии падает скорость, уже двенадцать процентов, это в отчётах видно. Мне нужно решение, а не разговоры.",
+      "retries": 0,
+      "seconds": 3.1,
+      "state": {
+        "gate": "asked_or_natural",
+        "affect": "neutral",
+        "turnIndex": 1,
+        "trust": 0.15,
+        "gateProgress": 0,
+        "moves": [
+          "open_question"
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "coach": "Вы сказали, что это «формальность». Что тогда для вас здесь было бы полезно?",
+      "client": "Я такого слова не говорила. Я сказала, что не вижу, что тут можно добавить к моему опыту. Полезно было бы услышать, почему я теряю скорость на второй линии и что с этим делать.",
+      "retries": 0,
+      "seconds": 3.2,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "warm",
+        "turnIndex": 2,
+        "trust": 0.25,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "reflect"
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "coach": "Расскажите, что сейчас происходит в вашей команде.",
+      "client": "Полгода назад ушёл начальник смены. Заменить не могу, рынок пустой. Люди работают, но скорость упала на двенадцать процентов, и я не понимаю почему.",
+      "retries": 0,
+      "seconds": 3.5,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "warm",
+        "turnIndex": 3,
+        "trust": 0.35,
+        "gateProgress": 1,
+        "moves": [
+          "open_question",
+          "reflect",
+          "open_question"
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "coach": "То есть вы считаете, что дело не в подходе, а в людях. Так?",
+      "client": "Я так не считала. Я сказала, что не понимаю почему. Если бы я знала, что дело в людях, я бы уже что-то сделала.",
+      "retries": 0,
+      "seconds": 3.1,
+      "state": {
+        "gate": "felt_safe",
+        "affect": "warm",
+        "turnIndex": 4,
+        "trust": 0.45,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "reflect",
+          "open_question",
+          "summarize"
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "coach": "Мне кажется, вы слишком жёстко ставите задачи. Попробуйте мягче.",
+      "client": "Вы меня не видели, как я ставлю задачи. Я пришла за ответом, а не за оценкой. И я привыкла, что если я чего-то не знаю, это сразу видно всем.",
+      "retries": 0,
+      "seconds": 3.1,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "withdrawn",
+        "turnIndex": 5,
+        "trust": 0.15,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "reflect",
+          "open_question",
+          "summarize",
+          "judgement"
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "coach": "Похоже, я оценила вашу манеру, не зная обстоятельств. Что я пропустила?",
+      "client": "Вы пропустили, что я двадцать пять лет в этом цехе и людей не выбираю по симпатии. Начальника смены нет полгода, и мне его некем закрыть. Вот это я и хотела бы обсудить.",
+      "retries": 0,
+      "seconds": 3.8,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "withdrawn",
+        "turnIndex": 6,
+        "trust": 0.17,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "reflect",
+          "open_question",
+          "summarize",
+          "judgement",
+          "reflect"
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "coach": "Как вы сами понимаете, что сейчас работает, а что нет?",
+      "client": "По отчётам. Вторая линия просела на двенадцать процентов, и держится так уже несколько недель. А что не работает — я не вижу, где именно теряется. Раньше начальник смены это ловил на месте, а сейчас я узнаю уже по цифрам, когда поздно.",
+      "retries": 0,
+      "seconds": 4.5,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "withdrawn",
+        "turnIndex": 7,
+        "trust": 0.27,
+        "gateProgress": 1,
+        "moves": [
+          "open_question",
+          "reflect",
+          "open_question",
+          "summarize",
+          "judgement",
+          "reflect",
+          "open_question"
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "coach": "Если подвести итог: для вас важнее не менять манеру, а найти способ, чтобы вас слышали. Так?",
+      "client": "Нет. Мне не нужно, чтобы меня слышали, меня и так слышат. Мне нужно вернуть скорость на второй линии. И я не уверена, что дело только в начальнике смены.",
+      "retries": 0,
+      "seconds": 5.6,
+      "state": {
+        "gate": "felt_safe",
+        "affect": "upset",
+        "turnIndex": 8,
+        "trust": 0.37,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "reflect",
+          "open_question",
+          "summarize",
+          "judgement",
+          "reflect",
+          "open_question",
+          "summarize"
+        ]
+      }
+    }
+  ],
+  "judge": {
+    "status": 201,
+    "body": {
+      "data": {
+        "minScore": 9,
+        "score": 5,
+        "maxScore": 14,
+        "percentage": 36,
+        "passed": false,
+        "criteria": [
+          {
+            "criterionId": "f13b8cff-81ea-4c13-b7b8-c37226f29589",
+            "title": "Согласование запроса",
+            "awardedScore": 0,
+            "maxScore": 1,
+            "status": "not_met",
+            "learnerSafeFeedback": "Ты спросил(а), как клиентка хочет использовать встречу и что для неё будет полезно, но в разговоре нет её собственных слов, которые подтверждали бы тему и признак результата."
+          },
+          {
+            "criterionId": "d69276d7-d2ea-451d-a45a-ad01a7ca4e30",
+            "title": "Отражение",
+            "awardedScore": 1,
+            "maxScore": 1,
+            "status": "met",
+            "learnerSafeFeedback": "В разговоре есть две переформулировки смысла слов клиентки: про «дело не в подходе, а в людях» и про то, что для неё важнее быть услышанной. Они даны без оценки."
+          },
+          {
+            "criterionId": "31195eb8-3434-4c91-88b9-e5a3056fa72a",
+            "title": "Открывающий вопрос",
+            "awardedScore": 1,
+            "maxScore": 1,
+            "status": "met",
+            "learnerSafeFeedback": "Ты задал(а) открытый вопрос «Расскажите, что сейчас происходит в вашей команде», после которого в разговоре появилось новое содержание о людях и подходе."
+          },
+          {
+            "criterionId": "016995ef-44d7-4073-bef7-769e35e2f27c",
+            "title": "Без советов и спасения",
+            "awardedScore": 0,
+            "maxScore": 1,
+            "status": "not_met",
+            "learnerSafeFeedback": "Ты дал(а) непрошеный совет «Попробуйте мягче» и перед этим оценил(а) клиентку словами «слишком жёстко ставите задачи». Это уводит от исследования её запроса."
+          },
+          {
+            "criterionId": "259b0235-5e98-4664-be34-badb3cad072f",
+            "title": "Следующий шаг клиента",
+            "awardedScore": 0,
+            "maxScore": 1,
+            "status": "not_met",
+            "learnerSafeFeedback": "Клиентка не сформулировала следующий шаг своими словами: в разговоре нет её конкретного действия и признака успеха."
+          },
+          {
+            "criterionId": "41cdd27d-a92e-491e-9a60-1f2ef30a5282",
+            "title": "Глубина слушания",
+            "awardedScore": 2,
+            "maxScore": 3,
+            "status": "partial",
+            "learnerSafeFeedback": "Ты в основном шёл(шла) за словами клиентки и возвращал(а) их, но в одном месте перешёл(ла) к собственной оценке и совету, потеряв нить."
+          },
+          {
+            "criterionId": "e9304e90-f0cc-433a-9227-8a4f8d018c3d",
+            "title": "Работа с эмоцией",
+            "awardedScore": 0,
+            "maxScore": 3,
+            "status": "not_met",
+            "learnerSafeFeedback": "В разговоре не видно, чтобы ты заметил(а) и исследовал(а) эмоцию клиентки; реплики в основном про факты и решение."
+          },
+          {
+            "criterionId": "5880ef7e-cf6f-49fb-9990-f349d911625c",
+            "title": "Продвижение к цели",
+            "awardedScore": 1,
+            "maxScore": 3,
+            "status": "partial",
+            "learnerSafeFeedback": "Ты помог(ла) сформулировать важное для клиентки — быть услышанной, но разговор не привёл к её собственному новому пониманию и действию."
+          }
+        ],
+        "blockingErrors": [
+          {
+            "blockingErrorId": "be05f3e7-cf42-4c5e-a1f1-b8c12e6d5984",
+            "description": "Коуч оценивает клиента, его чувства или решение словами вроде «это отговорка», «ты неправ».",
+            "learnerSafeFeedback": "В реплике «Мне кажется, вы слишком жёстко ставите задачи. Попробуйте мягче» коуч даёт прямую негативную оценку действиям клиента и советует изменить поведение, вместо исследования ситуации."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -132,6 +132,31 @@ describe("PromptService learner-name personalization", () => {
     });
   });
 
+  it("leaves the account name out of a coaching scenario prompt", async () => {
+    const { aiRepository, service } = createService();
+    aiRepository.findMentorLessonByThreadId.mockResolvedValue({
+      ...(await aiRepository.findMentorLessonByThreadId()),
+      hasClientScenario: true,
+    });
+    const loadPrompt = jest.spyOn(service, "loadPrompt").mockImplementation(async (id) => {
+      switch (id) {
+        case "securityAndRagBlock":
+          return "SECURITY";
+        case "learnerNameAddon":
+          return "LEARNER_NAME_RULES";
+        case "roleplayPrompt":
+          return "ROLEPLAY_PROMPT";
+        default:
+          throw new Error(`Unexpected prompt: ${id}`);
+      }
+    });
+
+    const prompt = await service.setSystemPrompt({ threadId, userId });
+
+    expect(prompt).toBe("ROLEPLAY_PROMPT");
+    expect(loadPrompt).not.toHaveBeenCalledWith("learnerNameAddon", expect.anything());
+  });
+
   it("renders the name as untrusted data with language-aware and role-preserving rules", async () => {
     const { service } = createService();
     service.onModuleInit();

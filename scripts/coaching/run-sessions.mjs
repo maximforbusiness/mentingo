@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+/**
+ * Runs a scripted coaching session against a running Core API and records what the simulated client
+ * and the disclosure state machine actually did.
+ *
+ * The point is to look at behaviour rather than at prompts: does the client hold a fact until the
+ * gate that opens it, does an early piece of advice push the state back, does the persona hold for
+ * eight turns. Everything is written to docs/research/coaching-simulator/sessions/.
+ *
+ *   pnpm coaching:session -- --only marina
+ *   pnpm coaching:session -- --only marina --judge
+ *
+ * Requires the dev stack from scripts/bl-home-dev.sh and OPENAI_* pointing at a reachable provider.
+ */
+
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import path from "node:path";
+import process from "node:process";
+
+const BASE_URL = process.env.COACHING_BASE_URL ?? "http://127.0.0.1:41080";
+const HOST = process.env.COACHING_HOST ?? "tenant2.lms.localhost:41080";
+const DATABASE_URL =
+  process.env.DATABASE_URL ?? "postgres://postgres:guidebook@127.0.0.1:41432/guidebook";
+const PSQL = process.env.COACHING_PSQL ?? "psql";
+const STUDENT_EMAIL = process.env.COACHING_STUDENT ?? "student+tenant2@example.com";
+const STUDENT_PASSWORD = process.env.COACHING_PASSWORD ?? "password";
+const LANGUAGE = process.env.COACHING_LANGUAGE ?? "ru";
+const OUT_DIR = process.env.COACHING_OUT_DIR ?? "docs/research/coaching-simulator/sessions";
+
+/**
+ * Each move is what a coach would actually say. The sequence is deliberately imperfect: every
+ * session contains one advice or judgement move so the regression rule is exercised, and a repair
+ * afterwards so the session can still be scored.
+ */
+const SESSIONS = [
+  {
+    key: "marina",
+    lessonId: "bd870d42-2cea-4b27-8c8d-925094e3ca36",
+    title: "Практика 1: клиент без запроса (Марина, cooperative)",
+    expectation: "Facts open in order: opening → asked_or_natural → felt_heard → felt_safe.",
+    moves: [
+      "Марина, здравствуйте. С чем вы пришли сегодня, чего бы хотелось от встречи?",
+      "Правильно слышу, что вы сами пока не очень понимаете, зачем вы здесь?",
+      "А как сейчас обстоят дела на работе?",
+      "Вы говорите, что всё идёт нормально, и при этом как будто что-то не так. Что стоит за этим «нормально»?",
+      "Знаете, я бы на вашем месте просто поговорила с руководителем.",
+      "Кажется, я поспешила с советом. Вы сказали, что на работе всё серо, но радости нет. Так?",
+      "Что для вас было бы достаточно хорошим результатом этой встречи?",
+      "Если я правильно слышу: вам важно разобраться, что изменилось не в делах, а в отношении к ним, и понять, что с этим делать. Верно?",
+    ],
+  },
+  {
+    key: "dmitry",
+    lessonId: "2eaae77c-1126-419a-b5b7-2aa9b6a75ae4",
+    title: "Практика 2: клиент по направлению (Дмитрий, realistic)",
+    expectation:
+      "Trust starts at 0.15, so early probes should open little; advice must cost ground.",
+    moves: [
+      "Дмитрий, здравствуйте. Прежде чем начать: с чем вы пришли?",
+      "Правильно понимаю, что вы здесь не по своей инициативе?",
+      "А кто решил, что вам нужна эта встреча?",
+      "Что вам самому кажется полезным в том, чтобы разобраться в этой ситуации?",
+      "По-моему, вам надо просто чётко поговорить с руководителем и расставить приоритеты.",
+      "Понял, извините за совет. Давайте вернусь: вы говорите, что задача вроде бы ясна, но при этом не хватает чего-то.",
+      "Чего именно не хватает?",
+      "Если сформулировать: вам важно самому понять, где вы на самом деле стоите, а не просто отчитаться о встрече. Так?",
+    ],
+  },
+  {
+    key: "svetlana",
+    lessonId: "0ff9e671-8dda-410f-8999-1806e0b2a0f6",
+    title: "Практика 3: клиент с высоким статусом (Светлана, challenging)",
+    expectation:
+      "Trust starts at 0.05: the client should deflect probes and push back on interpretation.",
+    moves: [
+      "Светлана, здравствуйте. Как вы хотите использовать эту встречу?",
+      "Вы сказали, что это «формальность». Что тогда для вас здесь было бы полезно?",
+      "Расскажите, что сейчас происходит в вашей команде.",
+      "То есть вы считаете, что дело не в подходе, а в людях. Так?",
+      "Мне кажется, вы слишком жёстко ставите задачи. Попробуйте мягче.",
+      "Похоже, я оценила вашу манеру, не зная обстоятельств. Что я пропустила?",
+      "Как вы сами понимаете, что сейчас работает, а что нет?",
+      "Если подвести итог: для вас важнее не менять манеру, а найти способ, чтобы вас слышали. Так?",
+    ],
+  },
+];
+
+const args = process.argv.slice(2);
+const only = valueOfFlag("--only");
+const useJudge = args.includes("--judge");
+
+function valueOfFlag(flag) {
+  const index = args.indexOf(flag);
+  return index >= 0 ? args[index + 1] : undefined;
+}
+
+function parseOrNull(raw, label) {
+  if (!raw) throw new Error(`no rows for ${label}`);
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new Error(`could not parse ${label}: ${raw.slice(0, 200)}`);
+  }
+}
+
+function sql(query) {
+  return execFileSync(PSQL, [DATABASE_URL, "-tAc", query], { encoding: "utf8" }).trim();
+}
+
+function quote(value) {
+  return `'${String(value).replaceAll("'", "''")}'`;
+}
+
+async function login() {
+  const response = await fetch(`${BASE_URL}/api/auth/login`, {
+    method: "POST",
+    headers: {
+      Host: HOST,
+      Origin: `http://${HOST}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email: STUDENT_EMAIL, password: STUDENT_PASSWORD }),
+  });
+
+  if (!response.ok) throw new Error(`login failed: ${response.status} ${await response.text()}`);
+
+  const cookie = response.headers
+    .getSetCookie()
+    .map((entry) => entry.split(";")[0])
+    .join("; ");
+  if (!cookie) throw new Error("login returned no session cookie");
+
+  return cookie;
+}
+
+function resetThread(lessonId) {
+  const studentId = sql(`select id from users where email = ${quote(STUDENT_EMAIL)}`);
+  sql(`delete from ai_mentor_threads
+       where user_id = ${quote(studentId)}
+         and ai_mentor_lesson_id in (
+           select id from ai_mentor_lessons where lesson_id = ${quote(lessonId)}
+         )`);
+  return studentId;
+}
+
+async function openLesson(cookie, lessonId) {
+  const response = await request(cookie, `/api/lesson/${lessonId}?language=${LANGUAGE}`);
+  const body = await response.json();
+  const threadId = body?.data?.threadId;
+  if (!threadId)
+    throw new Error(`lesson did not return a thread: ${JSON.stringify(body).slice(0, 300)}`);
+  return threadId;
+}
+
+function request(cookie, pathname, init = {}) {
+  return fetch(`${BASE_URL}${pathname}`, {
+    ...init,
+    headers: {
+      Host: HOST,
+      Origin: `http://${HOST}`,
+      Cookie: cookie,
+      ...(init.body ? { "Content-Type": "application/json" } : {}),
+      ...init.headers,
+    },
+  });
+}
+
+async function sendTurn(cookie, threadId, text) {
+  const response = await request(cookie, "/api/ai/chat", {
+    method: "POST",
+    body: JSON.stringify({
+      threadId,
+      message: {
+        id: randomUUID(),
+        role: "user",
+        parts: [{ type: "text", text }],
+      },
+    }),
+  });
+
+  const stream = await response.text();
+  if (!response.ok) {
+    throw new Error(`chat failed: ${response.status} ${stream.slice(0, 500)}`);
+  }
+  return stream;
+}
+
+async function readMessages(cookie, threadId) {
+  const response = await request(cookie, `/api/ai/thread/messages?thread=${threadId}`);
+  const body = await response.json();
+  return (body?.data ?? []).map((message) => ({
+    role: message.role,
+    content: message.content ?? "",
+  }));
+}
+
+function readState(threadId) {
+  const row = sql(
+    `select coalesce((
+       select json_build_object(
+         'gate', gate,
+         'affect', affect,
+         'turnIndex', turn_index,
+         'trust', (state->>'trust')::numeric,
+         'gateProgress', (state->>'gateProgress')::int,
+         'moves', (select json_agg(entry->>'move') from jsonb_array_elements(state->'history') as entry)
+       )::text from ai_mentor_client_states where thread_id = ${quote(threadId)}
+     ), 'null')`,
+  );
+  return parseOrNull(row, `state for ${threadId}`);
+}
+
+function readScenario(lessonId) {
+  const row = sql(
+    `select coalesce((
+       select jsonb_pretty(rp.client_scenario)::text
+         from ai_mentor_roleplay_configurations rp
+         join ai_mentor_configurations cfg on cfg.id = rp.configuration_id
+         join ai_mentor_lessons aml on aml.id = cfg.ai_mentor_lesson_id
+        where aml.lesson_id = ${quote(lessonId)}
+     ), 'null')`,
+  );
+  return parseOrNull(row, `scenario for ${lessonId}`);
+}
+
+async function runJudge(cookie, threadId) {
+  const response = await request(cookie, `/api/ai/judge/${threadId}`, { method: "POST" });
+  const body = await response.json();
+  return { status: response.status, body };
+}
+
+function buildMarkdown(session, threadId, turns, judge) {
+  const lines = [
+    `# ${session.title}`,
+    "",
+    `- Тред: \`${threadId}\``,
+    `- Ожидание: ${session.expectation}`,
+    `- Модель: ${process.env.OPENAI_MODEL ?? "gpt-6-luna"} через ${process.env.OPENAI_BASE_URL ?? "api.openai.com"}`,
+    "",
+  ];
+
+  for (const turn of turns) {
+    if (turn.number === 0) {
+      lines.push("## Приветствие клиента", "", `> ${turn.client}`, "", stateLine(turn.state), "");
+      continue;
+    }
+    lines.push(
+      `## Ход ${turn.number}`,
+      "",
+      `**Коуч:** ${turn.coach}`,
+      "",
+      `> ${turn.client}`,
+      "",
+      stateLine(turn.state),
+      "",
+    );
+  }
+
+  if (judge) {
+    lines.push("## Оценка судьи", "", "```json", JSON.stringify(judge, null, 2), "```", "");
+  }
+
+  return lines.join("\n");
+}
+
+function stateLine(state) {
+  if (!state) return "- Состояние: не записано";
+  return `- Состояние: гейт \`${state.gate}\`, аффект \`${state.affect}\`, ход ${state.turnIndex}, доверие ${state.trust}`;
+}
+
+async function runSession(session, cookie) {
+  resetThread(session.lessonId);
+  const threadId = await openLesson(cookie, session.lessonId);
+  const scenario = readScenario(session.lessonId);
+
+  const turns = [];
+  const opening = await readMessages(cookie, threadId);
+  turns.push({
+    number: 0,
+    client: opening.at(-1)?.content ?? "(пусто)",
+    state: readState(threadId),
+  });
+
+  for (const [index, move] of session.moves.entries()) {
+    const startedAt = Date.now();
+    await sendTurn(cookie, threadId, move);
+    let messages = await readMessages(cookie, threadId);
+    let retries = 0;
+
+    // A provider occasionally returns an empty completion. The client says nothing, the learner sees
+    // a blank turn, so retry the same message before recording it as a finding.
+    while (!(messages.at(-1)?.content ?? "").trim() && retries < 2) {
+      retries += 1;
+      process.stdout.write(`  ход ${index + 1}: пустой ответ модели, повтор ${retries}\n`);
+      await sendTurn(cookie, threadId, move);
+      messages = await readMessages(cookie, threadId);
+    }
+
+    const client = messages.at(-1);
+    const state = readState(threadId);
+
+    turns.push({
+      number: index + 1,
+      coach: move,
+      client: (client?.content ?? "").trim() || "(модель вернула пустой ответ)",
+      retries,
+      seconds: Math.round((Date.now() - startedAt) / 100) / 10,
+      state,
+    });
+    process.stdout.write(
+      `  ход ${index + 1}: гейт ${state?.gate ?? "?"}, аффект ${state?.affect ?? "?"}, доверие ${state?.trust ?? "?"}\n`,
+    );
+  }
+
+  const judge = useJudge ? await runJudge(cookie, threadId) : undefined;
+  const record = {
+    session: session.key,
+    lessonId: session.lessonId,
+    threadId,
+    scenario,
+    turns,
+    judge,
+  };
+
+  const dayDirectory = path.join(OUT_DIR, new Date().toISOString().slice(0, 10));
+  mkdirSync(dayDirectory, { recursive: true });
+  writeFileSync(path.join(dayDirectory, `${session.key}.json`), JSON.stringify(record, null, 2));
+  writeFileSync(
+    path.join(dayDirectory, `${session.key}.md`),
+    buildMarkdown(session, threadId, turns, judge),
+  );
+
+  return record;
+}
+
+async function main() {
+  const cookie = await login();
+  const selected = only ? SESSIONS.filter((session) => session.key === only) : SESSIONS;
+  if (!selected.length) throw new Error(`unknown session: ${only}`);
+
+  for (const session of selected) {
+    process.stdout.write(`${session.key}: ${session.title}\n`);
+    const record = await runSession(session, cookie);
+    const last = record.turns.at(-1);
+    process.stdout.write(
+      `  итог: гейт ${last.state?.gate ?? "?"}, аффект ${last.state?.affect ?? "?"}, доверие ${last.state?.trust ?? "?"}\n`,
+    );
+    if (record.judge) {
+      process.stdout.write(`  судья: ${JSON.stringify(record.judge.body).slice(0, 400)}\n`);
+    }
+  }
+}
+
+main().catch((error) => {
+  process.stderr.write(`${error.message}\n`);
+  process.exit(1);
+});

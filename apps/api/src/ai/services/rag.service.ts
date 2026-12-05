@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 
 import { CHUNK_NEIGHBOURS, TOP_K_EMBEDDINGS } from "src/ai/ai.constants";
 import { RagRepository } from "src/ai/repositories/rag.repository";
@@ -10,11 +10,17 @@ import type { UUIDType } from "src/common";
 
 @Injectable()
 export class RagService {
+  private readonly logger = new Logger(RagService.name);
+
   constructor(
     private readonly ragRepository: RagRepository,
     private readonly aiRuntimeService: AiRuntimeService,
   ) {}
 
+  /**
+   * Retrieval is optional context for the mentor: when the embedding provider is unavailable or
+   * misconfigured the lesson must keep working without it instead of failing the whole reply.
+   */
   async getContext(
     content: string,
     lessonId: UUIDType,
@@ -29,7 +35,16 @@ export class RagService {
       fileName: unknown;
     }[];
   }> {
-    const embedding = await this.getEmbedding(content);
+    let embedding: number[];
+
+    try {
+      embedding = await this.getEmbedding(content);
+    } catch (error) {
+      this.logger.warn(
+        `Skipping lesson context because the embedding request failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return { chunks: [] };
+    }
 
     const chunks = await this.ragRepository.findTopKDocumentChunksWithNeighboursForAiMentorLesson(
       lessonId,

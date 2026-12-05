@@ -262,10 +262,11 @@ export class PromptService implements OnModuleInit {
       language: userLanguage,
     });
 
-    const learnerNameAddon = await this.loadPrompt("learnerNameAddon", {
-      learnerFirstName: lesson.learnerFirstName,
-      language: userLanguage,
-    });
+    const buildLearnerNameAddon = () =>
+      this.loadPrompt("learnerNameAddon", {
+        learnerFirstName: lesson.learnerFirstName,
+        language: userLanguage,
+      });
 
     const commonPromptVariables = {
       lessonTitle: lesson.title,
@@ -309,7 +310,14 @@ export class PromptService implements OnModuleInit {
         throw new BadRequestException("common.error.aiMentorConfigurationIncomplete");
       });
 
-    const prompt = `${mentorPrompt}\n\n${learnerNameAddon}`;
+    /**
+     * A coaching client is a stranger in a scene, not a platform host: the account name would leak
+     * into the roleplay ("Здравствуйте, <имя профиля>") and break the character, so scenarios with a
+     * disclosure policy address the coach only as their character would.
+     */
+    const prompt = lesson.hasClientScenario
+      ? mentorPrompt
+      : `${mentorPrompt}\n\n${await buildLearnerNameAddon()}`;
 
     return prompt;
   }

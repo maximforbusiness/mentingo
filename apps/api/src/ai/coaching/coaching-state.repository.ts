@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { eq, or } from "drizzle-orm";
+import { eq, or, sql } from "drizzle-orm";
 
 import { DatabasePg } from "src/common";
 import { DB } from "src/storage/db/db.providers";
@@ -78,9 +78,13 @@ export class CoachingStateRepository {
   }
 
   async saveState(threadId: UUIDType, state: CoachingClientState): Promise<void> {
+    // The explicit cast keeps the value a JSON object: letting the driver serialise the parameter
+    // stores a JSON string instead, which reads back correctly but makes state fields invisible to
+    // SQL (`state->>'gate'` returns null).
+    const stateValue = sql`${state}::jsonb`;
     const values = {
       threadId,
-      state,
+      state: stateValue,
       gate: state.gate,
       affect: state.affect,
       turnIndex: state.turnIndex,
@@ -92,7 +96,7 @@ export class CoachingStateRepository {
       .onConflictDoUpdate({
         target: aiMentorClientStates.threadId,
         set: {
-          state: values.state,
+          state: stateValue,
           gate: values.gate,
           affect: values.affect,
           turnIndex: values.turnIndex,

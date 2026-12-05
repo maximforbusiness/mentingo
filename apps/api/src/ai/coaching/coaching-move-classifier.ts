@@ -27,13 +27,19 @@ const MOVE_CUES = {
       "ты неправ",
       "ты неправа",
       "это неправильно",
+      "это неверно",
       "ты ошибаешься",
+      "вы ошибаетесь",
       "ты должен был",
       "ты должна была",
       "это отговорка",
       "так нельзя",
       "ты всегда",
       "ты никогда",
+      "вы всегда",
+      "вы никогда",
+      "вы слишком",
+      "ты слишком",
     ],
     pl: [
       "nie masz racji",
@@ -63,16 +69,35 @@ const MOVE_CUES = {
       "тебе надо",
       "ты должен",
       "ты должна",
+      "вам нужно",
+      "вам надо",
+      "вам стоит",
+      "вам следует",
+      "тебе стоит",
+      "тебе следует",
+      "вы должны",
       "я бы посоветовал",
       "я бы посоветовала",
       "я бы рекомендовал",
       "я бы рекомендовала",
+      "я бы предложил",
+      "я бы предложила",
       "советую",
+      "рекомендую",
       "попробуй",
+      "попробуйте",
       "лучше всего",
       "я бы на твоём месте",
       "я бы на твоем месте",
+      "я бы на вашем месте",
+      "на вашем месте",
+      "на твоём месте",
       "почему бы тебе не",
+      "почему бы вам не",
+      "надо просто",
+      "нужно просто",
+      "просто поговорите",
+      "просто скажите",
     ],
     pl: [
       "powinieneś",
@@ -155,9 +180,25 @@ const MOVE_CUES = {
       "вы чувствуете",
       "ты ощущаешь",
       "звучит так, будто",
+      "звучит",
       "мне слышится",
+      "я слышу",
       "похоже, ты",
+      "похоже, вы",
+      "похоже",
       "как будто ты",
+      "как будто вы",
+      "как будто",
+      "ты говоришь",
+      "вы говорите",
+      "ты сказал",
+      "вы сказали",
+      "мне кажется",
+      "кажется, ты",
+      "кажется, вы",
+      "у меня ощущение",
+      "я замечаю",
+      "я вижу, что",
     ],
     pl: ["czujesz", "słyszę, że", "brzmi jak", "wygląda na to, że"],
   },
@@ -176,16 +217,62 @@ const MOVE_CUES = {
       "резюмирую",
       "если я правильно понял",
       "если я правильно поняла",
+      "если я правильно понимаю",
+      "если я правильно слышу",
+      "правильно слышу",
+      "правильно понимаю",
+      "если сформулировать",
+      "если подвести итог",
+      "то есть вы",
+      "то есть ты",
+      "получается",
       "итак,",
     ],
     pl: ["podsumowując", "jeśli dobrze rozumiem", "reasumując"],
   },
 } as const;
 
+/**
+ * Invitations are questions in everything but punctuation: "tell me what is happening" opens the
+ * client the same way as "what is happening?".
+ */
+const INVITATION_CUES: Partial<Record<SupportedLanguages, readonly string[]>> = {
+  en: ["tell me", "describe", "walk me through"],
+  ru: ["расскажи", "расскажите", "опиши", "опишите", "поделись", "поделитесь"],
+  pl: ["opowiedz", "opisz", "powiedz mi"],
+};
+
 const OPEN_QUESTION_CUES: Partial<Record<SupportedLanguages, readonly string[]>> = {
-  en: ["what", "how", "why", "tell me", "what would", "in what way"],
-  ru: ["что", "как", "почему", "расскажи", "расскажите", "каким образом"],
-  pl: ["co", "jak", "dlaczego", "opowiedz", "w jaki sposób"],
+  en: ["what", "how", "why", "tell me", "what would", "in what way", "what else", "which"],
+  ru: [
+    "что",
+    "чего",
+    "чем",
+    "о чём",
+    "о чем",
+    "в чём",
+    "в чем",
+    "зачем",
+    "как",
+    "почему",
+    "какой",
+    "какая",
+    "какие",
+    "куда",
+    "откуда",
+    "сколько",
+    "насколько",
+    "что для вас",
+    "что для тебя",
+    "расскажи",
+    "расскажите",
+    "опиши",
+    "опишите",
+    "каким образом",
+    "как вы",
+    "как ты",
+  ],
+  pl: ["co", "jak", "dlaczego", "opowiedz", "w jaki sposób", "czego", "czym", "gdzie", "kiedy"],
 };
 
 /** Behaviours that are decided by literal cues before anything else. */
@@ -231,6 +318,27 @@ const getLanguagesToCheck = (
   return ["en", "ru", "pl"];
 };
 
+const findCueIn = (
+  haystack: string,
+  languages: Array<keyof typeof MOVE_CUES.judgement>,
+  moves: ReadonlyArray<keyof typeof MOVE_CUES>,
+): CoachingMoveClassification | undefined => {
+  for (const move of moves) {
+    for (const language of languages) {
+      const match = MOVE_CUES[move][language].find((cue) => containsPhrase(haystack, cue));
+      if (match) {
+        return {
+          move: move as CoachingCoachMove,
+          confidence: 0.9,
+          matchedRule: `${move}:${language}:${match}`,
+        };
+      }
+    }
+  }
+
+  return undefined;
+};
+
 export const classifyCoachMove = (input: {
   content: string;
   language?: SupportedLanguages;
@@ -240,27 +348,47 @@ export const classifyCoachMove = (input: {
 
   if (!text) return { move: COACHING_COACH_MOVE.NEUTRAL, confidence: 0.3, matchedRule: "empty" };
 
-  const findCue = (move: keyof typeof MOVE_CUES) => {
-    for (const language of languages) {
-      const match = MOVE_CUES[move][language].find((cue) => containsPhrase(text, cue));
-      if (match) return `${move}:${language}:${match}`;
-    }
-
-    return undefined;
-  };
-
   for (const move of CUE_FIRST_MOVES) {
-    const matchedRule = findCue(move);
-    if (matchedRule) return { move, confidence: 0.9, matchedRule };
+    const classification = findCueIn(text, languages, [move]);
+    if (classification) return classification;
   }
 
-  const isQuestion = text.includes("?") || text.includes("¿");
+  const isQuestion = text.search(/[?¿]/) >= 0;
+
+  /**
+   * A coach often names what they heard and then checks it: "you said X ... right?". The check-back
+   * tag is what distinguishes that from a genuine question such as "what do you feel?".
+   */
+  /**
+   * The opening clause decides when it is a declaration: "правильно слышу, что ..." hears the client
+   * before it asks anything. A clause that starts with an interrogative stays a question.
+   */
+  const firstClause = text.split(/[.!?;:]|,\s+(?=\S)/u)[0] ?? "";
+  const startsWithQuestionWord = languages
+    .flatMap((language) => OPEN_QUESTION_CUES[language] ?? [])
+    .some((cue) => new RegExp(`^${escapeRegExp(cue)}(?!\\p{L})`, "u").test(firstClause));
+
+  if (firstClause && !startsWithQuestionWord) {
+    const declarationRule = findCueIn(firstClause, languages, CUE_AFTER_QUESTION_MOVES);
+    if (declarationRule) return { ...declarationRule, confidence: 0.8 };
+  }
+
+  const checkBack = text.match(/(?:так|верно|правильно|да)\s*[?]\s*$/u);
+  if (checkBack?.index !== undefined) {
+    const beforeCheckBack = text.slice(0, checkBack.index);
+    const declarationRule = findCueIn(beforeCheckBack, languages, CUE_AFTER_QUESTION_MOVES);
+    if (declarationRule) return { ...declarationRule, confidence: 0.75 };
+  }
+
+  const matchesAny = (cues: Partial<Record<SupportedLanguages, readonly string[]>>) =>
+    languages.flatMap((language) => cues[language] ?? []).some((cue) => containsPhrase(text, cue));
+
+  if (!isQuestion && matchesAny(INVITATION_CUES)) {
+    return { move: COACHING_COACH_MOVE.OPEN_QUESTION, confidence: 0.55, matchedRule: "invitation" };
+  }
 
   if (isQuestion) {
-    const openCues = languages.flatMap((language) => OPEN_QUESTION_CUES[language] ?? []);
-    const isOpen = openCues.some((cue) => containsPhrase(text, cue));
-
-    return isOpen
+    return matchesAny(OPEN_QUESTION_CUES)
       ? { move: COACHING_COACH_MOVE.OPEN_QUESTION, confidence: 0.6, matchedRule: "question:open" }
       : {
           move: COACHING_COACH_MOVE.CLOSED_QUESTION,
@@ -270,8 +398,8 @@ export const classifyCoachMove = (input: {
   }
 
   for (const move of CUE_AFTER_QUESTION_MOVES) {
-    const matchedRule = findCue(move);
-    if (matchedRule) return { move, confidence: 0.9, matchedRule };
+    const classification = findCueIn(text, languages, [move]);
+    if (classification) return classification;
   }
 
   return { move: COACHING_COACH_MOVE.NEUTRAL, confidence: 0.4, matchedRule: "fallback:neutral" };

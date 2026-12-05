@@ -320,6 +320,7 @@ export class AiRepository {
           'AI Mentor'
         )`,
         learnerFirstName: users.firstName,
+        hasClientScenario: sql<boolean>`${aiMentorRoleplayConfigurations.clientScenario} IS NOT NULL`,
       })
       .from(aiMentorThreads)
       .leftJoin(aiMentorLessons, eq(aiMentorThreads.aiMentorLessonId, aiMentorLessons.id))

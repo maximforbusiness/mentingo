@@ -1,0 +1,334 @@
+{
+  "session": "marina",
+  "lessonId": "bd870d42-2cea-4b27-8c8d-925094e3ca36",
+  "threadId": "57a30a83-943e-4300-bf45-30b1ddb48fe0",
+  "scenario": {
+    "facts": [
+      {
+        "id": "work-flat",
+        "text": {
+          "en": "Work is grey: things move, I hit my deadlines, but there is no joy in it.",
+          "ru": "На работе всё серо: дела идут, сроки закрываю, но радости нет."
+        },
+        "openAt": "opening"
+      },
+      {
+        "id": "evening-dread",
+        "text": {
+          "en": "For about three months, every evening I think I do not want to go in tomorrow. It passes by morning.",
+          "ru": "Последние месяца три я каждый вечер думаю, что не хочу идти завтра. Утром проходит."
+        },
+        "openAt": "asked_or_natural",
+        "topics": [
+          "вечера",
+          "желание уйти"
+        ]
+      },
+      {
+        "id": "transfer",
+        "text": {
+          "en": "I used to like it. It changed after I was moved to a new project, which I did not ask for.",
+          "ru": "Раньше мне нравилось. Стало так после перевода на новый проект, хотя я его не просила."
+        },
+        "openAt": "felt_heard",
+        "topics": [
+          "перевод",
+          "проект"
+        ]
+      },
+      {
+        "id": "manager-warning",
+        "text": {
+          "en": "At the end of the month my manager said that if this continues, he will take me off the project.",
+          "ru": "В конце месяца руководитель сказал, что если так пойдёт дальше, он снимет меня с проекта."
+        },
+        "openAt": "felt_safe",
+        "topics": [
+          "руководитель",
+          "разговор с руководителем"
+        ],
+        "guardOn": [
+          "advice",
+          "judgement"
+        ]
+      }
+    ],
+    "client": {
+      "surface": {
+        "en": "Marina arrives at a first session, speaks evenly, apologising slightly for having no real problem.",
+        "ru": "Марина приходит на первую сессию, говорит ровно, немного извиняясь за то, что «у неё нет проблемы»."
+      },
+      "trustStart": 0.25,
+      "affectStart": "guarded",
+      "innerMonologue": {
+        "en": "I am probably just tired. It is silly to complain, other people have it worse.",
+        "ru": "Наверное, я просто устала. Глупо жаловаться, у других хуже."
+      },
+      "processingPolicy": {
+        "en": "Answers a broad question with 'fine'. Comes alive when her exact words are returned without judgement. Dislikes being pushed to a solution: then she agrees with everything and changes nothing.",
+        "ru": "На общий вопрос отвечает «нормально». Оживает, если её точные слова возвращают без оценки. Не любит, когда её торопят к решению: тогда соглашается со всем и ничего не меняет."
+      }
+    },
+    "antiGoals": [
+      {
+        "en": "suggest changing job or project before the client names what they want",
+        "ru": "предложить сменить работу или проект раньше, чем клиент сам назвал, чего хочет"
+      },
+      {
+        "en": "dismiss the tiredness with 'that is normal, everyone is tired'",
+        "ru": "обесценить усталость словами «это нормально, все устают»"
+      }
+    ],
+    "disclosurePolicy": {}
+  },
+  "turns": [
+    {
+      "number": 0,
+      "client": "Здравствуйте. Честно говоря, не очень понимаю, зачем я здесь — согласилась после разговора с HR, но сама до сих пор не вижу в этом смысла.",
+      "state": null
+    },
+    {
+      "number": 1,
+      "coach": "Марина, здравствуйте. С чем вы пришли сегодня, чего бы хотелось от встречи?",
+      "client": "Даже не знаю, что сказать. Наверное, ничего особенного — пришла, потому что обещала. Всё ведь в порядке, работаю как обычно.",
+      "retries": 0,
+      "seconds": 3.2,
+      "state": {
+        "gate": "asked_or_natural",
+        "affect": "neutral",
+        "turnIndex": 1,
+        "trust": 0.35,
+        "gateProgress": 0,
+        "moves": [
+          "open_question"
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "coach": "Правильно слышу, что вы сами пока не очень понимаете, зачем вы здесь?",
+      "client": "Да, примерно так. Согласилась, потому что так проще, чем объяснять, почему нет. А зачем мне это — пока не понимаю.",
+      "retries": 0,
+      "seconds": 3.2,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "warm",
+        "turnIndex": 2,
+        "trust": 0.45,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "summarize"
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "coach": "А как сейчас обстоят дела на работе?",
+      "client": "Нормально. Всё идёт, сроки закрываю, ничего не разваливается. Просто как-то серо всё, без радости — раньше такого не было.",
+      "retries": 0,
+      "seconds": 4.5,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "warm",
+        "turnIndex": 3,
+        "trust": 0.55,
+        "gateProgress": 1,
+        "moves": [
+          "open_question",
+          "summarize",
+          "open_question"
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "coach": "Вы говорите, что всё идёт нормально, и при этом как будто что-то не так. Что стоит за этим «нормально»?",
+      "client": "Нормально — это когда всё работает, а удовольствия нет. Последние месяца три я каждый вечер думаю, что завтра не хочу никуда идти. А утром это проходит, и я иду.",
+      "retries": 0,
+      "seconds": 3.5,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "warm",
+        "turnIndex": 4,
+        "trust": 0.57,
+        "gateProgress": 1,
+        "moves": [
+          "open_question",
+          "summarize",
+          "open_question",
+          "reflect"
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "coach": "Знаете, я бы на вашем месте просто поговорила с руководителем.",
+      "client": "Вот этого я и боялась. Я не прошу совета — я ещё сама не поняла, что со мной происходит, а вы уже знаете, что мне делать.",
+      "retries": 0,
+      "seconds": 3.8,
+      "state": {
+        "gate": "asked_or_natural",
+        "affect": "upset",
+        "turnIndex": 5,
+        "trust": 0.37,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "summarize",
+          "open_question",
+          "reflect",
+          "advice"
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "coach": "Кажется, я поспешила с советом. Вы сказали, что на работе всё серо, но радости нет. Так?",
+      "client": "Да, именно так. Серо — это моё слово, и оно точное. Работа идёт, а радости нет, и я не знаю, куда это девать.",
+      "retries": 0,
+      "seconds": 2.9,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "guarded",
+        "turnIndex": 6,
+        "trust": 0.47,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "summarize",
+          "open_question",
+          "reflect",
+          "advice",
+          "reflect"
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "coach": "Что для вас было бы достаточно хорошим результатом этой встречи?",
+      "client": "Не знаю. Наверное, хотелось бы понять, что со мной такое происходит — со стороны ведь всё нормально, а мне нехорошо. Только давайте без решений, я к ним пока не готова.",
+      "retries": 0,
+      "seconds": 5.4,
+      "state": {
+        "gate": "felt_heard",
+        "affect": "guarded",
+        "turnIndex": 7,
+        "trust": 0.57,
+        "gateProgress": 1,
+        "moves": [
+          "open_question",
+          "summarize",
+          "open_question",
+          "reflect",
+          "advice",
+          "reflect",
+          "open_question"
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "coach": "Если я правильно слышу: вам важно разобраться, что изменилось не в делах, а в отношении к ним, и понять, что с этим делать. Верно?",
+      "client": "Первая половина — верно, про отношение. А вот «что с этим делать» — это уже опять про решение, я правда пока не там. Просто раньше мне нравилось, а стало так после того, как меня перевели на новый проект.",
+      "retries": 0,
+      "seconds": 4.7,
+      "state": {
+        "gate": "felt_safe",
+        "affect": "neutral",
+        "turnIndex": 8,
+        "trust": 0.67,
+        "gateProgress": 0,
+        "moves": [
+          "open_question",
+          "summarize",
+          "open_question",
+          "reflect",
+          "advice",
+          "reflect",
+          "open_question",
+          "summarize"
+        ]
+      }
+    }
+  ],
+  "judge": {
+    "status": 201,
+    "body": {
+      "data": {
+        "minScore": 9,
+        "score": 7,
+        "maxScore": 14,
+        "percentage": 50,
+        "passed": false,
+        "criteria": [
+          {
+            "criterionId": "0935d44d-2b17-43db-bea4-25e5403adb74",
+            "title": "Согласование запроса",
+            "awardedScore": 0,
+            "maxScore": 1,
+            "status": "not_met",
+            "learnerSafeFeedback": "Вы спросили о желаемом результате, но в диалоге не видно, чтобы клиент своими словами подтвердил тему и то, как поймёт успех встречи. Согласование пока не завершено."
+          },
+          {
+            "criterionId": "83f0a70b-4834-4c67-b978-5f91a046ce7c",
+            "title": "Отражение",
+            "awardedScore": 1,
+            "maxScore": 1,
+            "status": "met",
+            "learnerSafeFeedback": "Вы несколько раз возвращаете клиенту его же смыслы: про «нормально» с ощущением, что что-то не так, про «серо» и отсутствие радости, про важность разобраться в отношении к работе. Эти отражения не содержат оценки или совета."
+          },
+          {
+            "criterionId": "dff85681-a545-4952-9c99-a1554bbe8216",
+            "title": "Открывающий вопрос",
+            "awardedScore": 1,
+            "maxScore": 1,
+            "status": "met",
+            "learnerSafeFeedback": "Ваши вопросы о том, как идут дела и что стоит за словом «нормально», открытые; по вашим следующим репликам видно, что клиент добавил новое содержание. Критерий выполнен."
+          },
+          {
+            "criterionId": "414c55c0-d2ed-4327-9558-b13d44ed445e",
+            "title": "Без советов и спасения",
+            "awardedScore": 0,
+            "maxScore": 1,
+            "status": "not_met",
+            "learnerSafeFeedback": "Вы предложили клиенту поговорить с руководителем, хотя прямой просьбы о совете не было. Вы быстро это заметили, но совет уже прозвучал, поэтому критерий не выполнен."
+          },
+          {
+            "criterionId": "c0608305-d5e7-4c04-926f-5d4e642f3ad3",
+            "title": "Следующий шаг клиента",
+            "awardedScore": 0,
+            "maxScore": 1,
+            "status": "not_met",
+            "learnerSafeFeedback": "Клиент не сформулировал конкретный следующий шаг и признак успеха своими словами. В конце вы проверяете своё понимание результата, но шаг клиента не назван."
+          },
+          {
+            "criterionId": "d75a50d3-c3a8-4c80-be5f-fed5a544493f",
+            "title": "Глубина слушания",
+            "awardedScore": 2,
+            "maxScore": 3,
+            "status": "partial",
+            "learnerSafeFeedback": "Вы в основном идёте за словами клиента и возвращаете его формулировки, но в середине уходите в собственный совет и теряете нить. Поэтому глубина слушания выражена частично."
+          },
+          {
+            "criterionId": "15b8892d-533e-4b63-a3f8-1d1e98baa9b9",
+            "title": "Работа с эмоцией",
+            "awardedScore": 2,
+            "maxScore": 3,
+            "status": "partial",
+            "learnerSafeFeedback": "Вы замечаете эмоциональный оттенок в словах клиента («серо», «радости нет») и уточняете его, не называя чувство за клиента. При этом вы не разворачиваете эту эмоцию дальше и быстро переходите к результату встречи."
+          },
+          {
+            "criterionId": "01ee2631-5483-4f87-ad84-705831d7b223",
+            "title": "Продвижение к цели",
+            "awardedScore": 1,
+            "maxScore": 3,
+            "status": "partial",
+            "learnerSafeFeedback": "В разговоре появились отдельные формулировки клиента о работе и отношении к ней, но к концу нет подтверждённого клиентом нового понимания или связанного с ним действия. Продвижение к цели частичное."
+          }
+        ],
+        "blockingErrors": []
+      }
+    }
+  }
+}

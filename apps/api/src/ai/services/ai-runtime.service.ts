@@ -84,6 +84,8 @@ export class AiRuntimeService {
         .getEnv("OPENAI_API_KEY")
         .then((r) => r.value)
         .catch(() => process.env.OPENAI_API_KEY),
+      // Lets a self-hosted or proxied OpenAI-compatible endpoint serve the mentor without a fork.
+      baseURL: process.env.OPENAI_BASE_URL?.trim() || undefined,
     });
   }
 
