@@ -313,6 +313,7 @@ export function evaluateScoreAnswer(parsed, thread) {
     criterionScores: expectedRefs.map((ref) => ({
       criterionRef: ref,
       awardedScore: scores.get(ref),
+      feedback: results.find((item) => item.criterionRef === ref)?.learnerSafeFeedback ?? "",
     })),
     score,
     maxScore,

@@ -115,7 +115,7 @@ const rubricSubjects = (thread) =>
  * Subjects come from the rubric, never from the model's answer: a criterion the model forgot must show up
  * as a failed run, not as a criterion that happens to agree with itself.
  */
-function summariseSubjects(session, subjects, valuesByRef, { runs, totals, passedVerdicts }) {
+function summariseSubjects(session, subjects, valuesByRef, { runs, totals, passedVerdicts, feedbackByRef }) {
   const criteria = subjects.map((subject) => {
     const values = valuesByRef.get(subject.criterionRef) ?? [];
     const counts = new Map();
@@ -132,6 +132,7 @@ function summariseSubjects(session, subjects, valuesByRef, { runs, totals, passe
       modalScore: modalValue,
       agreement: runs > 0 ? modalCount / runs : 0,
       distinctScores: counts.size,
+      feedback: feedbackByRef?.get(subject.criterionRef) ?? [],
     };
   });
 
@@ -251,6 +252,12 @@ async function judgeModel(model, sessions, threadsBySession) {
           runs: sessionResults.length,
           totals: sessionResults.map((result) => result.evaluation.score),
           passedVerdicts: sessionResults.map((result) => result.evaluation.passed),
+          feedbackByRef: collectValues(sessionResults, (result) =>
+            result.evaluation.criterionScores.map((item) => ({
+              criterionRef: item.criterionRef,
+              value: item.feedback,
+            })),
+          ),
         },
       );
     }
