@@ -26,6 +26,7 @@ import {
   evaluateObservationAnswer,
   evaluateScoreAnswer,
   fleissKappa,
+  loadRubricFile,
   loadSessionRecord,
   loadThread,
   mean,
@@ -53,6 +54,7 @@ const onlySession = flag("--session");
 const fromReport = flag("--from-report");
 const tag = flag("--tag");
 const pricesFile = flag("--prices");
+const rubricFile = flag("--rubric");
 const SESSIONS_DIR =
   process.env.COACHING_OUT_DIR ?? "docs/research/coaching-simulator/sessions/2026-12-05";
 const OUT_DIR = process.env.COACHING_MODELS_DIR ?? "docs/research/coaching-simulator/judge-models";
@@ -115,7 +117,12 @@ const rubricSubjects = (thread) =>
  * Subjects come from the rubric, never from the model's answer: a criterion the model forgot must show up
  * as a failed run, not as a criterion that happens to agree with itself.
  */
-function summariseSubjects(session, subjects, valuesByRef, { runs, totals, passedVerdicts, feedbackByRef }) {
+function summariseSubjects(
+  session,
+  subjects,
+  valuesByRef,
+  { runs, totals, passedVerdicts, feedbackByRef },
+) {
   const criteria = subjects.map((subject) => {
     const values = valuesByRef.get(subject.criterionRef) ?? [];
     const counts = new Map();
@@ -262,6 +269,15 @@ async function judgeModel(model, sessions, threadsBySession) {
       );
     }
 
+    const mandatoryRefs = threadsBySession.get(session.key)?.mandatoryRefs ?? [];
+    const gateVerdicts = sessionResults.map((result) =>
+      mandatoryRefs.every(
+        (ref) =>
+          result.evaluation.statuses.find((item) => item.criterionRef === ref)?.status ===
+          "observed",
+      ),
+    );
+
     return summariseSubjects(
       session.key,
       subjects,
@@ -274,7 +290,13 @@ async function judgeModel(model, sessions, threadsBySession) {
       {
         runs: sessionResults.length,
         totals: [],
-        passedVerdicts: [],
+        passedVerdicts: gateVerdicts,
+        feedbackByRef: collectValues(sessionResults, (result) =>
+          result.evaluation.statuses.map((item) => ({
+            criterionRef: item.criterionRef,
+            value: item.evidence ?? "",
+          })),
+        ),
       },
     );
   });
@@ -314,9 +336,7 @@ async function judgeModel(model, sessions, threadsBySession) {
       ? Math.round(mean(usable.map((result) => result.usage.reasoning)))
       : null,
     meanSystemChars: usable.length ? Math.round(mean(usable.map((r) => r.systemChars))) : null,
-    meanCost: usable.length
-      ? round(mean(usable.map((result) => result.usage.cost ?? 0)), 5)
-      : null,
+    meanCost: usable.length ? round(mean(usable.map((result) => result.usage.cost ?? 0)), 5) : null,
     totalInput: usable.reduce((sum, result) => sum + result.usage.input, 0),
     totalOutput: usable.reduce((sum, result) => sum + result.usage.output, 0),
     rejectedCalls: billedButRejected.length,
@@ -326,7 +346,9 @@ async function judgeModel(model, sessions, threadsBySession) {
       results.reduce((sum, result) => sum + (result.usage?.cost ?? 0), 0),
       5,
     ),
-    billingSources: [...new Set(usable.map((result) => result.usage.billingSource).filter(Boolean))],
+    billingSources: [
+      ...new Set(usable.map((result) => result.usage.billingSource).filter(Boolean)),
+    ],
     priceSource: prices ? prices.source : null,
     meanKappa: kappas.length ? round(mean(kappas)) : null,
     minKappa: kappas.length ? Math.min(...kappas) : null,
@@ -362,8 +384,7 @@ function renderMarkdown(report, baseline, dataFile = `${report.date}.json`) {
     }
     const agreement = round(mean(usable.map((session) => session.meanAgreement)));
     const unstable = usable.reduce((sum, session) => sum + session.unstableCriteria, 0);
-    const priceCell = (value) =>
-      result.totalCost > 0 ? value : "—";
+    const priceCell = (value) => (result.totalCost > 0 ? value : "—");
     lines.push(
       `| \`${result.model}\` | ${result.meanKappa ?? "—"} | ${result.minKappa ?? "—"} | ${agreement} | ${unstable} | ${
         result.failed
@@ -537,6 +558,18 @@ async function main() {
   const threadsBySession = new Map(
     sessions.map((session) => [session.key, loadThread(session.threadId)]),
   );
+
+  if (rubricFile) {
+    const { rubric, criteria } = loadRubricFile(rubricFile);
+    for (const thread of threadsBySession.values()) {
+      thread.criteria = criteria.map((criterion) => ({ ...criterion }));
+      thread.rubricId = rubric.id;
+      thread.mandatoryRefs = criteria
+        .filter((criterion) => criterion.mandatory)
+        .map((criterion) => criterion.criterionRef);
+    }
+    process.stdout.write(`рубрика: ${rubric.id}\n`);
+  }
 
   const results = [];
   for (const model of models) {

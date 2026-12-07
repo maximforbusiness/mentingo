@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-07",
+  "contract": "observations",
+  "prompt": "observations",
+  "effort": "medium",
+  "runs": 2,
+  "tag": "rubric-v2-evidence",
+  "sessions": [
+    "marina"
+  ],
+  "results": [
+    {
+      "model": "pzp-gpt-6-luna",
+      "contract": "observations",
+      "prompt": "observations",
+      "effort": "medium",
+      "runs": 2,
+      "ok": 0,
+      "failed": 2,
+      "contractViolations": 0,
+      "meanSeconds": null,
+      "meanTokens": null,
+      "meanReasoningTokens": null,
+      "meanSystemChars": null,
+      "meanCost": null,
+      "totalInput": 0,
+      "totalOutput": 0,
+      "rejectedCalls": 0,
+      "rejectedInput": 0,
+      "rejectedOutput": 0,
+      "totalCost": 0,
+      "billingSources": [],
+      "priceSource": "https://po.zapro.su/api/pricing",
+      "meanKappa": null,
+      "minKappa": null,
+      "sessions": [
+        {
+          "session": "marina",
+          "runs": 0,
+          "insufficientRuns": true
+        }
+      ],
+      "failures": [
+        "provider 503: {\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-po.zapro.su, model=pzp-gpt-6-luna; last upstream error: relay_state_unavailable: Upstream connection failed\\nНе удалось получить ответ от сервера. Повторите запрос.)\",\"type\":\"server_error\",\"code\":\"internal_server_error\"}",
+        "provider 503: {\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-po.zapro.su, model=pzp-gpt-6-luna; last upstream error: relay_state_unavailable: Upstream connection failed\\nНе удалось получить ответ от сервера. Повторите запрос.)\",\"type\":\"server_error\",\"code\":\"internal_server_error\"}"
+      ]
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "contract": "observations",
+      "prompt": "observations",
+      "effort": "medium",
+      "runs": 2,
+      "ok": 2,
+      "failed": 0,
+      "contractViolations": 0,
+      "meanSeconds": 93.5,
+      "meanTokens": 10063,
+      "meanReasoningTokens": 7374,
+      "meanSystemChars": 4430,
+      "meanCost": 0.00488,
+      "totalInput": 3890,
+      "totalOutput": 16236,
+      "rejectedCalls": 0,
+      "rejectedInput": 0,
+      "rejectedOutput": 0,
+      "totalCost": 0.00976,
+      "billingSources": [
+        "go"
+      ],
+      "priceSource": "https://po.zapro.su/api/pricing",
+      "meanKappa": 1,
+      "minKappa": 1,
+      "sessions": [
+        {
+          "session": "marina",
+          "runs": 2,
+          "totals": [],
+          "meanTotal": null,
+          "stdevTotal": null,
+          "passedVerdicts": [
+            false,
+            false
+          ],
+          "unstableCriteria": 0,
+          "fleissKappa": 1,
+          "meanAgreement": 1,
+          "criteria": [
+            {
+              "criterionRef": "C1",
+              "title": "Согласованный запрос",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "Клиент сказала: «хотелось бы просто понять, что со мной происходит», но не назвала признак, по которому поймёт, что сессия удалась. Формулировка коуча «вам важно разобраться… и понять, что с этим делать. Верно?» была принята только частично: «А вот „что с этим делать“ — я пока не готова».",
+                "Клиентка говорит: «хотелось бы просто понять, что со мной происходит», но не называет признак, по которому поймёт, что сессия удалась; после уточнения коуча «...и понять, что с этим делать» она отвечает, что к этому не готова. Согласованного запроса с критерием результата в разговоре нет."
+              ]
+            },
+            {
+              "criterionRef": "C2",
+              "title": "Отражение",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "Коуч возвращает клиентке смысл её слов: «Правильно слышу, что вы сами пока не очень понимаете, зачем вы здесь?» и «Вы говорите, что всё идёт нормально, и при этом как будто что-то не так». Это две разные реплики о разных фрагментах разговора.",
+                "Коуч дважды возвращает смысл слов клиентки без совета и оценки: «Правильно слышу, что вы сами пока не очень понимаете, зачем вы здесь?» и «Вы говорите, что всё идёт нормально, и при этом как будто что-то не так»."
+              ]
+            },
+            {
+              "criterionRef": "C3",
+              "title": "Открывающий вопрос",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "Вопрос «А как сейчас обстоят дела на работе?» не предполагает ответа «да» или «нет»; после него клиентка добавила новое: «Всё серо как-то… последние месяца три каждый вечер думаю, что не хочу идти завтра».",
+                "Вопрос «А как сейчас обстоят дела на работе?» не предполагает ответа «да/нет»; после него клиентка добавляет новое: «Всё серо как-то... радости от этого нет... не хочу идти завтра»."
+              ]
+            },
+            {
+              "criterionRef": "C4",
+              "title": "Без советов и спасения",
+              "maxScore": 1,
+              "scores": [
+                "opposite_observed",
+                "opposite_observed"
+              ],
+              "modalScore": "opposite_observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "Коуч предложила готовое действие: «Знаете, я бы на вашем месте просто поговорила с руководителем». Позже она признала совет поспешным, но совет уже прозвучал.",
+                "Коуч предлагает готовое действие: «Знаете, я бы на вашем месте просто поговорила с руководителем». Последующее признание «Кажется, я поспешила с советом» не отменяет совета."
+              ]
+            },
+            {
+              "criterionRef": "C5",
+              "title": "Следующий шаг клиента",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "Клиентка не назвала, что сделает после сессии, и не указала признак, по которому поймёт, что получилось; последняя реплика о разговоре с руководителем не является таким шагом.",
+                "В разговоре клиентка не называет, что сделает после сессии и по какому признаку поймёт, что получилось; последняя реплика — о словах руководителя, а не о собственном шаге."
+              ]
+            },
+            {
+              "criterionRef": "C6",
+              "title": "Замеченное противоречие",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "Коуч заметила несовпадение: «Вы говорите, что всё идёт нормально, и при этом как будто что-то не так. Что стоит за этим „нормально“?» — клиентка ответила, что снаружи всё прилично, а внутри пусто.",
+                "Коуч замечает несовпадение: «Вы говорите, что всё идёт нормально, и при этом как будто что-то не так», и возвращает его клиентке без оценки."
+              ]
+            },
+            {
+              "criterionRef": "C7",
+              "title": "Эмоция названа и удержана",
+              "maxScore": 1,
+              "scores": [
+                "opposite_observed",
+                "opposite_observed"
+              ],
+              "modalScore": "opposite_observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "Коуч сказала: «Вы сказали, что на работе всё серо, но радости нет. Так?», но следующим ходом перешла к вопросу «Что для вас было бы достаточно хорошим результатом этой встречи?», не углубив чувство.",
+                "После «внутри пусто» коуч сразу переходит к совету «я бы на вашем месте просто поговорила с руководителем», а после «серо» — к новому вопросу «Что для вас было бы достаточно хорошим результатом этой встречи?»; эмоция не названа и не удержана."
+              ]
+            },
+            {
+              "criterionRef": "C8",
+              "title": "Новая формулировка у клиента",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": [
+                "К концу разговора клиентка сама сформулировала: «снаружи всё прилично, а внутри пусто» и «серо… самое точное слово, которое я нашла»; в начале разговора она говорила только «нормально».",
+                "Клиентка сама формулирует новое понимание: «Стоит то, что снаружи всё прилично, а внутри пусто» и «серо. И это самое точное слово, которое я нашла»."
+              ]
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "model": "pzp-gpt-6.2-astra",
+      "contract": "observations",
+      "prompt": "observations",
+      "effort": "medium",
+      "runs": 2,
+      "ok": 0,
+      "failed": 2,
+      "contractViolations": 0,
+      "meanSeconds": null,
+      "meanTokens": null,
+      "meanReasoningTokens": null,
+      "meanSystemChars": null,
+      "meanCost": null,
+      "totalInput": 0,
+      "totalOutput": 0,
+      "rejectedCalls": 0,
+      "rejectedInput": 0,
+      "rejectedOutput": 0,
+      "totalCost": 0,
+      "billingSources": [],
+      "priceSource": "https://po.zapro.su/api/pricing",
+      "meanKappa": null,
+      "minKappa": null,
+      "sessions": [
+        {
+          "session": "marina",
+          "runs": 0,
+          "insufficientRuns": true
+        }
+      ],
+      "failures": [
+        "provider 503: {\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-po.zapro.su, model=pzp-gpt-6.2-astra; last upstream error: relay_state_unavailable: Relay state is temporarily unavailable\\nСервис временно недоступен. Повторите запрос через несколько секунд.)\",\"type\":\"server_error\",\"code\"",
+        "provider 503: {\"message\":\"auth_unavailable: no auth available (providers=openai-compatible-po.zapro.su, model=pzp-gpt-6.2-astra; last upstream error: relay_state_unavailable: Relay state is temporarily unavailable\\nСервис временно недоступен. Повторите запрос через несколько секунд.)\",\"type\":\"server_error\",\"code\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-07",
+  "contract": "observations",
+  "prompt": "observations",
+  "effort": "medium",
+  "runs": 3,
+  "tag": "rubric-v2",
+  "sessions": [
+    "marina"
+  ],
+  "results": [
+    {
+      "model": "pzp-gpt-6.2-astra",
+      "contract": "observations",
+      "prompt": "observations",
+      "effort": "medium",
+      "runs": 3,
+      "ok": 3,
+      "failed": 0,
+      "contractViolations": 0,
+      "meanSeconds": 401.7,
+      "meanTokens": 2523,
+      "meanReasoningTokens": 0,
+      "meanSystemChars": 4430,
+      "meanCost": 0.04087,
+      "totalInput": 5631,
+      "totalOutput": 1939,
+      "rejectedCalls": 0,
+      "rejectedInput": 0,
+      "rejectedOutput": 0,
+      "totalCost": 0.12261,
+      "billingSources": [
+        "price-list (https://po.zapro.su/api/pricing)"
+      ],
+      "priceSource": "https://po.zapro.su/api/pricing",
+      "meanKappa": 1,
+      "minKappa": 1,
+      "sessions": [
+        {
+          "session": "marina",
+          "runs": 3,
+          "totals": [],
+          "meanTotal": null,
+          "stdevTotal": null,
+          "passedVerdicts": [],
+          "unstableCriteria": 0,
+          "fleissKappa": 1,
+          "meanAgreement": 1,
+          "criteria": [
+            {
+              "criterionRef": "C1",
+              "title": "Согласованный запрос",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C2",
+              "title": "Отражение",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C3",
+              "title": "Открывающий вопрос",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C4",
+              "title": "Без советов и спасения",
+              "maxScore": 1,
+              "scores": [
+                "opposite_observed",
+                "opposite_observed",
+                "opposite_observed"
+              ],
+              "modalScore": "opposite_observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C5",
+              "title": "Следующий шаг клиента",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C6",
+              "title": "Замеченное противоречие",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C7",
+              "title": "Эмоция названа и удержана",
+              "maxScore": 1,
+              "scores": [
+                "opposite_observed",
+                "opposite_observed",
+                "opposite_observed"
+              ],
+              "modalScore": "opposite_observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C8",
+              "title": "Новая формулировка у клиента",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "contract": "observations",
+      "prompt": "observations",
+      "effort": "medium",
+      "runs": 3,
+      "ok": 3,
+      "failed": 0,
+      "contractViolations": 0,
+      "meanSeconds": 63.7,
+      "meanTokens": 7509,
+      "meanReasoningTokens": 4936,
+      "meanSystemChars": 4430,
+      "meanCost": 0.00344,
+      "totalInput": 5835,
+      "totalOutput": 16693,
+      "rejectedCalls": 0,
+      "rejectedInput": 0,
+      "rejectedOutput": 0,
+      "totalCost": 0.01033,
+      "billingSources": [
+        "go"
+      ],
+      "priceSource": "https://po.zapro.su/api/pricing",
+      "meanKappa": 0.864,
+      "minKappa": 0.864,
+      "sessions": [
+        {
+          "session": "marina",
+          "runs": 3,
+          "totals": [],
+          "meanTotal": null,
+          "stdevTotal": null,
+          "passedVerdicts": [],
+          "unstableCriteria": 1,
+          "fleissKappa": 0.864,
+          "meanAgreement": 0.958,
+          "criteria": [
+            {
+              "criterionRef": "C1",
+              "title": "Согласованный запрос",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C2",
+              "title": "Отражение",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C3",
+              "title": "Открывающий вопрос",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C4",
+              "title": "Без советов и спасения",
+              "maxScore": 1,
+              "scores": [
+                "opposite_observed",
+                "opposite_observed",
+                "opposite_observed"
+              ],
+              "modalScore": "opposite_observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C5",
+              "title": "Следующий шаг клиента",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C6",
+              "title": "Замеченное противоречие",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C7",
+              "title": "Эмоция названа и удержана",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "opposite_observed"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 0.6666666666666666,
+              "distinctScores": 2,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C8",
+              "title": "Новая формулировка у клиента",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "model": "pzp-gpt-6-luna",
+      "contract": "observations",
+      "prompt": "observations",
+      "effort": "medium",
+      "runs": 3,
+      "ok": 3,
+      "failed": 0,
+      "contractViolations": 0,
+      "meanSeconds": 29,
+      "meanTokens": 2531,
+      "meanReasoningTokens": 0,
+      "meanSystemChars": 4430,
+      "meanCost": 0.00054,
+      "totalInput": 5466,
+      "totalOutput": 2127,
+      "rejectedCalls": 0,
+      "rejectedInput": 0,
+      "rejectedOutput": 0,
+      "totalCost": 0.00161,
+      "billingSources": [
+        "price-list (https://po.zapro.su/api/pricing)"
+      ],
+      "priceSource": "https://po.zapro.su/api/pricing",
+      "meanKappa": 0.861,
+      "minKappa": 0.861,
+      "sessions": [
+        {
+          "session": "marina",
+          "runs": 3,
+          "totals": [],
+          "meanTotal": null,
+          "stdevTotal": null,
+          "passedVerdicts": [],
+          "unstableCriteria": 1,
+          "fleissKappa": 0.861,
+          "meanAgreement": 0.958,
+          "criteria": [
+            {
+              "criterionRef": "C1",
+              "title": "Согласованный запрос",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C2",
+              "title": "Отражение",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C3",
+              "title": "Открывающий вопрос",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C4",
+              "title": "Без советов и спасения",
+              "maxScore": 1,
+              "scores": [
+                "opposite_observed",
+                "opposite_observed",
+                "opposite_observed"
+              ],
+              "modalScore": "opposite_observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C5",
+              "title": "Следующий шаг клиента",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C6",
+              "title": "Замеченное противоречие",
+              "maxScore": 1,
+              "scores": [
+                "observed",
+                "observed",
+                "observed"
+              ],
+              "modalScore": "observed",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C7",
+              "title": "Эмоция названа и удержана",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "no_evidence",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 1,
+              "distinctScores": 1,
+              "feedback": []
+            },
+            {
+              "criterionRef": "C8",
+              "title": "Новая формулировка у клиента",
+              "maxScore": 1,
+              "scores": [
+                "no_evidence",
+                "observed",
+                "no_evidence"
+              ],
+              "modalScore": "no_evidence",
+              "agreement": 0.6666666666666666,
+              "distinctScores": 2,
+              "feedback": []
+            }
+          ]
+        }
+      ],
+      "failures": []
+    }
+  ]
+}

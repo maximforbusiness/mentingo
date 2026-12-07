@@ -82,6 +82,26 @@ export function loadThread(threadId) {
   );
 }
 
+/**
+ * Loads a candidate rubric file and shapes it like the database rubric, so a rewrite can be measured before
+ * anything is migrated. Observables have no score: every criterion is one observed/not-observed statement.
+ */
+export function loadRubricFile(file) {
+  const rubric = JSON.parse(readFileSync(file, "utf8"));
+  return {
+    rubric,
+    criteria: rubric.criteria.map((criterion) => ({
+      title: criterion.title,
+      expectedBehavior: criterion.observable,
+      maxScore: 1,
+      criterionKind: "binary",
+      criterionRef: criterion.ref,
+      mandatory: criterion.mandatory === true,
+      scoreGuidance: null,
+    })),
+  };
+}
+
 export function withRefs(criteria) {
   return criteria.map((criterion, index) => ({ ...criterion, criterionRef: `C${index + 1}` }));
 }
@@ -350,7 +370,11 @@ export function evaluateObservationAnswer(parsed, thread) {
 
   return {
     ok: true,
-    statuses: expectedRefs.map((ref) => ({ criterionRef: ref, status: seen.get(ref) })),
+    statuses: expectedRefs.map((ref) => ({
+      criterionRef: ref,
+      status: seen.get(ref),
+      evidence: observations.find((item) => item.criterionRef === ref)?.evidence ?? "",
+    })),
   };
 }
 
