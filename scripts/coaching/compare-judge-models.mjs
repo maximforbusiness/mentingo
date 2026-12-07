@@ -282,6 +282,9 @@ async function judgeModel(model, sessions, threadsBySession) {
     }
   }
 
+  const billedButRejected = results.filter(
+    (result) => !result.ok && result.usage && result.usage.total > 0,
+  );
   const usable = results.filter((result) => result.ok);
   const kappas = perSession
     .filter((session) => !session.insufficientRuns && session.fleissKappa !== null)
@@ -309,6 +312,9 @@ async function judgeModel(model, sessions, threadsBySession) {
       : null,
     totalInput: usable.reduce((sum, result) => sum + result.usage.input, 0),
     totalOutput: usable.reduce((sum, result) => sum + result.usage.output, 0),
+    rejectedCalls: billedButRejected.length,
+    rejectedInput: billedButRejected.reduce((sum, result) => sum + result.usage.input, 0),
+    rejectedOutput: billedButRejected.reduce((sum, result) => sum + result.usage.output, 0),
     totalCost: round(
       results.reduce((sum, result) => sum + (result.usage?.cost ?? 0), 0),
       5,
