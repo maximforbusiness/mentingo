@@ -397,8 +397,9 @@ function renderMarkdown(report, baseline, dataFile = `${report.date}.json`) {
   if (paid.length) {
     lines.push(
       "",
-      `Итого по прогону: **$${total.toFixed(4)}** (цены берутся из ответа провайдера, поле ` +
-        "`usage.opencode.list_cost`; `billing_source` указывает, чьи деньги списаны).",
+      `Итого по прогону: **$${total.toFixed(4)}**. Источник цены: поле ` +
+        "`usage.opencode.list_cost` из ответа, если маршрут его отдаёт, иначе прайс провайдера из " +
+        "`--prices` (тогда `billing_source` = `price-list`).",
     );
   } else {
     lines.push(
