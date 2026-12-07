@@ -64,3 +64,7 @@ experiment-runs/
 # Generated evaluation run reports (datasets/configuration remain versioned)
 /docs/langfuse/validation-*.json
 /docs/langfuse/baseline-*.json
+
+# Материалы методологии: PDF остаются локально, в git идут извлечённый текст и модель
+methodology/*.pdf
+methodology/**/*.pdf
