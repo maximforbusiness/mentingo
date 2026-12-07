@@ -29,6 +29,7 @@ import {
   loadSessionRecord,
   loadThread,
   mean,
+  priceFor,
   requestJudge,
   round,
   standardDeviation,
@@ -51,6 +52,7 @@ const effort = flag("--effort", "medium");
 const onlySession = flag("--session");
 const fromReport = flag("--from-report");
 const tag = flag("--tag");
+const pricesFile = flag("--prices");
 const SESSIONS_DIR =
   process.env.COACHING_OUT_DIR ?? "docs/research/coaching-simulator/sessions/2026-12-05";
 const OUT_DIR = process.env.COACHING_MODELS_DIR ?? "docs/research/coaching-simulator/judge-models";
@@ -223,6 +225,7 @@ async function judgeModel(model, sessions, threadsBySession) {
   }
 
   const results = await runPool(tasks, concurrency);
+  const prices = pricesFile ? JSON.parse(readFileSync(pricesFile, "utf8")) : null;
   const fatal = results.find((result) => result.fatal);
   const failures = results.filter((result) => !result.ok);
 
@@ -269,6 +272,16 @@ async function judgeModel(model, sessions, threadsBySession) {
     );
   });
 
+  if (prices) {
+    for (const result of results) {
+      if (!result.ok || (result.usage.cost ?? 0) > 0) continue;
+      const priced = priceFor(model, prices, result.usage);
+      if (!priced) continue;
+      result.usage.cost = priced.total;
+      result.usage.billingSource = `price-list (${prices.source})`;
+    }
+  }
+
   const usable = results.filter((result) => result.ok);
   const kappas = perSession
     .filter((session) => !session.insufficientRuns && session.fleissKappa !== null)
@@ -294,11 +307,14 @@ async function judgeModel(model, sessions, threadsBySession) {
     meanCost: usable.length
       ? round(mean(usable.map((result) => result.usage.cost ?? 0)), 5)
       : null,
+    totalInput: usable.reduce((sum, result) => sum + result.usage.input, 0),
+    totalOutput: usable.reduce((sum, result) => sum + result.usage.output, 0),
     totalCost: round(
       results.reduce((sum, result) => sum + (result.usage?.cost ?? 0), 0),
       5,
     ),
     billingSources: [...new Set(usable.map((result) => result.usage.billingSource).filter(Boolean))],
+    priceSource: prices ? prices.source : null,
     meanKappa: kappas.length ? round(mean(kappas)) : null,
     minKappa: kappas.length ? Math.min(...kappas) : null,
     sessions: perSession,
@@ -374,9 +390,11 @@ function renderMarkdown(report, baseline, dataFile = `${report.date}.json`) {
   } else {
     lines.push(
       "",
-      "Цену этих вызовов провайдер не сообщает: в ответе нет `usage.opencode.list_cost`, поэтому столбцы",
-      "стоимости пустые. Расход по этому маршруту виден только в балансе аккаунта у провайдера —",
-      "«0» здесь означал бы «бесплатно», а это неправда.",
+      "Цену этих вызовов провайдер в ответе не сообщает: в теле ответа нет `usage.opencode`, он есть только",
+      "у маршрута через сервис-подписку. Значит цену надо брать из прайса провайдера:",
+      "`--prices docs/research/coaching-simulator/judge-models/provider-prices.json` посчитает стоимость по",
+      "токанам ответа (`model_ratio` x токены, $1 = 500 000 квоты). Пустые столбцы означают, что прайс не",
+      "передан, а не «бесплатно».",
     );
   }
 

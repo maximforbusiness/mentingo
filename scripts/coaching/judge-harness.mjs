@@ -411,6 +411,23 @@ export const standardDeviation = (values) => {
 
 export const round = (value, digits = 3) => Math.round(value * 10 ** digits) / 10 ** digits;
 
+/**
+ * Cost for providers that do not report a price in the response.
+ *
+ * The zapro route answers in plain OpenAI format without `usage.opencode`, but it does publish a price
+ * list: `model_ratio` for input and `model_ratio * completion_ratio` for output in new-api quota units,
+ * where $1 = 500 000 quota. So the price can be computed from the tokens the response already carries.
+ */
+export function priceFor(model, prices, usage) {
+  const key = model.replace(/^pzp-/, "");
+  const entry = prices?.models?.[key] ?? prices?.models?.[model];
+  if (!entry) return null;
+
+  const input = (usage.input / 1_000_000) * entry.inputPerM;
+  const output = (usage.output / 1_000_000) * entry.outputPerM;
+  return { input, output, total: input + output, source: "prices-file" };
+}
+
 /** Loads the recorded pilot transcript for one session key. */
 export function loadSessionRecord(directory, key) {
   return JSON.parse(readFileSync(`${directory}/${key}.json`, "utf8"));

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-07",
+  "contract": "score",
+  "prompt": "production",
+  "effort": "medium",
+  "runs": 1,
+  "tag": "cost-check",
+  "sessions": [
+    "marina",
+    "dmitry",
+    "svetlana"
+  ],
+  "results": [
+    {
+      "model": "pzp-gemini-4-carbon",
+      "contract": "score",
+      "prompt": "production",
+      "effort": "medium",
+      "runs": 1,
+      "ok": 3,
+      "failed": 0,
+      "contractViolations": 0,
+      "meanSeconds": 48.7,
+      "meanTokens": 18576,
+      "meanReasoningTokens": 0,
+      "meanSystemChars": 13100,
+      "meanCost": 0.152,
+      "totalInput": 41158,
+      "totalOutput": 14569,
+      "totalCost": 0.45601,
+      "billingSources": [
+        "price-list (https://po.zapro.su/api/pricing)"
+      ],
+      "priceSource": "https://po.zapro.su/api/pricing",
+      "meanKappa": null,
+      "minKappa": null,
+      "sessions": [
+        {
+          "session": "marina",
+          "runs": 1,
+          "insufficientRuns": true
+        },
+        {
+          "session": "dmitry",
+          "runs": 1,
+          "insufficientRuns": true
+        },
+        {
+          "session": "svetlana",
+          "runs": 1,
+          "insufficientRuns": true
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
