@@ -260,6 +260,12 @@ export const getNavigationConfig = (
           iconName: "Categories",
           testId: NAVIGATION_HANDLES.CATEGORIES_LINK,
         },
+        {
+          label: t("navigationSideBar.competencyFramework"),
+          path: "admin/competency-framework",
+          iconName: "Milestone",
+          testId: "navigation-competency-framework",
+        },
         ...(isGamificationEnabled
           ? ([
               {

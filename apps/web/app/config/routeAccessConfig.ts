@@ -221,6 +221,7 @@ export const routeAccessConfig = createRouteConfig({
   "admin/promotion-codes/*": {
     allOf: [PERMISSIONS.BILLING_MANAGE],
   },
+  "admin/competency-framework": COURSE_EDIT_ACCESS,
   "admin/envs": {
     allOf: [PERMISSIONS.ENV_MANAGE],
   },

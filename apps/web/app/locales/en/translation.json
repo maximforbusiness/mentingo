@@ -1305,7 +1305,8 @@
     "leaderboards": "Leaderboards",
     "gamification": "Gamification",
     "forum": "Forum",
-    "superAdmin": "Super Admin"
+    "superAdmin": "Super Admin",
+    "competencyFramework": "Competency framework"
   },
   "microsoftCalendar": {
     "title": "Microsoft Calendar",
@@ -5978,7 +5979,8 @@
     "adminLearningPaths": "Development Paths",
     "adminLearningPathEditor": "Development Path Editor",
     "gamification": "Gamification",
-    "notificationUnsubscribe": "Notification settings"
+    "notificationUnsubscribe": "Notification settings",
+    "competencyFramework": "Competency framework"
   },
   "learningPathsView": {
     "hero": {
@@ -10830,5 +10832,63 @@
       "loginBackgroundFetchError": "Could not load the login background"
     }
   },
-  "selectCategory": "Select category"
+  "selectCategory": "Select category",
+  "competencyFramework": {
+    "title": "Competency framework",
+    "subtitle": "Source of truth for coaching competencies: {{variant}}",
+    "subtitleFallback": "Source of truth for coaching competencies",
+    "languageNote": "Marker texts are shown in the language of the source material.",
+    "searchPlaceholder": "Search competencies and markers",
+    "searchEmpty": "Nothing matches the search.",
+    "stats": {
+      "competences": "competencies",
+      "officialMarkers": "official markers",
+      "checklistMarkers": "observable markers",
+      "withChecklist": "with observable markers",
+      "missing": "not in the material"
+    },
+    "filters": {
+      "all": "All",
+      "withChecklist": "With observations",
+      "officialOnly": "Official only",
+      "missing": "Not in material"
+    },
+    "status": {
+      "observable": "Observable",
+      "officialOnly": "Official only",
+      "missing": "Not in material"
+    },
+    "list": {
+      "markers": "{{official}} official · {{checklist}} observable"
+    },
+    "marker": {
+      "mapsTo": "Maps to markers {{markers}}"
+    },
+    "detail": {
+      "definitionMissing": "The source material gives no definition for this competency.",
+      "notInMaterial": "This competency is named in the framework overview but not unfolded in the Level 1 material.",
+      "noChecklist": "The material has no observable wording for this competency: only official markers, which cannot be checked against a transcript.",
+      "officialMarkers": "Official markers ({{count}})",
+      "checklistMarkers": "Observable markers ({{count}})",
+      "gaps": "Gaps and caveats",
+      "instruments": "Instruments",
+      "source": "Source: {{file}}"
+    },
+    "instruments": {
+      "title": "Instruments of the course"
+    },
+    "ethics": {
+      "title": "ICF code of ethics",
+      "missing": "The ethics code is not included in the model."
+    },
+    "legend": {
+      "title": "Two layers of markers",
+      "official": "Official ICF marker: the language of the standard. Certifiers and supervisors talk this way, but a single transcript cannot prove or disprove it.",
+      "checklist": "Observable marker: what the coach actually does in a reply. These can be checked against a transcript, and the material provides them only for competencies 4, 5 and 6."
+    },
+    "layers": {
+      "official": "Official",
+      "checklist": "Observable"
+    }
+  }
 }

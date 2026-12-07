@@ -84,6 +84,7 @@ export const routes: (
           route("courses", "modules/Admin/Courses/CoursesTableRedirect.page.tsx", {
             index: true,
           });
+          route("competency-framework", "modules/CompetencyFramework/CompetencyFramework.page.tsx");
           route("envs", "modules/Admin/Envs/Envs.page.tsx");
           route("beta-courses/new", "modules/Admin/AddCourse/CourseTypeSelector.page.tsx");
           route("beta-courses/new/standard", "modules/Admin/AddCourse/AddCourse.tsx", () => {
