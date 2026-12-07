@@ -67,7 +67,8 @@ does not edit the framework.
   navigation group shows the link to administrators.
 - The data comes from `apps/web/app/modules/CompetencyFramework/framework.generated.json`, built by
   `pnpm methodology:build` from `methodology/competencies/*.yaml`. `pnpm methodology:check` fails when the artifact is
-  out of date, so the YAML stays the only source of truth.
+  out of date. The check runs first in the web `lint-tsc` script, which the frontend pull-request workflow already
+  runs, so a model change that was not rebuilt fails lint instead of silently leaving the page stale.
 - The generator validates the model before writing: unique competency and marker identifiers, known layers and
   statuses, an observable marker always mapped to an official one, no competency that claims the checklist without
   providing it, and every domain referencing a described competency.
