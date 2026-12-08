@@ -10234,13 +10234,16 @@
     "source": {
       "material": "from the course",
       "standard": "published model",
-      "derived": "our wording"
+      "derived": "our wording",
+      "paraphrase": "restated from the course"
     },
     "stats": {
       "stages": "{{count}} stages",
       "questions": "{{count}} questions",
       "tasks": "{{count}} tasks",
-      "derived": "{{count}} of our own wordings"
+      "derived": "{{count}} of our own wordings",
+      "material": "{{count}} quotes from the course",
+      "paraphrase": "{{count}} restatements"
     },
     "stage": {
       "tasks": "Tasks of the stage",
@@ -10259,6 +10262,12 @@
       "title": "How this compares to established models",
       "disagreements": "Where the models disagree",
       "source": "Source"
+    },
+    "legend": {
+      "title": "Where the wording comes from",
+      "material": "quoted from the course, no badge, only a reference",
+      "paraphrase": "restated in our words",
+      "derived": "our writing, needs review"
     }
   }
 }

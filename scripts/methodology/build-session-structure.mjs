@@ -22,7 +22,7 @@ const outputPath = join(
   "apps/web/app/modules/SessionStructure/sessionStructure.generated.json",
 );
 
-const ELEMENT_SOURCES = new Set(["material", "standard", "derived"]);
+const ELEMENT_SOURCES = new Set(["material", "paraphrase", "standard", "derived"]);
 
 const problems = [];
 const fail = (message) => problems.push(message);
@@ -61,9 +61,20 @@ const readElements = (elements, path, sourceFile, refTitles) => {
       fail(`${elementPath}.source: неизвестный источник «${element.source}»`);
     }
 
-    // Утверждение «из материала» должно быть привязано хотя бы к файлу: иначе нельзя проверить.
-    if (element.source === "material" && !sourceFile && !element.file) {
-      fail(`${elementPath}: источник material без файла — не к чему привязать утверждение`);
+    // «Из материала» значит дословно: такому утверждению нужна конкретная ссылка, иначе оно
+    // становится парафразом, который читатель примет за цитату.
+    if (
+      element.source === "material" &&
+      (!Array.isArray(element.refs) || element.refs.length === 0)
+    ) {
+      fail(
+        `${elementPath}: источник material без refs. Поставьте ссылку на маркер или инструмент ` +
+          `либо смените источник на paraphrase`,
+      );
+    }
+
+    if (element.source === "paraphrase" && !sourceFile) {
+      fail(`${elementPath}: пересказ материала без файла-источника этапа`);
     }
 
     return {
@@ -113,7 +124,12 @@ const build = (document) => {
 
     const tasks = readElements(stage.tasks, `${path}.tasks`, stage.source_file, refTitles);
     const features = readElements(stage.features, `${path}.features`, stage.source_file, refTitles);
-    const questions = readElements(stage.questions, `${path}.questions`, stage.source_file, refTitles);
+    const questions = readElements(
+      stage.questions,
+      `${path}.questions`,
+      stage.source_file,
+      refTitles,
+    );
     const pitfalls = readElements(stage.pitfalls, `${path}.pitfalls`, stage.source_file, refTitles);
 
     for (const question of questions) {
@@ -154,6 +170,24 @@ const build = (document) => {
   const frameOpening = frame.opening ?? {};
   const frameResult = frame.result ?? {};
   const agreement = frame.agreement ?? {};
+
+  const allElements = [
+    ...mappedStages.flatMap((stage) => [
+      ...stage.tasks,
+      ...stage.features,
+      ...stage.questions,
+      ...stage.pitfalls,
+    ]),
+    ...readElements(frameOpening.tasks, "frame.opening.tasks", frameOpening.source_file, refTitles),
+    ...readElements(
+      frameOpening.questions,
+      "frame.opening.questions",
+      frameOpening.source_file,
+      refTitles,
+    ),
+    ...readElements(frameResult.tasks, "frame.result.tasks", frameResult.source_file, refTitles),
+    ...readElements(agreement.parts, "frame.agreement.parts", agreement.source?.file, refTitles),
+  ];
 
   return {
     schemaVersion: document.schema_version ?? 1,
@@ -259,14 +293,10 @@ const build = (document) => {
       tasks: mappedStages.reduce((sum, stage) => sum + stage.counts.tasks, 0),
       questions: mappedStages.reduce((sum, stage) => sum + stage.counts.questions, 0),
       pitfalls: mappedStages.reduce((sum, stage) => sum + stage.counts.pitfalls, 0),
-      derived: [
-        ...mappedStages.flatMap((stage) => [
-          ...stage.tasks,
-          ...stage.features,
-          ...stage.questions,
-          ...stage.pitfalls,
-        ]),
-      ].filter((element) => element.source === "derived").length,
+      material: allElements.filter((element) => element.source === "material").length,
+      paraphrase: allElements.filter((element) => element.source === "paraphrase").length,
+      derived: allElements.filter((element) => element.source === "derived").length,
+      total: allElements.length,
     },
     sources: document.sources ?? null,
   };

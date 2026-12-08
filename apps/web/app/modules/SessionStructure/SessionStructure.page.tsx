@@ -54,8 +54,36 @@ export default function SessionStructurePage() {
           <span className="details-md rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">
             {t("sessionStructure.stats.tasks", { count: structure.stats.tasks })}
           </span>
+          <span className="details-md rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">
+            {t("sessionStructure.stats.material", { count: structure.stats.material })}
+          </span>
+          <span className="details-md rounded-full bg-neutral-100 px-3 py-1 text-neutral-700">
+            {t("sessionStructure.stats.paraphrase", { count: structure.stats.paraphrase })}
+          </span>
           <span className="details-md rounded-full bg-warning-100 px-3 py-1 text-warning-800">
             {t("sessionStructure.stats.derived", { count: structure.stats.derived })}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 rounded-md bg-neutral-50 p-3">
+          <span className="details-md text-neutral-500">{t("sessionStructure.legend.title")}</span>
+          <span className="flex items-center gap-2">
+            <span className="size-3 rounded-sm bg-neutral-300" />
+            <span className="details-sm text-neutral-600">
+              {t("sessionStructure.legend.material")}
+            </span>
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="size-3 rounded-sm bg-neutral-100 ring-1 ring-neutral-300" />
+            <span className="details-sm text-neutral-600">
+              {t("sessionStructure.legend.paraphrase")}
+            </span>
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="size-3 rounded-sm bg-warning-200" />
+            <span className="details-sm text-neutral-600">
+              {t("sessionStructure.legend.derived")}
+            </span>
           </span>
         </div>
 

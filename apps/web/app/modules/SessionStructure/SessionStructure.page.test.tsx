@@ -58,7 +58,9 @@ describe("SessionStructurePage", () => {
     const questions = screen.getByTestId("session-stage-questions");
     // «А что ещё» встречается и как вопрос, и в названии инструмента в чипе ссылки
     expect(within(questions).getAllByText(/А что ещё/).length).toBeGreaterThan(0);
-    expect(within(questions).queryByText(/Что тебя обрадует в конце сессии/)).not.toBeInTheDocument();
+    expect(
+      within(questions).queryByText(/Что тебя обрадует в конце сессии/),
+    ).not.toBeInTheDocument();
   });
 
   it("marks our own wording apart from the course material", async () => {
@@ -68,7 +70,24 @@ describe("SessionStructurePage", () => {
     await user.click(screen.getByRole("button", { name: /Выбор/ }));
 
     const questions = screen.getByTestId("session-stage-questions");
-    expect(within(questions).getAllByText("sessionStructure.source.derived").length).toBeGreaterThan(0);
+    expect(
+      within(questions).getAllByText("sessionStructure.source.derived").length,
+    ).toBeGreaterThan(0);
+  });
+
+  it("does not badge a question quoted from the course and badges a restatement", () => {
+    renderPage();
+
+    const questions = screen.getByTestId("session-stage-questions");
+    const quoted = within(questions).getByText("Что тебя обрадует в конце сессии?");
+    expect(
+      within(quoted).queryByText("sessionStructure.source.paraphrase"),
+    ).not.toBeInTheDocument();
+
+    const restated = within(questions).getByText(
+      /Представь, что цель уже достигнута: что ты видишь, слышишь, чувствуешь/,
+    );
+    expect(within(restated).getByText("sessionStructure.source.paraphrase")).toBeInTheDocument();
   });
 
   it("keeps the coaching agreement and the goal criteria on the page", () => {
@@ -85,6 +104,8 @@ describe("SessionStructurePage", () => {
     expect(screen.getByText("GROW")).toBeInTheDocument();
     expect(screen.getByText("CLEAR")).toBeInTheDocument();
     expect(screen.getByText("OSKAR")).toBeInTheDocument();
-    expect(screen.getByText(/Прямых исследований о том, что одна из этих структур/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Прямых исследований о том, что одна из этих структур/),
+    ).toBeInTheDocument();
   });
 });

@@ -1,4 +1,4 @@
-export type ElementSource = "material" | "standard" | "derived";
+export type ElementSource = "material" | "paraphrase" | "standard" | "derived";
 
 export type SessionElement = {
   text: string;
@@ -86,6 +86,9 @@ export type SessionStructure = {
     tasks: number;
     questions: number;
     pitfalls: number;
+    material: number;
+    paraphrase: number;
     derived: number;
+    total: number;
   };
 };

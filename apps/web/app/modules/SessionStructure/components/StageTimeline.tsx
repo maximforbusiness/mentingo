@@ -6,7 +6,6 @@ import { SourceBadge } from "./SourceBadge";
 
 import type { SessionElement, SessionStage } from "../sessionStructure.types";
 
-
 type ElementListProps = {
   elements: SessionElement[];
   emptyLabel: string;

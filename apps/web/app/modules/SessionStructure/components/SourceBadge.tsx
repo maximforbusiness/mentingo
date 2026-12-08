@@ -11,6 +11,7 @@ type SourceBadgeProps = {
 
 const TONE: Record<ElementSource, string> = {
   material: "bg-neutral-100 text-neutral-700",
+  paraphrase: "bg-neutral-100 text-neutral-600",
   standard: "bg-primary-50 text-primary-800",
   derived: "bg-warning-100 text-warning-800",
 };
@@ -21,6 +22,7 @@ export const useSourceLabel = () => {
   return (source: ElementSource) =>
     ({
       material: t("sessionStructure.source.material"),
+      paraphrase: t("sessionStructure.source.paraphrase"),
       standard: t("sessionStructure.source.standard"),
       derived: t("sessionStructure.source.derived"),
     })[source];
