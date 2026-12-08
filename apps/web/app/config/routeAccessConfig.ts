@@ -222,6 +222,7 @@ export const routeAccessConfig = createRouteConfig({
     allOf: [PERMISSIONS.BILLING_MANAGE],
   },
   "admin/competency-framework": COURSE_EDIT_ACCESS,
+  "admin/session-structure": COURSE_EDIT_ACCESS,
   "admin/envs": {
     allOf: [PERMISSIONS.ENV_MANAGE],
   },

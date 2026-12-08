@@ -266,6 +266,12 @@ export const getNavigationConfig = (
           iconName: "Milestone",
           testId: "navigation-competency-framework",
         },
+        {
+          label: t("navigationSideBar.sessionStructure"),
+          path: "admin/session-structure",
+          iconName: "ClipboardCheck",
+          testId: "navigation-session-structure",
+        },
         ...(isGamificationEnabled
           ? ([
               {

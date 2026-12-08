@@ -41,8 +41,8 @@
     "eval:ai": "pnpm --filter=api eval:ai",
     "eval:ai:record": "python3 scripts/langfuse/record.py --setup docs/langfuse/remote-setup.json --manifest apps/api/test/evaluations/feature-catalogue.v1.json",
     "eval:ai:experiment": "python3 scripts/langfuse/experiment.py",
-    "methodology:build": "node scripts/methodology/build-framework.mjs",
-    "methodology:check": "node scripts/methodology/build-framework.mjs --check"
+    "methodology:build": "node scripts/methodology/build-framework.mjs && node scripts/methodology/build-session-structure.mjs",
+    "methodology:check": "node scripts/methodology/build-framework.mjs --check && node scripts/methodology/build-session-structure.mjs --check"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

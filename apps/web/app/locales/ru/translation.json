@@ -1303,7 +1303,8 @@
     "gamification": "Геймификация",
     "forum": "Форум",
     "superAdmin": "Супер-администратор",
-    "competencyFramework": "Модель компетенций"
+    "competencyFramework": "Модель компетенций",
+    "sessionStructure": "Структура сессии"
   },
   "studentChapterCardView": {
     "other": {
@@ -5883,7 +5884,8 @@
     "createTenant": "Создать организацию",
     "adminLearningPathEditor": "Редактор программы развития",
     "notificationUnsubscribe": "Настройки уведомлений",
-    "competencyFramework": "Модель компетенций"
+    "competencyFramework": "Модель компетенций",
+    "sessionStructure": "Структура сессии"
   },
   "learningPathsView": {
     "title": "Программы развития",
@@ -11012,6 +11014,43 @@
     "layers": {
       "official": "Официальный",
       "checklist": "Наблюдаемый"
+    }
+  },
+  "sessionStructure": {
+    "title": "Структура сессии",
+    "subtitle": "Пять этапов коуч-сессии: {{variant}}",
+    "empty": "Пока не описано.",
+    "timeline": {
+      "base": "Вся сессия идёт на коуч-позиции: коуч не советует, не оценивает, оставляет ответственность клиенту и работает с будущим."
+    },
+    "source": {
+      "material": "из курса",
+      "standard": "опубликованная модель",
+      "derived": "наша формулировка"
+    },
+    "stats": {
+      "stages": "{{count}} этапов",
+      "questions": "{{count}} вопросов",
+      "tasks": "{{count}} задач",
+      "derived": "{{count}} наших формулировок"
+    },
+    "stage": {
+      "tasks": "Задачи этапа",
+      "features": "Что здесь важно",
+      "questions": "Вопросы ({{count}})",
+      "pitfalls": "Где ломается",
+      "gaps": "Чего не хватает в формулировках",
+      "competences": "Компетенции этапа",
+      "instruments": "Инструменты",
+      "sourceFile": "Источник: {{file}}"
+    },
+    "principles": {
+      "title": "Принципы, которые держат все этапы"
+    },
+    "models": {
+      "title": "Как это соотносится с признанными моделями",
+      "disagreements": "Где модели расходятся",
+      "source": "Источник"
     }
   }
 }

@@ -85,6 +85,7 @@ export const routes: (
             index: true,
           });
           route("competency-framework", "modules/CompetencyFramework/CompetencyFramework.page.tsx");
+          route("session-structure", "modules/SessionStructure/SessionStructure.page.tsx");
           route("envs", "modules/Admin/Envs/Envs.page.tsx");
           route("beta-courses/new", "modules/Admin/AddCourse/CourseTypeSelector.page.tsx");
           route("beta-courses/new/standard", "modules/Admin/AddCourse/AddCourse.tsx", () => {

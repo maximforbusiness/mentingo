@@ -1274,7 +1274,8 @@
     "leaderboards": "Classements",
     "gamification": "Gamification",
     "forum": "Forum",
-    "competencyFramework": "Référentiel de compétences"
+    "competencyFramework": "Référentiel de compétences",
+    "sessionStructure": "Structure de la séance"
   },
   "microsoftCalendar": {
     "title": "Calendrier Microsoft",
@@ -5626,7 +5627,8 @@
     "adminLearningPathEditor": "Éditeur de parcours de développement",
     "gamification": "Gamification",
     "notificationUnsubscribe": "Paramètres des notifications",
-    "competencyFramework": "Référentiel de compétences"
+    "competencyFramework": "Référentiel de compétences",
+    "sessionStructure": "Structure de la séance"
   },
   "learningPathsView": {
     "hero": {
@@ -10220,6 +10222,43 @@
     "layers": {
       "official": "Official",
       "checklist": "Observable"
+    }
+  },
+  "sessionStructure": {
+    "title": "Session structure",
+    "subtitle": "Five stages of a coaching session: {{variant}}",
+    "empty": "Not described yet.",
+    "timeline": {
+      "base": "The whole session runs on the coach position: the coach does not advise, does not evaluate, keeps the client in charge and works with the future."
+    },
+    "source": {
+      "material": "from the course",
+      "standard": "published model",
+      "derived": "our wording"
+    },
+    "stats": {
+      "stages": "{{count}} stages",
+      "questions": "{{count}} questions",
+      "tasks": "{{count}} tasks",
+      "derived": "{{count}} of our own wordings"
+    },
+    "stage": {
+      "tasks": "Tasks of the stage",
+      "features": "What matters here",
+      "questions": "Questions ({{count}})",
+      "pitfalls": "Where it goes wrong",
+      "gaps": "Wording is still missing",
+      "competences": "Competencies of the stage",
+      "instruments": "Instruments",
+      "sourceFile": "Source: {{file}}"
+    },
+    "principles": {
+      "title": "Principles that hold across all stages"
+    },
+    "models": {
+      "title": "How this compares to established models",
+      "disagreements": "Where the models disagree",
+      "source": "Source"
     }
   }
 }
