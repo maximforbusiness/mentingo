@@ -30,7 +30,7 @@ import { DatabasePg } from "src/common";
 import { buildJsonbFieldWithMultipleEntries } from "src/common/helpers/sqlHelpers";
 import { addPagination } from "src/common/pagination";
 import { LocalizationService } from "src/localization/localization.service";
-import { DEFAULT_STUDENT_SETTINGS } from "src/settings/constants/settings.constants";
+import { getDefaultStudentSettings } from "src/settings/constants/settings.constants";
 import { DB, DB_ADMIN } from "src/storage/db/db.providers";
 import {
   announcements,
@@ -656,7 +656,7 @@ export class AnnouncementsRepository {
       email: users.email,
       firstName: users.firstName,
       lastName: users.lastName,
-      language: sql<SupportedLanguages>`coalesce(${settingsTable.settings}->>'language', ${DEFAULT_STUDENT_SETTINGS.language})`,
+      language: sql<SupportedLanguages>`coalesce(${settingsTable.settings}->>'language', ${getDefaultStudentSettings().language})`,
     };
   }
 

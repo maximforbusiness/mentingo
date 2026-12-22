@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { EmailAdapter } from "src/common/emails/adapters/email.adapter";
 import { CourseService } from "src/courses/course.service";
 import { REPORTS_PAGE_PATH } from "src/report/constants/reports.constants";
-import { DEFAULT_ADMIN_SETTINGS } from "src/settings/constants/settings.constants";
+import { getDefaultAdminSettings } from "src/settings/constants/settings.constants";
 import { groupCourses, settings, studentCourses } from "src/storage/schema";
 import { settingsToJSONBuildObject } from "src/utils/settings-to-json-build-object";
 
@@ -80,7 +80,7 @@ describe("Course overdue emails (e2e)", () => {
       .update(settings)
       .set({
         settings: settingsToJSONBuildObject({
-          ...DEFAULT_ADMIN_SETTINGS,
+          ...getDefaultAdminSettings(),
           adminOverdueCourseNotification: true,
         }),
       })

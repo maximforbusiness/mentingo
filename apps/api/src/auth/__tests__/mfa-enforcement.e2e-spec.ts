@@ -24,7 +24,7 @@ import { PermissionsService } from "src/permissions/permissions.service";
 import { SessionRevocationService } from "src/redis";
 import { REDIS_CLIENT } from "src/redis/redis.tokens";
 import { S3Service } from "src/s3/s3.service";
-import { DEFAULT_ADMIN_SETTINGS } from "src/settings/constants/settings.constants";
+import { getDefaultAdminSettings } from "src/settings/constants/settings.constants";
 import { SettingsService } from "src/settings/settings.service";
 import { DB, DB_ADMIN } from "src/storage/db/db.providers";
 import { TenantResolverService } from "src/storage/db/tenant-resolver.service";
@@ -96,7 +96,7 @@ describe("MFA enforcement", () => {
       .update(settings)
       .set({
         settings: settingsToJSONBuildObject({
-          ...DEFAULT_ADMIN_SETTINGS,
+          ...getDefaultAdminSettings(),
           isMFAEnabled: enabled,
           MFASecret: enabled ? secret : null,
         }),

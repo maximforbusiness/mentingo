@@ -3,8 +3,8 @@ import { Factory } from "fishery";
 import { match } from "ts-pattern";
 
 import {
-  DEFAULT_ADMIN_SETTINGS,
-  DEFAULT_STUDENT_SETTINGS,
+  getDefaultAdminSettings,
+  getDefaultStudentSettings,
 } from "src/settings/constants/settings.constants";
 import { settingsToJSONBuildObject } from "src/utils/settings-to-json-build-object";
 
@@ -23,8 +23,8 @@ export const createSettingsFactory = (
 ) => {
   const defaultSettings = match({ isAdmin, userId })
     .with({ isAdmin: false, userId: null }, () => DEFAULT_E2E_GLOBAL_SETTINGS)
-    .with({ isAdmin: true }, () => DEFAULT_ADMIN_SETTINGS)
-    .with({ isAdmin: false }, () => DEFAULT_STUDENT_SETTINGS)
+    .with({ isAdmin: true }, () => getDefaultAdminSettings())
+    .with({ isAdmin: false }, () => getDefaultStudentSettings())
     .exhaustive();
 
   return Factory.define<SettingsTest>(({ onCreate }) => {

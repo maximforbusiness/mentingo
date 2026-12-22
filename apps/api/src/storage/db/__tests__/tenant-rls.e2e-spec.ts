@@ -1,6 +1,6 @@
 import request from "supertest";
 
-import { DEFAULT_STUDENT_SETTINGS } from "src/settings/constants/settings.constants";
+import { getDefaultStudentSettings } from "src/settings/constants/settings.constants";
 import { settingsToJSONBuildObject } from "src/utils/settings-to-json-build-object";
 
 import { createE2ETest } from "../../../../test/create-e2e-test";
@@ -58,12 +58,12 @@ describe("tenant RLS isolation (e2e)", () => {
       {
         userId: firstTenantUser.id,
         tenantId: defaultTenantId,
-        settings: settingsToJSONBuildObject(DEFAULT_STUDENT_SETTINGS),
+        settings: settingsToJSONBuildObject(getDefaultStudentSettings()),
       },
       {
         userId: secondTenantUser.id,
         tenantId: secondTenant.id,
-        settings: settingsToJSONBuildObject(DEFAULT_STUDENT_SETTINGS),
+        settings: settingsToJSONBuildObject(getDefaultStudentSettings()),
       },
     ]);
 

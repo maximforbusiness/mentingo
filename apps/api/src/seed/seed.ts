@@ -17,8 +17,8 @@ import postgres from "postgres";
 import { LESSON_TYPES } from "src/lesson/lesson.type";
 import {
   DEFAULT_GLOBAL_SETTINGS,
-  DEFAULT_ADMIN_SETTINGS,
-  DEFAULT_STUDENT_SETTINGS,
+  getDefaultAdminSettings,
+  getDefaultStudentSettings,
 } from "src/settings/constants/settings.constants";
 import { settingsToJSONBuildObject } from "src/utils/settings-to-json-build-object";
 import { PROGRESS_STATUSES } from "src/utils/types/progress.type";
@@ -203,7 +203,7 @@ export async function insertUserSettings(
 
   if (existingUserSettings) return existingUserSettings;
 
-  const settingsObject = isAdmin ? DEFAULT_ADMIN_SETTINGS : DEFAULT_STUDENT_SETTINGS;
+  const settingsObject = isAdmin ? getDefaultAdminSettings() : getDefaultStudentSettings();
   const [createdUserSettings] = await database
     .insert(settings)
     .values({

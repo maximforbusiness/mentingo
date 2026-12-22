@@ -55,25 +55,32 @@ export const DEFAULT_GLOBAL_SETTINGS = {
  * Язык интерфейса и разговора для новых пользователей. Развёртывание задаёт его через
  * `DEFAULT_USER_LANGUAGE`, чтобы ученик не попадал в английский интерфейс; без переменной
  * (и при опечатке) остаётся английский.
+ *
+ * Читается при каждом вызове, а не один раз при загрузке модуля: сид-скрипты вызывают
+ * `dotenv.config()` уже после импортов, и вычисленный на импорте язык остался бы английским.
  */
-const DEFAULT_USER_LANGUAGE: SupportedLanguages = (() => {
+export function getDefaultUserLanguage(): SupportedLanguages {
   const configured = process.env.DEFAULT_USER_LANGUAGE;
   return configured && isSupportedLanguage(configured) ? configured : SUPPORTED_LANGUAGES.EN;
-})();
+}
 
-export const DEFAULT_STUDENT_SETTINGS = {
-  language: DEFAULT_USER_LANGUAGE,
-  isMFAEnabled: false,
-  MFASecret: null,
-};
+export function getDefaultStudentSettings() {
+  return {
+    language: getDefaultUserLanguage(),
+    isMFAEnabled: false,
+    MFASecret: null,
+  };
+}
 
-export const DEFAULT_ADMIN_SETTINGS = {
-  ...DEFAULT_STUDENT_SETTINGS,
-  adminNewUserNotification: true,
-  adminFinishedCourseNotification: false,
-  adminOverdueCourseNotification: false,
-  configWarningDismissed: false,
-};
+export function getDefaultAdminSettings() {
+  return {
+    ...getDefaultStudentSettings(),
+    adminNewUserNotification: true,
+    adminFinishedCourseNotification: false,
+    adminOverdueCourseNotification: false,
+    configWarningDismissed: false,
+  };
+}
 
 export const ALLOWED_CURRENCIES = ["pln", "eur", "gbp", "usd"] as const;
 

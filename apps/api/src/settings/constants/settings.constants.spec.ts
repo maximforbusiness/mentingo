@@ -1,33 +1,40 @@
-type SettingsConstants = typeof import("./settings.constants");
+import {
+  getDefaultAdminSettings,
+  getDefaultStudentSettings,
+  getDefaultUserLanguage,
+} from "./settings.constants";
 
-function loadConstants(configuredLanguage?: string): SettingsConstants {
+describe("default language of new users", () => {
   const previous = process.env.DEFAULT_USER_LANGUAGE;
-  if (configuredLanguage === undefined) delete process.env.DEFAULT_USER_LANGUAGE;
-  else process.env.DEFAULT_USER_LANGUAGE = configuredLanguage;
 
-  try {
-    let loaded: SettingsConstants | undefined;
-    jest.isolateModules(() => {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      loaded = require("./settings.constants") as SettingsConstants;
-    });
-    if (!loaded) throw new Error("settings.constants did not load");
-    return loaded;
-  } finally {
+  afterEach(() => {
     if (previous === undefined) delete process.env.DEFAULT_USER_LANGUAGE;
     else process.env.DEFAULT_USER_LANGUAGE = previous;
-  }
-}
+  });
 
-describe("DEFAULT_STUDENT_SETTINGS.language", () => {
-  it("uses the configured deployment language for new users", () => {
-    expect(loadConstants("ru").DEFAULT_STUDENT_SETTINGS.language).toBe("ru");
-    expect(loadConstants("ru").DEFAULT_ADMIN_SETTINGS.language).toBe("ru");
+  it("uses the configured deployment language", () => {
+    process.env.DEFAULT_USER_LANGUAGE = "ru";
+
+    expect(getDefaultStudentSettings().language).toBe("ru");
+    expect(getDefaultAdminSettings().language).toBe("ru");
+  });
+
+  it("reads the variable on each call, so dotenv config after imports still counts", () => {
+    delete process.env.DEFAULT_USER_LANGUAGE;
+    expect(getDefaultUserLanguage()).toBe("en");
+
+    process.env.DEFAULT_USER_LANGUAGE = "ru";
+    expect(getDefaultUserLanguage()).toBe("ru");
+
+    process.env.DEFAULT_USER_LANGUAGE = "pl";
+    expect(getDefaultUserLanguage()).toBe("pl");
   });
 
   it("falls back to English when the variable is empty or unknown", () => {
-    expect(loadConstants(undefined).DEFAULT_STUDENT_SETTINGS.language).toBe("en");
-    expect(loadConstants("").DEFAULT_STUDENT_SETTINGS.language).toBe("en");
-    expect(loadConstants("klingon").DEFAULT_STUDENT_SETTINGS.language).toBe("en");
+    process.env.DEFAULT_USER_LANGUAGE = "";
+    expect(getDefaultStudentSettings().language).toBe("en");
+
+    process.env.DEFAULT_USER_LANGUAGE = "klingon";
+    expect(getDefaultAdminSettings().language).toBe("en");
   });
 });
