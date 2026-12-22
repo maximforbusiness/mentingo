@@ -212,6 +212,11 @@ PostgreSQL запускается без `pg_hba.conf`-правок: `initdb` в
 | DNS        | Selectel DNS: `lms.maxim.org.ru` A → `135.106.176.118` (ставится в панели, API-токена на машинах нет) |
 | Сертификат | Selectel1, `certbot --webroot -w /var/www/letsencrypt -d lms.maxim.org.ru`                            |
 
+Состояние на 22.12.2026: сертификат выпущен, сайт работает по HTTPS, демо-тенант переведён на
+`https://lms.maxim.org.ru` — вход проверен (`POST /api/auth/login` → 201, `/api/auth/session` →
+`authenticated`). Прежний адрес `max-bl-home--41080.getbb.app` для демо-тенанта больше не резолвится в
+тенант: у тенанта один origin, и теперь это домен на Selectel.
+
 Порядок такой, и перепрыгивать шаги нельзя:
 
 1. В Selectel DNS добавить `lms.maxim.org.ru` A → `135.106.176.118`. Пока записи нет, сайт на 80 отдаёт

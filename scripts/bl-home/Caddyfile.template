@@ -10,6 +10,29 @@
 	# public host arrive over plain HTTP. Tell the API the original scheme so
 	# tenant resolution from the Host header still matches the public origin.
 	@public_host host __PUBLIC_HOST__
+	# lms.maxim.org.ru приходит с nginx на Selectel1 по обратному SSH-туннелю тоже по http:
+	# TLS завершается там. Без X-Forwarded-Proto API считает origin http:// и не находит тенант.
+	@lms_domain host lms.maxim.org.ru
+	handle @lms_domain {
+		handle /.well-known/oauth-* {
+			reverse_proxy 127.0.0.1:41300 {
+				header_up X-Forwarded-Proto https
+			}
+		}
+
+		handle /api/* {
+			reverse_proxy 127.0.0.1:41300 {
+				header_up X-Forwarded-Proto https
+			}
+		}
+
+		handle {
+			reverse_proxy 127.0.0.1:41733 {
+				header_up X-Forwarded-Proto https
+			}
+		}
+	}
+
 	handle @public_host {
 		handle /.well-known/oauth-* {
 			reverse_proxy 127.0.0.1:41300 {
