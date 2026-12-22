@@ -212,14 +212,21 @@ PostgreSQL запускается без `pg_hba.conf`-правок: `initdb` в
 | DNS        | Selectel DNS: `lms.maxim.org.ru` A → `135.106.176.118` (ставится в панели, API-токена на машинах нет) |
 | Сертификат | Selectel1, `certbot --webroot -w /var/www/letsencrypt -d lms.maxim.org.ru`                            |
 
-Пока DNS-записи нет, nginx отдаёт демо-тенант, подставляя `Host: max-bl-home--41080.getbb.app`. После
-выпуска сертификата тенанту прописывается `host = https://lms.maxim.org.ru`, и подстановка в nginx
-убирается — тогда приложение само считает своим origin новый домен.
+Порядок такой, и перепрыгивать шаги нельзя:
+
+1. В Selectel DNS добавить `lms.maxim.org.ru` A → `135.106.176.118`. Пока записи нет, сайт на 80 отдаёт
+   `503` на всё, кроме `/.well-known/acme-challenge/` — приложение по HTTP не открывается специально.
+2. `certbot certonly --webroot -w /var/www/letsencrypt -d lms.maxim.org.ru`.
+3. В nginx добавить `server { listen 443 ssl; ... }` с проксированием на `http://menthigo_lms`,
+   `Host: max-bl-home--41080.getbb.app`, `X-Forwarded-Proto https` и `Connection $lms_connection_upgrade`,
+   а на 80 оставить ACME и `return 301 https://$host$request_uri`.
+4. Прописать тенанту `host = https://lms.maxim.org.ru` и убрать подстановку `Host` — тогда приложение
+   само считает своим origin новый домен (тенант ищется по точному origin).
 
 Проверка без DNS:
 
 ```bash
-ssh selectel 'curl -s -o /dev/null -w "%{http_code}\n" -H "Host: lms.maxim.org.ru" http://127.0.0.1/auth/login'
+ssh selectel 'curl -s -o /dev/null -w "%{http_code}\n" -H "Host: lms.maxim.org.ru" http://127.0.0.1/.well-known/acme-challenge/probe'
 ```
 
 ## Публичный доступ и вход
