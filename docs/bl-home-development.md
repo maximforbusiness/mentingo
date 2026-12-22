@@ -189,6 +189,39 @@ PostgreSQL запускается без `pg_hba.conf`-правок: `initdb` в
 поэтому файл будет выглядеть изменённым: это не наша правка, его не нужно коммитить в `custom`.
 Перед merge из upstream восстанавливайте его через `git restore`.
 
+## Домен на Selectel (lms.maxim.org.ru)
+
+Туннель BB Connect зависит от Cloudflare и периодически отваливается, поэтому приложение дополнительно
+прокинуто через живой домен на Selectel1.
+
+Схема:
+
+```
+браузер → https://lms.maxim.org.ru → nginx на Selectel1 (443)
+        → 127.0.0.1:44981 (reverse SSH-туннель)
+        → BL-Home Caddy 127.0.0.1:41080
+        → Vite 41733 / API 41300
+```
+
+Что где лежит:
+
+| Что        | Где                                                                                                   |
+| ---------- | ----------------------------------------------------------------------------------------------------- |
+| Туннель    | BL-Home, `systemctl --user status mentingo-reverse-tunnel.service`                                    |
+| Сайт nginx | Selectel1, `/etc/nginx/sites-available/lms.maxim.org.ru`                                              |
+| DNS        | Selectel DNS: `lms.maxim.org.ru` A → `135.106.176.118` (ставится в панели, API-токена на машинах нет) |
+| Сертификат | Selectel1, `certbot --webroot -w /var/www/letsencrypt -d lms.maxim.org.ru`                            |
+
+Пока DNS-записи нет, nginx отдаёт демо-тенант, подставляя `Host: max-bl-home--41080.getbb.app`. После
+выпуска сертификата тенанту прописывается `host = https://lms.maxim.org.ru`, и подстановка в nginx
+убирается — тогда приложение само считает своим origin новый домен.
+
+Проверка без DNS:
+
+```bash
+ssh selectel 'curl -s -o /dev/null -w "%{http_code}\n" -H "Host: lms.maxim.org.ru" http://127.0.0.1/auth/login'
+```
+
 ## Публичный доступ и вход
 
 Приложение имеет собственную аутентификацию (email/пароль, MFA, SSO) и с bb не связано.
