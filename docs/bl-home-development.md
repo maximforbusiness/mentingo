@@ -221,12 +221,29 @@ PostgreSQL запускается без `pg_hba.conf`-правок: `initdb` в
 
 1. В Selectel DNS добавить `lms.maxim.org.ru` A → `135.106.176.118`. Пока записи нет, сайт на 80 отдаёт
    `503` на всё, кроме `/.well-known/acme-challenge/` — приложение по HTTP не открывается специально.
-2. `certbot certonly --webroot -w /var/www/letsencrypt -d lms.maxim.org.ru`.
-3. В nginx добавить `server { listen 443 ssl; ... }` с проксированием на `http://menthigo_lms`,
-   `Host: max-bl-home--41080.getbb.app`, `X-Forwarded-Proto https` и `Connection $lms_connection_upgrade`,
-   а на 80 оставить ACME и `return 301 https://$host$request_uri`.
-4. Прописать тенанту `host = https://lms.maxim.org.ru` и убрать подстановку `Host` — тогда приложение
-   само считает своим origin новый домен (тенант ищется по точному origin).
+2. `certbot certonly --webroot -w /var/www/letsencrypt -d lms.maxim.org.ru`. У Selectel DNS запись
+   расходится по четырём NS не сразу: `certbot` может минуту-две отвечать `NXDOMAIN`, пока не обновятся
+   `c.ns.selectel.ru` и `d.ns.selectel.ru`. Продление потом идёт тем же webroot, отдельно ничего не нужно.
+3. nginx: `server { listen 443 ssl http2; ... }` с проксированием на `http://menthigo_lms`
+   (`127.0.0.1:44981`), `Host $host`, `X-Forwarded-Proto https`, `Upgrade`/`Connection $lms_connection_upgrade`;
+   на 80 — ACME и `return 301 https://$host$request_uri`. **Обязательно** буферы:
+   `proxy_buffer_size 32k; proxy_buffers 8 32k; proxy_busy_buffers_size 64k;` — логин отдаёт большие cookie,
+   и с дефолтными 4k nginx отвечает `502 upstream sent too big header`.
+4. Caddy на BL-Home: в `~/.local/share/mentingo/Caddyfile` (и в шаблоне `scripts/bl-home/Caddyfile.template`)
+   есть маршрут `@lms_domain host lms.maxim.org.ru` с `header_up X-Forwarded-Proto https`. Без него API
+   считает origin `http://` и отвечает `404 tenant.error.notFound`.
+5. Тенанту прописать новый origin (тенант ищется по точному совпадению `tenants.host`):
+
+   ```sql
+   UPDATE tenants SET host = 'https://lms.maxim.org.ru', name = 'lms.maxim.org.ru'
+   WHERE host = 'https://max-bl-home--41080.getbb.app';
+   ```
+
+   После этого старый адрес `getbb.app` даёт 404 от приложения: у тенанта ровно один origin. Чтобы чистый
+   `pnpm db:seed` сразу создал тенанта с новым origin, в `apps/api/.env` должны стоять
+   `CORS_ORIGIN="https://lms.maxim.org.ru"` и `DEV_TENANT_ORIGINS` с тем же адресом — сид берёт origin
+   оттуда. И суффикс демо-аккаунтов зависит от имени тенанта: с новым origin это будут
+   `admin+lms.maxim.org.ru@example.com`, а не `admin+max-bl-home--41080@example.com`.
 
 Проверка без DNS:
 
