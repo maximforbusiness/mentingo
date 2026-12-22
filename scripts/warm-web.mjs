@@ -43,7 +43,8 @@ function routeModules() {
 }
 
 const seen = new Set();
-const queue = ["/", ...routeModules()];
+const queued = new Set(["/", ...routeModules()]);
+const queue = [...queued];
 const failures = [];
 
 async function fetchModule(path) {
@@ -78,7 +79,9 @@ let fetched = 0;
 
 while (queue.length && fetched < limit) {
   const batch = queue.splice(0, 8).filter((path) => !seen.has(path));
-  if (!batch.length) break;
+  // Пустая пачка значит «в голове очереди одни повторы», а не «работа кончилась»: раньше здесь стоял
+  // break, и обход обрывался, не догрев остаток графа.
+  if (!batch.length) continue;
   batch.forEach((path) => seen.add(path));
 
   const texts = await Promise.all(batch.map((path) => fetchModule(path)));
@@ -86,7 +89,9 @@ while (queue.length && fetched < limit) {
     fetched += 1;
     if (!text) continue;
     for (const next of importsOf(text)) {
-      if (!seen.has(next)) queue.push(next);
+      if (seen.has(next) || queued.has(next)) continue;
+      queued.add(next);
+      queue.push(next);
     }
   }
 }
