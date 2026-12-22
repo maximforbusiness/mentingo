@@ -76,6 +76,18 @@ node scripts/warm-web.mjs --host lms.maxim.org.ru   # 3004 модуля, 21 се
 и `NODE_ENV=production node apps/web/server.js` за тем же Caddy. Статика отдаётся мгновенно и через туннель
 не спотыкается.
 
+### Если страница изредка падает с «Что-то пошло не так»
+
+Симптом: в консоли `Failed to fetch dynamically imported module`, в `/var/log/nginx/access.log`
+на Selectel1 — `502` с нулём байт на запрос модуля, а в `caddy.log` — `HTTP/1.x transport connection
+broken: write tcp ...->41733: write: broken pipe`. Это гонка keep-alive: Caddy держал idle-соединение
+к Vite, а Node закрыл его через свои 5 секунд, и запрос ушёл в уже закрытый сокет.
+
+Лечится с двух сторон: Caddy в `transport http` держит соединения `keepalive 30s`, а Vite поднимает
+`httpServer.keepAliveTimeout` до 120 с (плагин `mentingo:upstream-keep-alive` в `apps/web/vite.config.ts`).
+Условие: таймаут Vite должен быть больше, чем у прокси. Проверено 10 перезагрузками страницы курса подряд —
+10 успешных, 0 падений (до правки страница падала через раз).
+
 ## Управление сервисами
 
 ```bash
@@ -258,6 +270,15 @@ PostgreSQL запускается без `pg_hba.conf`-правок: `initdb` в
 ```bash
 ssh selectel 'curl -s -o /dev/null -w "%{http_code}\n" -H "Host: lms.maxim.org.ru" http://127.0.0.1/.well-known/acme-challenge/probe'
 ```
+
+## Язык интерфейса и контента
+
+Язык интерфейса студент/админ выбирает в «Настройки → Язык»; он же определяет язык контента курса
+(запрос урока уходит с `language=<язык интерфейса>`), и именно его роль-клиент слышит в разговоре.
+Для развёртывания: `DEFAULT_USER_LANGUAGE=ru` в `apps/api/.env` (язык новых пользователей) и
+`VITE_DEFAULT_LANGUAGE=ru` в `apps/web/.env` (язык до входа). Русский должен быть и в `languageOptions`
+(`apps/web/app/components/LanguageSelector/languageOptions.ts`) — иначе его нет в списках выбора языка
+курса, сертификатов и анонсов, даже если API его поддерживает.
 
 ## Публичный доступ и вход
 

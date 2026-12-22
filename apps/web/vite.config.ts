@@ -23,11 +23,27 @@ const localeStaticCopies = readdirSync(localesDirectory, { withFileTypes: true }
     dest: `locales/${entry.name}`,
   }));
 
+/**
+ * Caddy держит idle-соединения к Vite до 30 секунд, а Node по умолчанию закрывает их через 5.
+ * Запрос, пришедший в этот промежуток, попадает в уже закрытый сокет: Caddy отвечает 502, модуль
+ * не загружается, и Remix показывает «Что-то пошло не так» / перезагружает страницу. Держим
+ * соединение живым дольше прокси.
+ */
+const upstreamKeepAlive = {
+  name: "mentingo:upstream-keep-alive",
+  configureServer(server: { httpServer?: import("node:http").Server | null }) {
+    if (!server.httpServer) return;
+    server.httpServer.keepAliveTimeout = 120_000;
+    server.httpServer.headersTimeout = 125_000;
+  },
+};
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
   return {
     plugins: [
+      upstreamKeepAlive,
       svgr(),
       cjsInterop({
         dependencies: ["react-use"],

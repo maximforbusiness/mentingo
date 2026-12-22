@@ -29,6 +29,9 @@
 		handle {
 			reverse_proxy 127.0.0.1:41733 {
 				header_up X-Forwarded-Proto https
+				transport http {
+					keepalive 30s
+				}
 			}
 		}
 	}
@@ -49,6 +52,9 @@
 		handle {
 			reverse_proxy 127.0.0.1:41733 {
 				header_up X-Forwarded-Proto https
+				transport http {
+					keepalive 30s
+				}
 			}
 		}
 	}
@@ -62,6 +68,10 @@
 	}
 
 	handle {
-		reverse_proxy 127.0.0.1:41733
+		reverse_proxy 127.0.0.1:41733 {
+			transport http {
+				keepalive 30s
+			}
+		}
 	}
 }
