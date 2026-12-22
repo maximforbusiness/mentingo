@@ -8,9 +8,11 @@
  * index.css. Walking the graph once here makes every later request take milliseconds.
  *
  *   node scripts/warm-web.mjs
- *   node scripts/warm-web.mjs --host tenant3.lms.localhost:41080 --port 41080 --limit 800
+ *   node scripts/warm-web.mjs --host lms.maxim.org.ru --port 41080 --limit 1500
  */
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import process from "node:process";
 
 const args = process.argv.slice(2);
@@ -24,8 +26,24 @@ const host = flag("--host", "tenant2.lms.localhost:41080");
 const limit = Number(flag("--limit", 600));
 const base = `http://127.0.0.1:${port}`;
 
+/**
+ * Маршруты Remix подключаются динамически, поэтому обход от «/» их не видит: страницы за логином
+ * компилируются только когда пользователь в них заходит. Собираем их из routes.ts и ставим в очередь.
+ */
+function routeModules() {
+  const source = readFileSync(
+    path.join(process.cwd(), "apps/web/routes.ts"),
+    "utf8",
+  );
+  const found = new Set();
+  for (const match of source.matchAll(/"((?:modules|routes)[^"]+\.tsx?)"/g)) {
+    found.add(`/app/${match[1]}?import`);
+  }
+  return [...found];
+}
+
 const seen = new Set();
-const queue = ["/"];
+const queue = ["/", ...routeModules()];
 const failures = [];
 
 async function fetchModule(path) {
