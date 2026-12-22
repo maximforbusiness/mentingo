@@ -8,7 +8,10 @@
  * index.css. Walking the graph once here makes every later request take milliseconds.
  *
  *   node scripts/warm-web.mjs
- *   node scripts/warm-web.mjs --host lms.maxim.org.ru --port 41080 --limit 1500
+ *   node scripts/warm-web.mjs --host lms.maxim.org.ru
+ *
+ * Полный граф — около трёх тысяч модулей; дефолтный лимит 5000 выбран так, чтобы обход дренировал очередь
+ * без флагов (с прежним дефолтом 600 он обрывался на ~600 модулях и оставлял остальное холодным).
  */
 
 import { readFileSync } from "node:fs";
@@ -23,7 +26,7 @@ const flag = (name, fallback) => {
 
 const port = flag("--port", "41080");
 const host = flag("--host", "tenant2.lms.localhost:41080");
-const limit = Number(flag("--limit", 600));
+const limit = Number(flag("--limit", 5000));
 const base = `http://127.0.0.1:${port}`;
 
 /**

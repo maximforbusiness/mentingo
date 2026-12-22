@@ -54,7 +54,7 @@ Vite в dev-режиме компилирует модули по требова
 браузер показывает `504` на `root.tsx` и `ERR_TIMED_OUT` на `index.css`. Лечится прогревом графа:
 
 ```bash
-node scripts/warm-web.mjs --host lms.maxim.org.ru   # ~3000 модулей, 20 секунд на холодном Vite
+node scripts/warm-web.mjs --host lms.maxim.org.ru   # 3004 модуля, 21 секунда на холодном Vite
 ```
 
 Скрипт идёт от `/` и дополнительно ставит в очередь все модули из `apps/web/routes.ts`: страницы за
