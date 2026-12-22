@@ -1,4 +1,9 @@
-import { LEADERBOARD_VISIBILITY, SUPPORTED_LANGUAGES } from "@repo/shared";
+import {
+  LEADERBOARD_VISIBILITY,
+  SUPPORTED_LANGUAGES,
+  isSupportedLanguage,
+  type SupportedLanguages,
+} from "@repo/shared";
 
 const DEFAULT_COMPANY_INFORMATION = {
   companyName: "",
@@ -46,8 +51,18 @@ export const DEFAULT_GLOBAL_SETTINGS = {
   loginPageFiles: [],
 };
 
+/**
+ * Язык интерфейса и разговора для новых пользователей. Развёртывание задаёт его через
+ * `DEFAULT_USER_LANGUAGE`, чтобы ученик не попадал в английский интерфейс; без переменной
+ * (и при опечатке) остаётся английский.
+ */
+const DEFAULT_USER_LANGUAGE: SupportedLanguages = (() => {
+  const configured = process.env.DEFAULT_USER_LANGUAGE;
+  return configured && isSupportedLanguage(configured) ? configured : SUPPORTED_LANGUAGES.EN;
+})();
+
 export const DEFAULT_STUDENT_SETTINGS = {
-  language: SUPPORTED_LANGUAGES.EN,
+  language: DEFAULT_USER_LANGUAGE,
   isMFAEnabled: false,
   MFASecret: null,
 };
