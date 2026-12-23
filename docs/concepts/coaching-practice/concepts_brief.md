@@ -23,6 +23,7 @@ There are two ways to lose the value of this product. A library with too many sc
 - **Run a full session.** Choose a simulated client with a distinct situation, motives and willingness to engage. The client reacts to the conversation and does not reveal everything at the start.
 - **Practise one skill.** Work on a specific task such as agreeing on the purpose of a session. Review only what the exercise gave the coach a chance to demonstrate.
 - **Try a short situation.** Respond to a difficult moment in a few turns, see the reaction and try another response.
+- **Ask for help on pause.** Stop a simulation, discuss the visible exchange privately with the AI assistant acting as a teaching adviser, then resume at the same point. The aim is to help the coach notice something and choose their own response. See the [Marina walkthrough](practice-walkthrough.md).
 - **Revisit a moment.** Return to an earlier client state without losing the original attempt. Compare the two exchanges or practise the same skill with another client.
 - **Request a review.** See effective moves as well as missed opportunities, with quotations, the client's response, possible alternatives and a relevant exercise or reference. Distinguish a contrary action from insufficient evidence. The default is constructive feedback, not points or a pass/fail verdict.
 - **Explore change over time.** Ask about selected attempts, look for recurring patterns and request a suggested next exercise or practice plan. The coach can ignore or change the suggestion.
@@ -55,6 +56,8 @@ Ordinary search covers the whole library and works without a model. «Карпм
 | Coach's action                       | System response                                                                                                                                                         |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Opens the trainer or history         | Show practice choices or saved attempts. Do not run a new analysis or display inferred weaknesses.                                                                      |
+| Pauses a simulation                  | Keep the client's state and the coach's draft intact. Pausing alone does not call the assistant.                                                                        |
+| Asks the adviser a question          | Use the visible dialogue up to this point, not the hidden scenario or other attempts. Keep the consultation out of the client conversation and its review.              |
 | Selects «Разобрать сессию»           | Review this attempt only. A suggestion based on this conversation belongs in its review.                                                                                |
 | Selects «Сравнить тренировки»        | Make the selected attempts visible before analysis. Cite the exchanges behind each finding. Say when the evidence is too sparse or the tasks are not comparable.        |
 | Asks «Что мне потренировать дальше?» | Suggest an exercise based on the stated goal or current review. If looking back would help, let the coach choose which attempts to use. Offer a plan only if requested. |
