@@ -64,6 +64,12 @@ Ordinary search covers the whole library and works without a model. «Карпм
 
 A request applies to that task, not to future sessions. Do not quietly build a profile in the background and merely hide it until asked. A neutral action such as «Подобрать упражнение» makes the feature discoverable without suggesting the system has been watching. A coach can complete the entire practice cycle without requesting a comparison.
 
+### Text first
+
+Use text for both sides of the simulation, the optional consultation and the review. Test whether the coach can make a choice, see the client's reaction, understand the feedback and try another approach. Voice input and spoken replies are a later step, not a prerequisite for this test.
+
+Only sent messages count as dialogue. Neither the simulator nor the observer treats typing time, edits to a draft or time away as evidence about the coach. A text review can cite wording and sequence, but cannot assess vocal tone, interruptions or the use of silence.
+
 ### First end-to-end check
 
 Start with one skill and a realistic client. Let the coach practise, request a review, inspect the cited moment, open a relevant reference and try again. Then offer comparison as an explicit action. Check whether the coach can explain what they would change and demonstrate it in a different situation. Do not treat a completed exercise or the model agreeing with itself as proof of learning.
